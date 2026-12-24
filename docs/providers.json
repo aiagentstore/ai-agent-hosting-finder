@@ -1,0 +1,164 @@
+{
+  "reviewed": "2026-12-25",
+  "maintainer": "AI Agent Store",
+  "method": "Each entry links a capability to provider documentation. Missing entries mean unknown. Plans, add-ons and setup requirements vary. Features under the same provider may require separate purchases.",
+  "groups": {
+    "Hosting": {
+      "openclaw": "Managed OpenClaw",
+      "hermes": "Managed Hermes Agent",
+      "mixed": "Hermes and OpenClaw running together",
+      "sharing": "Multiple agents on one computer",
+      "paperclip": "Managed Paperclip",
+      "restore": "Backups",
+      "ssh": "SSH access",
+      "docker": "Bring a Docker application"
+    },
+    "Models and tools": {
+      "keys": "Bring your own model API key",
+      "local": "Connect a local model over VPN",
+      "models": "Model access through the host",
+      "browser": "Agent browser automation",
+      "sessions": "Persistent browser profiles",
+      "takeover": "Take control of the agent browser",
+      "proxy": "Residential proxy options",
+      "channels": "Messaging integrations"
+    },
+    "Running a team": {
+      "schedules": "Recurring assignments",
+      "native": "Native agent interfaces",
+      "tasks": "Shared tasks and handoffs",
+      "manager": "Delegate team coordination",
+      "voice": "Voice briefings",
+      "observers": "Private oversight reports",
+      "chat": "Monitor several chats at once",
+      "files": "Shared files with permissions",
+      "external": "External agent reporting",
+      "usage": "Usage by agent and model",
+      "repair": "AI-assisted recovery",
+      "rental": "Short nonrenewing rentals"
+    },
+    "Reselling": {
+      "brand": "White-label client portal",
+      "domain": "Custom portal domain",
+      "stripe": "Stripe customer billing",
+      "pricing": "Set retail prices",
+      "markup": "Markup on extra AI usage",
+      "demo": "Branded interactive demo",
+      "analytics": "Storefront conversion tracking",
+      "handoff": "Transfer a team setup to a client",
+      "onboarding": "Time-limited onboarding access",
+      "infrastructure": "Resell your own server provider"
+    }
+  },
+  "providers": [
+    {
+      "name": "AI Agent Teams",
+      "vendor": "AI Agent Store",
+      "summary": "Coordinate specialists across Hermes and OpenClaw, take over a browser for sign-in or sell a branded service to clients.",
+      "limit": "Concurrent work depends on memory and browser load. Monthly plans share a weekly allowance across models, voice and proxies. Reselling requires separate paid setup.",
+      "sources": {
+        "teams": "https://aiagentstore.ai/agent-teams/business/features",
+        "roles": "https://aiagentstore.ai/agent-teams/business",
+        "hosting": "https://aiagentstore.ai/agent-teams/superusers",
+        "agency": "https://aiagentstore.ai/white-label-agent-teams",
+        "passes": "https://aiagentstore.ai/rent-ai-agent"
+      },
+      "features": {
+        "openclaw": ["hosting", "Run OpenClaw in a hosted workspace with its own tools."],
+        "hermes": ["hosting", "Choose Hermes for an agent and keep its native workflow."],
+        "mixed": ["teams", "Choose the software per agent. A Hermes researcher and an OpenClaw operator can work concurrently in the same workspace."],
+        "sharing": ["passes", "Add agents to an existing computer while capacity permits. Browser-heavy workloads leave less room for other agents."],
+        "restore": ["teams", "Restore an agent’s saved state before retrying a change. This cannot undo actions in third-party services."],
+        "models": ["teams", "Select models and supported reasoning settings per agent. Use the included allowance and choose whether to pause or buy more when it runs out."],
+        "browser": ["teams", "Let agents use their hosted browsers to work in web applications."],
+        "sessions": ["teams", "Keep tabs, settings and supported extension state in the agent profile. Sites can still require a new sign-in."],
+        "takeover": ["teams", "Watch Live Agent Desktop, take exclusive control to sign in, then hand the browser back."],
+        "proxy": ["teams", "Select static or rotating residential routing where available. Reserved IPs can consume allowance while an agent is stopped."],
+        "channels": ["teams", "Connect supported Slack, Telegram or WhatsApp accounts through the agent gateway."],
+        "schedules": ["teams", "Schedule recurring work in the agent’s own interface. Execution requires a running agent and available usage."],
+        "native": ["teams", "Open the original Hermes or OpenClaw interface to edit schedules, tools and settings."],
+        "tasks": ["teams", "Assign work with deadlines and track which agent owns the next step in the activity feed."],
+        "manager": ["roles", "Put a lead in charge of progress checks and coordination. Account manager access expands its authority over routine operations."],
+        "voice": ["teams", "Ask Voice Manager about blockers and priorities using records it has permission to read."],
+        "observers": ["roles", "Private Observers follow manager conversations and deliver risk alerts and daily decision summaries to selected viewers."],
+        "chat": ["teams", "Chat Wall displays up to 40 conversations together. This display limit says nothing about compute capacity."],
+        "files": ["teams", "Give selected specialists read or edit access to working files and recover previous versions."],
+        "external": ["teams", "Accept scoped activity reports over HTTP or MCP while an external agent continues to run elsewhere."],
+        "usage": ["teams", "Break down recorded consumption by agent, model and service to identify costly workflows."],
+        "repair": ["teams", "Expert Repair can inspect diagnostics for an unresponsive agent. Native repairs require stopping the agent."],
+        "rental": ["passes", "Rent a computer for one, three or seven days. Pick a rental for automatic expiry. The separate paid trial converts to monthly unless canceled."],
+        "brand": ["agency", "Sell through a branded storefront with separate customer workspaces and a support inbox."],
+        "domain": ["agency", "Use a custom domain or subdomain with a dedicated sign-in and your company’s legal pages."],
+        "stripe": ["agency", "Connect Stripe to collect subscriptions and optional usage purchases. The platform deducts its share from customer payments."],
+        "pricing": ["agency", "Publish monthly offers with a retail markup and optional custom computer pricing."],
+        "markup": ["agency", "Earn a markup on optional additional usage as well as subscriptions without pre-funding a wallet."],
+        "demo": ["agency", "Let prospects try a first assignment inside a branded demo and return to checkout."],
+        "analytics": ["agency", "Follow the storefront funnel and configure Google Ads or Meta Pixel tracking."],
+        "handoff": ["agency", "Send clients a private link to reuse agent names, instructions, models and harnesses. Files, logins and prior chats stay behind."],
+        "onboarding": ["agency", "A customer can grant a reseller temporary access for setup assistance."]
+      }
+    },
+    {
+      "name": "ClawHosters",
+      "vendor": "ClawHosters",
+      "summary": "Run OpenClaw on a dedicated server and connect it to a model running on your own hardware through ZeroTier.",
+      "limit": "A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.",
+      "sources": {
+        "overview": "https://clawhosters.com/docs/what-is-clawhosters",
+        "options": "https://clawhosters.com/"
+      },
+      "features": {
+        "openclaw": ["overview", "Start a dedicated OpenClaw instance with managed server maintenance."],
+        "restore": ["options", "The service advertises manual and daily backups with recovery for conversations, configuration and files."],
+        "ssh": ["options", "Install tools or inspect the server directly over SSH."],
+        "keys": ["overview", "Connect your own provider key for supported models, including OpenAI and Anthropic."],
+        "local": ["options", "Use ZeroTier to connect the hosted agent to a local model server such as Ollama."],
+        "models": ["overview", "Start with the included model option without setting up a separate key."],
+        "browser": ["options", "Use Chromium on the instance for online research and browser tasks."],
+        "channels": ["options", "Connect the assistant to messaging channels such as Telegram."]
+      }
+    },
+    {
+      "name": "Hostinger Managed Apps",
+      "vendor": "Hostinger",
+      "summary": "Choose a managed application on a dedicated microVM and keep root access for custom administration.",
+      "limit": "The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.",
+      "sources": {
+        "catalog": "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/",
+        "setup": "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/"
+      },
+      "features": {
+        "openclaw": ["catalog", "Install OpenClaw from the managed application catalog."],
+        "hermes": ["catalog", "Choose Hermes Agent or Hermes WebUI when creating an app."],
+        "paperclip": ["catalog", "Provision a dedicated Paperclip installation from the catalog."],
+        "restore": ["catalog", "Restore an automatic backup or take a snapshot before changing the app."],
+        "ssh": ["catalog", "Use SSH or the web console for root access."],
+        "docker": ["catalog", "Select the Debian and Docker option to deploy your own software instead of a catalog app."],
+        "keys": ["setup", "Save API keys for several supported providers in the OpenClaw dashboard."],
+        "models": ["setup", "Route OpenClaw requests through Hostinger AI Router using Hostinger Credits."],
+        "channels": ["setup", "Configure messaging channels from the OpenClaw management panel."]
+      }
+    },
+    {
+      "name": "xCloud White Label",
+      "vendor": "xCloud",
+      "summary": "Sell managed agent deployments through a branded hosting portal with custom packages and Stripe Connect.",
+      "limit": "Check the reseller plan’s server allowance and which server types support your selected agent deployment.",
+      "sources": {
+        "agents": "https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/",
+        "reseller": "https://xcloud.host/reseller-hosting/"
+      },
+      "features": {
+        "openclaw": ["agents", "Clients can provision a managed OpenClaw instance from the reseller panel."],
+        "hermes": ["agents", "Offer Hermes Agent as a deployment option in the client portal."],
+        "paperclip": ["agents", "Include Paperclip among available client applications."],
+        "restore": ["agents", "Enable automated backups when configuring a deployment."],
+        "brand": ["agents", "Let customers deploy agent software from a hosting panel carrying your brand."],
+        "domain": ["reseller", "Apply your logo and domain to the client portal."],
+        "stripe": ["reseller", "Connect Stripe Connect for automated hosting payments."],
+        "pricing": ["reseller", "Design hosting packages and set retail prices."],
+        "infrastructure": ["reseller", "The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps."]
+      }
+    }
+  ]
+}
