@@ -251,11 +251,14 @@ dialog .trendLabels{max-width:390px;margin:auto;font-size:13px}
  #rows small{font-size:11px}
  .scenario input,#budgetBox input{height:22px}
 }
-#axisKey{position:absolute;top:21px;left:50%;transform:translateX(-50%);white-space:nowrap;gap:18px;font-size:12px}
-#axisKey span{display:flex;align-items:center;gap:6px;color:#73f3d9}
-#axisKey span+span{color:#97adff}
-#axisKey span:last-child{color:#ef9dcd}
-#axisKey span::before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+#axisKey{position:absolute;top:10px;left:23%;right:24.7%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:15px;border:1px solid var(--line);background:#091426d9;padding:7px 0}
+#axisKey button{color:var(--tone);display:grid;gap:2px;justify-items:center;align-content:start;line-height:1.28;padding:0 4px;font-size:13px}
+#axisKey button+button{border-left:1px solid var(--line)}
+#axisKey span{color:#c3cfe4;font-size:12px;font-weight:450}
+#axisKey strong{font-size:12px;font-variant-numeric:tabular-nums}
+#axisKey button:hover strong{text-decoration:underline}
+#exact{width:auto;padding:0 11px;font-size:12px;border-right:1px solid var(--line)}
+#exact[aria-pressed=true]{color:var(--mint);background:#183842}
 #timeline small{display:block;color:var(--mint);text-align:left;margin:6px 0 0}
 #content select{padding:0 12px;appearance:auto}
 #content table{width:100%;margin:12px 0;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
@@ -265,8 +268,23 @@ dialog .trendLabels{max-width:390px;margin:auto;font-size:13px}
 #content th:nth-child(3){color:#ffb57d}
 #content .current{background:#ffffff0b}
 #content .assumptions button{margin-top:12px;background:var(--mint);color:#082024;border-radius:10px;width:100%}
-@media(max-width:949px){#axisKey{top:12px;left:auto;right:16px;transform:none;font-size:11px}}
-@media(max-width:680px){#axisKey{display:none}.trendLabels{max-width:320px;margin:auto}}
+@media(max-width:1150px){#axisKey span{font-size:11px}}
+@media(max-width:949px){
+  #axisKey{top:38px;left:9px;right:9px;padding:4px 0}
+  #axisKey button{font-size:12px}
+  .maptools{gap:4px}
+  #hint{font-size:11px;white-space:normal;max-width:210px}
+}
+@media(max-width:680px){
+  #axisKey button{font-size:11px;gap:1px}
+  #axisKey span{font-size:10px}
+  #axisKey strong{font-size:11px}
+  #hint{display:block;font-size:10px;max-width:none}
+  .maptools{flex-direction:column;gap:2px}
+  .toolbar button{height:31px;width:36px}
+  #sky{height:clamp(520px,68svh,700px)}
+  main.tuning #sky{height:clamp(460px,60svh,630px)}
+  .trendLabels{max-width:320px;margin:auto}}
 @media(min-width:950px) and (max-height:775px){
  #card{padding:14px}
  #card h1{margin:6px 0}

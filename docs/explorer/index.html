@@ -23,12 +23,17 @@
 </header>
 <main>
 <section id="sky" aria-label="Map of hosting providers">
-<canvas id="space" tabindex="0" aria-label="Hosting planets. Use arrows to rotate, plus and minus to zoom. Select a host from List for keyboard navigation."></canvas>
+<canvas id="space" tabindex="0" aria-describedby="axisKey hint" aria-label="Hosting planets. Use arrows to rotate, plus and minus to zoom. Select a host from List for keyboard navigation."></canvas>
 <div id="status" role="status">Mapping hosts…</div>
-<button id="axisKey" aria-label="How to read the map axes"><span>Fast → Time-consuming</span><span>Team orchestration</span><span>Control</span></button>
+<div id="axisKey" role="group" aria-label="What the arrows mean. Select an axis for the calculation.">
+<button><b>X · Setup time</b><span>More time to launch &amp; connect</span><strong></strong></button>
+<button><b>Y · Team tools</b><span>More ways to delegate &amp; review</span><strong></strong></button>
+<button><b>Z · Control</b><span>More server &amp; model options</span><strong></strong></button>
+</div>
 <div class="maptools">
-<span id="hint">Drag to orbit · Select a planet</span>
+<span id="hint"></span>
 <div class="toolbar glass">
+<button id="exact" aria-pressed="false">Exact points</button>
 <button data-icon="minus" id="out" aria-label="Zoom out" title="Zoom out"></button>
 <button data-icon="plus" id="in" aria-label="Zoom in" title="Zoom in"></button>
 <button data-icon="rotate" id="spin" aria-pressed="false" aria-label="Auto rotate" title="Auto rotate"></button>

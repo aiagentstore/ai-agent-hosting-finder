@@ -1,4 +1,4 @@
-// Perspective camera and a small software planet renderer. No remote assets.
+// Orthographic camera and a small software planet renderer. No remote assets.
 const pi=Math.PI, turn=2*pi
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi))
 function rng(seed){
@@ -104,11 +104,59 @@ export function camera([x,y,z],yaw,pitch){
   const a=yaw*pi/180,b=pitch*pi/180,d=x*Math.sin(a)+z*Math.cos(a)
   return [x*Math.cos(a)-z*Math.sin(a),d*Math.sin(b)-y*Math.cos(b),d*Math.cos(b)+y*Math.sin(b)]
 }
+export const axisColors=['#62edd6','#a8baff','#ff9ed7']
+const basis=[[1,0,0],[0,1,0],[0,0,1]]
+const zero=[0,0,0]
+// Use the same camera and plot bounds for the axes, guides and evidence.
+// An orthographic projection keeps parallel guides parallel during rotation.
+export function chart(view,items,{left,right,top,bottom}){
+  const times=items.map(d=>(d.timing.low+d.timing.high)/2)
+  const low=Math.min(...times),high=Math.max(...times)
+  const log=t=>Math.log2(1+t/10)
+  const normalize=d=>[
+    low===high?0:(log((d.timing.low+d.timing.high)/2)-log(low))/(log(high)-log(low)),
+    ...d.records.map(list=>list.filter(r=>r.status==='listed').length/list.length)
+  ]
+  const vectors=basis.map(v=>camera(v,view.yaw,view.pitch))
+  const span=i=>vectors.reduce((s,v)=>s+Math.abs(v[i]),0)
+  const zoom=view.zoom/100
+  const sx=(right-left)*zoom/span(0),sy=(bottom-top)*zoom/span(1)
+  const center=[(left+right)/2,(top+bottom)/2]
+  function project(v){
+    const [x,y,z]=camera(v.map(n=>n-.5),view.yaw,view.pitch)
+    return [center[0]+x*sx,center[1]+y*sy,z]
+  }
+  // Keep the origin in frame while zooming. Clip arrows to the chart boundary.
+  const projected=project(zero)
+  center[0]+=clamp(projected[0],left,right)-projected[0]
+  center[1]+=clamp(projected[1],top,bottom)-projected[1]
+  const origin=project(zero)
+  function clip([x,y]){
+    const [ox,oy]=origin,dx=x-ox,dy=y-oy
+    const f=Math.min(1,dx?((dx>0?right:left)-ox)/dx:1,dy?((dy>0?bottom:top)-oy)/dy:1)
+    return [ox+dx*f,oy+dy*f]
+  }
+  return {normalize,project,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
+}
+function line(ctx,[x,y],[u,v],color,width=1){
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v)
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+}
+function dot(ctx,[x,y],r,color){
+  ctx.beginPath();ctx.arc(x,y,r,0,turn);ctx.fillStyle=color;ctx.fill()
+}
+function badge(ctx,x,y,text,color,width){
+  ctx.font='650 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.beginPath();ctx.roundRect(x-width/2,y-11,width,22,7)
+  ctx.fillStyle='#061322f5';ctx.fill()
+  ctx.strokeStyle=color+'ad';ctx.lineWidth=1;ctx.stroke()
+  ctx.fillStyle=color;ctx.fillText(text,x,y,width-8)
+}
 const titles={'hostinger-managed-apps':'Hostinger','xcloud-white-label':'xCloud'}
 export function world(canvas,onSelect,change){
   const ctx=canvas.getContext('2d')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-  let w,h,walls,view,points=[],targets=[],hover='',drag=null,spin=false,frame=0,last=0
+  let w,h,walls,projection,view,points=[],targets=[],hover='',drag=null,spin=false,frame=0,last=0
   const textures=new Map()
   function resize(){
     const css=canvas.getBoundingClientRect()
@@ -129,111 +177,128 @@ export function world(canvas,onSelect,change){
     })
     if(!w||!h)return
     layout()
-    if(snap||reduced||!targets.length) targets=points.map(p=>({...p}))
+    if(snap||view.exact||reduced||!targets.length) targets=points.map(p=>({...p}))
     schedule()
   }
   function layout(){
     const compact=w<950,phone=w<640
     const left=compact?5:Math.min(280,w*.203)+w*.019+8,right=compact?w-5:w-(Math.min(302,w*.22)+w*.019+8)
-    const cx=(left+right)/2,cy=h*.47
-    const width=right-left,height=h-(compact?100:156)
+    const cx=(left+right)/2,width=right-left
+    const top=compact?117:99, bottom=h-(compact?66:104)
+    const height=bottom-top
     const scale=Math.min(width,height*1.2)/650*view.zoom/100
-    const vector=v=>camera(v,view.yaw,view.pitch)
+    const margin=Math.min(46,width*.12)
+    projection=chart(view,points.map(p=>p.item),{left:left+margin,right:right-margin,top:top+20,bottom:bottom-26})
+    projection.bounds={left,right,top,bottom}
+    const {origin,ends,normalize,project,high,low}=projection
+    const labels=[low===high?'Same time':'More time','Team tools','Control']
+    // Reserve room for the arrowheads and captions, including edge-on views.
+    const reserved=[]
+    ends.forEach(([x,y],i)=>{
+      const dx=x-origin[0],dy=y-origin[1],length=Math.hypot(dx,dy)
+      const half=phone?31:41
+      const tag={x:clamp(x,left+half,right-half),y:clamp(y,top+12,bottom-12),half,top:14,bottom:14,
+        text:phone?['X · Time','Y · Team','Z · Control'][i]:'XYZ'[i]+' · '+labels[i],i}
+      if(length<36)tag.y=clamp(origin[1]+31,top+12,bottom-12)
+      for(let j=0;j<4&&reserved.some(q=>Math.abs(q.x-tag.x)<half*2+4&&Math.abs(q.y-tag.y)<28);j++){
+        tag.y+=y<(top+bottom)/2?29:-29
+      }
+      reserved.push(tag)
+    })
+    projection.tags=reserved
+    const size=view.zoom/100
     for(const p of points){
-      const v=p.item.coordinates.map((value,i)=>Math.sqrt(value/100)*2-[1.28,.4,.91][i])
-      // Tiny deterministic displacement rotates with neighboring hosts.
-      const offset=p.i*2.39996
-      const [x,y,z]=vector(v.map((n,k)=>n+.16*Math.cos(offset+k*2)))
-      const perspective=1/(1-z*.13)
-      const r=clamp((14+Math.sqrt(p.item.coverage??0)*2.65)*perspective*scale,phone?7:10,60)
-      p.x=cx+x*width*.49*perspective*view.zoom/100
-      p.y=cy+y*height*.34*perspective*view.zoom/100
-      p.z=z;p.r=r;p.focus=p.id===view.host
-      if(p.focus)p.r=Math.max(r*1.45,Math.min(width,height)*.082)
-      p.r=Math.min(p.r,Math.min(width,height)*(p.focus?.122:.049))
+      p.vector=normalize(p.item)
+      p.anchor=project(p.vector)
+      const [x,y,z]=p.anchor
+      p.x=x;p.y=y;p.z=z;p.focus=p.id===view.host
+      const r=clamp((14+Math.sqrt(p.item.coverage??0)*2.65)*scale,phone?7:10,60)
+      p.r=Math.min(r,Math.min(width,height)*.052*size)
+      if(p.focus)p.r=clamp(Math.min(width,height)*.096*size,16,Math.min(width,height)*.121)
       p.label=p.focus||(!phone&&(width*height>265000||p.i%4!==2))||(phone&&p.i%4===1&&height>290)
       p.half=Math.max(p.r*(p.focus?1.77:1)+3,p.label?Math.max(phone?56:52,p.name.length*(p.focus?4:3.25)+6):0)
       p.top=p.r+4;p.bottom=p.r+(p.label?29+14*p.item.quote.lines.length:5)
     }
-    // Screen-space collision pass keeps coincident evidence vectors separately selectable.
-    for(let step=0;step<55;step++){
-      for(let i=0;i<points.length;i++){
-        const a=points[i]
-        for(let j=i+1;j<points.length;j++){
-          const b=points[j],dx=b.x-a.x,dy=b.y-a.y
-          const overlapX=a.half+b.half+(compact?5:9)-Math.abs(dx)
-          const overlapY=(dy>0?a.bottom+b.top:b.bottom+a.top)+(compact?5:9)-Math.abs(dy)
-          if(overlapX<=0||overlapY<=0)continue
-          const f=a.focus?.18:b.focus?.82:.5
-          if(overlapX<overlapY*(width>height?.99:1.55)){
-            const d=(dx>=0?1:-1)*overlapX
-            a.x-=d*f;b.x+=d*(1-f)
-          }else{
-            const d=(dy>0?1:-1)*overlapY
-            a.y-=d*f;b.y+=d*(1-f)
-          }
-        }
-        a.x=clamp(a.x,left+a.half,right-a.half)
-        a.y=clamp(a.y,(compact?39:65)+a.top,h-(compact?56:114)-a.bottom)
-      }
-    }
-    // Resolve residual label collisions near the viewport bounds, largest first.
-    const placed=[]
+    const blocked=[...reserved,{x:origin[0],y:origin[1],half:13,top:13,bottom:13}]
+    if(view.exact)return
+    // Prioritize nearby placements. When hosts tie, shorten or hide a
+    // secondary label before moving its planet far from the plotted point.
+    const placed=blocked
     for(const p of points.slice().sort((a,b)=>b.focus-a.focus||b.r-a.r)){
-      const free=(x,y)=>placed.every(b=>Math.abs(x-b.x)>=p.half+b.half||
-        y+p.bottom<=b.y-b.top||y-p.top>=b.y+b.bottom)
-      if(!free(p.x,p.y)){
-        for(let i=1;i<=360;i++){
-          const r=10*Math.sqrt(i)
-          const x=clamp(p.x+Math.cos(i*2.4)*r,left+p.half,right-p.half)
-          const y=clamp(p.y+Math.sin(i*2.4)*r,(compact?39:65)+p.top,h-(compact?56:114)-p.bottom)
-          if(free(x,y)){p.x=x;p.y=y;break}
-          if(i===240){p.label=false;p.half=p.r+2;p.bottom=p.r+3}
+      const [ax,ay]=projection.clip(p.anchor)
+      const gap=compact?3:6
+      function place(radius){
+        const fits=(x,y)=>placed.every(b=>Math.abs(x-b.x)>=p.half+b.half+gap||
+          y+p.bottom+gap<=b.y-b.top||y-p.top-gap>=b.y+b.bottom)
+        for(let i=0;i<420;i++){
+          const distance=radius*Math.sqrt(i/420)
+          const x=clamp(ax+Math.cos(i*2.4)*distance,left+p.half,right-p.half)
+          const y=clamp(ay+Math.sin(i*2.4)*distance,top+p.top,bottom-p.bottom)
+          if(fits(x,y)){p.x=x;p.y=y;return true}
         }
+        return false
+      }
+      if(!place((p.focus?.52:.34)*Math.min(width,height))){
+        p.short=true
+        p.half=Math.max(p.r+3,p.name.length*3.25+5)
+        p.bottom=p.r+25
+        if(place(.4*Math.min(width,height))){
+          p.label=true
+          placed.push(p)
+          continue
+        }
+        p.label=false;p.half=p.r+2;p.bottom=p.r+3
+        if(!place(.45*Math.min(width,height)))place(Math.hypot(width,height))
       }
       placed.push(p)
     }
   }
   function draw(){
     ctx.drawImage(walls,0,0)
-    const compact=w<950
-    const radius=Math.min(w*(compact?.55:.32),h*.55)*view.zoom/100
-    const project=v=>{
-      const [x,y,z]=camera(v,view.yaw,view.pitch)
-      const f=radius/(1-z*.13)
-      return [w*.5+x*f,h*.49+y*f]
+    const {origin,ends,tags,project}=projection
+    const {left,right,top,bottom}=projection.bounds
+    ctx.save()
+    ctx.beginPath();ctx.rect(left,top-4,right-left,bottom-top+8);ctx.clip()
+    for(let i=0;i<=6;i++){
+      const n=i/6
+      line(ctx,project([n,0,0]),project([n,0,1]),'#c6dcff30')
+      line(ctx,project([0,0,n]),project([1,0,n]),'#c6dcff30')
     }
-    ctx.lineWidth=1
-    for(let n=1;n<9;n++){
-      ctx.strokeStyle=n%2?'#a1c9ff36':'#a1c9ff1c'
-      ctx.setLineDash(n%2?[]:[3,6])
-      ctx.beginPath()
-      for(let i=0;i<=150;i++){
-        const a=i/150*turn
-        ctx.lineTo(...project([n*.155*Math.cos(a),-.14,n*.155*Math.sin(a)]))
+    ends.forEach((end,i)=>{
+      const color=axisColors[i],dx=end[0]-origin[0],dy=end[1]-origin[1]
+      const len=Math.hypot(dx,dy)
+      if(len<1)return
+      const u=dx/len,v=dy/len
+      line(ctx,origin,end,color+'30',6)
+      line(ctx,origin,end,color+'e6',1.8)
+      for(let j=1;j<5;j++){
+        const x=origin[0]+dx*j/5,y=origin[1]+dy*j/5
+        line(ctx,[x-v*3,y+u*3],[x+v*3,y-u*3],color,1.3)
       }
-      ctx.stroke()
+      const offset=Math.min(len*.5,Math.min(tags[i].half/Math.abs(u),12/Math.abs(v))+6)
+      const x=end[0]-u*offset,y=end[1]-v*offset
+      for(const sign of [-1,1])line(ctx,[x,y],[x-u*8+sign*v*4,y-v*8-sign*u*4],color,2.4)
+    })
+    dot(ctx,origin,5,'#93a9c5')
+    dot(ctx,origin,3,'#09162a')
+    const active=targets.find(p=>p.focus)
+    if(active){
+      const [x,y,z]=active.vector
+      const base=project([x,0,z]),end=active.anchor
+      ctx.setLineDash([5,4])
+      line(ctx,project([0,0,z]),base,axisColors[0],1.6)
+      line(ctx,project([x,0,0]),base,axisColors[2],1.6)
+      line(ctx,base,end,axisColors[1],1.6)
+      ctx.setLineDash([])
+      dot(ctx,base,2.5,axisColors[1])
     }
-    ctx.setLineDash([2,5])
-    for(const axis of [[1,0,0],[0,1,0],[0,0,1]]){
-      ctx.beginPath()
-      ctx.moveTo(...project(axis.map(c=>-c*1.22)))
-      ctx.lineTo(...project(axis.map(c=>c*1.22)))
-      ctx.strokeStyle=axis[0]?'#73f3d961':axis[1]?'#97adff80':'#ef9dcd63';ctx.stroke()
-    }
-    ctx.setLineDash([])
-    if(!compact&&h>=800&&w>=1120){
-      const x=w-145,y=76
-      ctx.textAlign='center';ctx.textBaseline='middle'
-      ctx.font='550 11px system-ui'
-      ;['Time','Team','Control'].forEach((label,i)=>{
-        const [u,v]=camera([0,1,2].map(n=>Number(n===i)),view.yaw,view.pitch)
-        const color=['#73f3d9','#97adff','#ef9dcd'][i]
-        ctx.strokeStyle=color;ctx.fillStyle=color
-        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+u*50,y+v*45);ctx.stroke()
-        ctx.beginPath();ctx.arc(x+u*50,y+v*45,3,0,turn);ctx.fill()
-        ctx.fillText(label,x+u*78,y+v*57+(v>0?6:-5))
-      })
+    ctx.restore()
+    if(view.exact){
+      ctx.save()
+      ctx.beginPath();ctx.rect(left,top-4,right-left,bottom-top+8);ctx.clip()
+      drawExact()
+      ctx.restore()
+      return
     }
     const ordered=targets.slice().sort((a,b)=>a.z-b.z||a.i-b.i)
     for(const p of ordered){
@@ -252,6 +317,11 @@ export function world(canvas,onSelect,change){
     for(const p of ordered.sort((a,b)=>Number(a.focus||a.id===hover)-Number(b.focus||b.id===hover))){
       const over=p.id===hover
       if(!p.label&&!over)continue
+      if(over&&(!p.label||p.short)&&!p.focus){
+        const width=p.name.length*7+18
+        badge(ctx,clamp(p.x,left+width/2,right-width/2),p.y+(p.y<top+50?p.r+17:-p.r-17),p.name,p.color,width)
+        continue
+      }
       const {x,y,r,focus,name,color}=p
       ctx.font=(focus?'650 14px':'500 12px')+' system-ui,sans-serif'
       const len=ctx.measureText(name).width+18,tx=clamp(x,len/2,w-len/2),ty=y+r+15
@@ -261,6 +331,7 @@ export function world(canvas,onSelect,change){
       }
       ctx.shadowColor='#030611';ctx.shadowBlur=5
       ctx.fillStyle=focus||over?'white':'#e0e7f6';ctx.fillText(name,tx,ty+1)
+      if(p.short)continue
       const price=p.item.quote
       ctx.font='550 11px system-ui'
       ctx.fillStyle=p.item.over?'#ffb998':focus?'#84ffe3':'#c6def2'
@@ -269,6 +340,56 @@ export function world(canvas,onSelect,change){
         ctx.fillText((i===0&&p.item.over?'↑ ':'')+text,tx,ty+20+14*i,limit)
       })
       ctx.shadowBlur=0
+    }
+    drawTags()
+    if(active){
+      const anchor=projection.clip(active.anchor)
+      const dx=active.x-anchor[0],dy=active.y-anchor[1],length=Math.hypot(dx,dy)
+      if(length>active.r){
+        const edge=[active.x-dx*active.r/length,active.y-dy*active.r/length]
+        line(ctx,anchor,edge,'#08112698',3)
+        line(ctx,anchor,edge,'#ffffffcd',1.3)
+      }
+      if(Math.hypot(anchor[0]-active.anchor[0],anchor[1]-active.anchor[1])<.01){
+        dot(ctx,anchor,5.5,'#081126')
+        dot(ctx,anchor,3.5,'#fff')
+      }else badge(ctx,anchor[0],anchor[1],'Zoom out','#fff',69)
+    }
+  }
+  function drawTags(){
+    for(const t of projection.tags)badge(ctx,t.x,t.y,t.text,axisColors[t.i],2*t.half)
+  }
+  function groups(){
+    const bins=new Map()
+    for(const p of targets){
+      const key=p.vector.join(',')
+      if(!bins.has(key))bins.set(key,[])
+      bins.get(key).push(p)
+    }
+    return [...bins.values()].sort((a,b)=>a.some(p=>p.focus)-b.some(p=>p.focus))
+  }
+  function drawExact(){
+    drawTags()
+    let labeled
+    for(const group of groups()){
+      const p=group.find(p=>p.focus)||group.find(p=>p.id===hover)||group[0]
+      if(p.id===hover||(!labeled&&p.focus))labeled=p
+      const [x,y]=p.anchor,r=p.focus?12:9
+      ctx.globalAlpha=group.every(p=>p.item.over)&&!p.focus?.45:1
+      halo(ctx,x,y,r*3,p.color)
+      dot(ctx,p.anchor,r+2,p.focus?'white':'#95b3d5')
+      dot(ctx,p.anchor,r,'#0c182b')
+      if(group.length>1){
+        ctx.fillStyle='white';ctx.font='650 12px system-ui'
+        ctx.fillText(group.length,x,y)
+      }else dot(ctx,p.anchor,r-3,p.color)
+      ctx.globalAlpha=1
+    }
+    if(labeled){
+      const {top,bottom,left,right}=projection.bounds
+      const [x,y]=labeled.anchor
+      const width=labeled.name.length*7+18
+      badge(ctx,clamp(x,left+width/2,right-width/2),clamp(y+(y<top+50?34:-34),top+12,bottom-12),labeled.name,'#ffffff',width)
     }
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
@@ -291,8 +412,17 @@ export function world(canvas,onSelect,change){
     draw()
     if(moving||spin)schedule()
   }
-  function hit(e){
+  function hit(e,preview=false){
     const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
+    if(view.exact){
+      const dist=g=>Math.hypot(g[0].anchor[0]-x,g[0].anchor[1]-y)
+      const group=groups().sort((a,b)=>dist(a)-dist(b))[0]
+      if(group&&dist(group)<17){
+        const index=group.findIndex(p=>p.id===view.host)
+        return group[preview?Math.max(index,0):(index+1)%group.length].id
+      }
+      return
+    }
     return targets.find(p=>Math.hypot(p.x-x,p.y-y)<Math.max(14,p.r+3)||
       (p.label&&Math.abs(p.x-x)<p.half&&y>p.y+p.r&&y<p.y+p.bottom))?.id
   }
@@ -309,7 +439,7 @@ export function world(canvas,onSelect,change){
   canvas.onpointermove=e=>{
     if(!e.isPrimary)return
     if(!drag){
-      const id=hit(e)
+      const id=hit(e,true)
       if(id!==hover){hover=id;canvas.style.cursor=id?'pointer':'grab';schedule()}
       return
     }

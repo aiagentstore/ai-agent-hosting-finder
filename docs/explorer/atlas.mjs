@@ -1,5 +1,5 @@
 import {priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
-import {world} from './world.mjs'
+import {world,axisColors as accents} from './world.mjs'
 
 const $=s=>document.querySelector(s)
 const paths={
@@ -31,7 +31,6 @@ function dialog(title){
   modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-const accents=['#62edd6','#97adff','#ef9dcd']
 const explanations=[
   'Hosted runtimes, recurring work and web automation. Check whether the selected tools can run together.',
   'Spoken replies, voice conversations, briefings and coordination across agents.',
@@ -134,8 +133,20 @@ async function start(){
     for(const text of quote.alternatives)el('small',text,rate).className='prepay'
     rate.classList.toggle('over',over)
     rate.onclick=()=>terms(3)
+    $('#exact').setAttribute('aria-pressed',state.exact)
+    $('#exact').textContent=state.exact?'Show planets':'Exact points'
+    $('#hint').textContent=state.exact?'Numbered points group ties · Tap again to cycle':'Drag to rotate · Planets spread out · White dot = exact position'
+    const midpoints=data.map(d=>(d.timing.low+d.timing.high)/2)
+    const range=minutes(Math.min(...midpoints),Math.max(...midpoints))
+    $('#axisKey').setAttribute('aria-label','Coordinates for '+p.name+'. Select an axis for the calculation.')
+    $('#axisKey button').title='Estimated midpoints across hosts · '+range
+    const axisButtons=document.querySelectorAll('#axisKey button')
     $('#metrics').replaceChildren()
     axes.forEach((name,i)=>{
+      const axis=axisButtons[i]
+      axis.style.setProperty('--tone',accents[i])
+      axis.querySelector('strong').textContent=values[i]+' ›'
+      axis.onclick=()=>terms(i)
       const btn=el('button','',$('#metrics'))
       btn.style.setProperty('--tone',accents[i])
       el('span',i===0?'Est. launch + scale':name,btn)
@@ -368,9 +379,9 @@ async function start(){
   $('#details').onclick=()=>details()
   $('#guide').onclick=()=>{
     dialog('Reading the map')
-    el('p','Position compares platforms. Planet size shows how well the documented features match your priorities. Select a planet and open any axis on its card for the underlying checks.',body)
+    el('p','Follow each arrow from the common origin. X points toward longer setup, Y toward more team tools and Z toward more control. The colored guides trace the selected host’s scores. Select an axis above the map for the calculation.',body)
     const descriptions=[
-      'Fast → time-consuming. Compare the estimated time to launch and connect your team. Edit minutes and capacity assumptions in the time chart. The map uses the midpoint of each range on a logarithmic scale. These are scenarios, not measurements.',
+      'Fast → time-consuming. Compare the estimated time to launch and connect your team. Edit minutes and capacity assumptions in the time chart. The map runs from the shortest to the longest estimated midpoint on a logarithmic scale. If all estimates tie, every host starts at the same end. These are scenarios, not measurements.',
       'Independent work → coordinated work. Nine checks include delegation, handoffs, human decisions and oversight. Agent counts are excluded.',
       'Fewer documented options → more options. Seven checks cover shell access, keys, runtimes, lifecycle controls, Docker, files and local models.'
     ]
@@ -383,11 +394,15 @@ async function start(){
     el('p','Euro offers use the ECB rate on '+fx.date+' of $'+fx.eurUsd+' per euro.',body)
     el('h3','Priority match',body)
     el('p','Each slider weights five questions from 0 to 10. Zero skips them. Only listed answers earn points. Divide earned points by all active weights across the questions. Select any slider title to inspect its evidence. Unknown means unverified.',body)
-    el('p','Camera angle, selection and space for labels also affect the view. Choose List to compare exact percentages.',body)
+    el('p','Larger planets have a stronger priority match. Selection enlarges one planet. When labels need space, a white line connects the selected planet to its exact position. Choose Exact points to remove spacing and see ties. Each number counts hosts at the same point.',body)
     el('p','AI Agent Store publishes this comparison. AI Agent Teams opens selected and has deeper coverage. All hosts use the same formula. The cost controls measure billing flexibility, not dollar amounts.',body)
     el('a','Inspect the dataset ↗',body).href='../providers.json'
   }
-  $('#axisKey').onclick=$('#guide').onclick
+  $('#exact').onclick=()=>{
+    state.exact=!state.exact
+    if(state.exact&&state.zoom>100)state.zoom=100
+    render(true)
+  }
   const spin=value=>{
     spinning=value
     $('#spin').setAttribute('aria-pressed',value)

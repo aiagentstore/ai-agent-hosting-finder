@@ -112,7 +112,7 @@ export const presets = {
   'Mobile only':[0,0,0,0,0,0,10,0],
   'Business only':[0,0,0,0,0,0,0,10]
 }
-export const initial = {weights:presets.Balanced, host:'ai-agent-teams',yaw:-34,pitch:-25,budget:noLimit,roles:5,mesh:true,grow:false,times:defaults,zoom:100,list:false}
+export const initial = {weights:presets.Balanced, host:'ai-agent-teams',yaw:34,pitch:29,exact:false,budget:noLimit,roles:5,mesh:true,grow:false,times:defaults,zoom:100,list:false}
 export function readView(hash,providers){
   const params=new URLSearchParams(hash.replace(/^#/,''))
   const times=params.get('times')?.split(',')||[]
@@ -125,7 +125,7 @@ export function readView(hash,providers){
     host:providers.find(p=>p.id===params.get('host'))?.id || initial.host,
     roles:number('roles',1,12),mesh:params.get('layout')!=='lead',grow:params.get('grow')==='1',
     times:times.length===defaults.length&&times.every(t=>/^\d{1,2}$/.test(t))?times.map(Number):[...defaults],
-    budget:number('budget',0,noLimit),yaw:number('yaw',-180,180),pitch:number('pitch',-70,70),zoom:number('zoom',65,180),list:params.get('view')==='list'
+    budget:number('budget',0,noLimit),yaw:number('yaw',-180,180),pitch:number('pitch',-70,70),zoom:number('zoom',65,180),list:params.get('view')==='list',exact:params.get('exact')==='1'
   }
 }
 export function link(view){
@@ -136,6 +136,7 @@ export function link(view){
   if(!view.mesh)parts.push('layout=lead')
   if(view.grow)parts.push('grow=1')
   if(String(view.times)!==String(defaults))parts.push('times='+view.times.join(','))
+  if(view.exact)parts.push('exact=1')
   if(view.list) parts.push('view=list')
   return '#'+parts.join('&')
 }

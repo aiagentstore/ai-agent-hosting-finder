@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
-import {camera} from './docs/explorer/world.mjs'
+import {camera,chart} from './docs/explorer/world.mjs'
 const {providers,capabilities}=JSON.parse(readFileSync('docs/providers.json'))
 
 test('map questions have published evidence and equal weight capacity',()=>{
@@ -34,7 +34,7 @@ test('conditional, unknown, disabled and roadmap claims are distinct',()=>{
 test('shared map and list views round-trip and invalid links fall back safely',()=>{
   for(const {id} of providers){
     for(const list of [true,false]){
-      const state={...initial,roles:11,grow:true,mesh:false,budget:42,times:[0,1,2,3,4,5,6,7],weights:[0,1,2,6,10,7,3,9],host:id,yaw:-103,pitch:57,zoom:115,list}
+      const state={...initial,roles:11,grow:true,exact:true,mesh:false,budget:42,times:[0,1,2,3,4,5,6,7],weights:[0,1,2,6,10,7,3,9],host:id,yaw:-103,pitch:57,zoom:115,list}
       assert.deepEqual(readView(link(state),providers),state)
     }
   }
@@ -165,4 +165,31 @@ test('rate labels distinguish shared hosting from per-agent billing and flag unk
     if(q.usd!==null)assert.ok(q.rate.endsWith('per '+c.unit))
     for(const text of q.alternatives)assert.match(text,/upfront for \d+ mo/)
   }
+})
+
+const frame={left:35,right:810,top:102,bottom:652}
+test('guides and exact positions use the same camera across rotation',()=>{
+  const data=providers.map(p=>measure(p,initial.weights))
+  for(const [yaw,pitch] of [[34,29],[0,0],[-90,0],[-123,48],[180,-70]]){
+    const {origin,ends,normalize,project}=chart({...initial,yaw,pitch},data,frame)
+    for(const item of data){
+      const fractions=normalize(item),point=project(fractions)
+      assert(fractions.every(v=>v>=0&&v<=1))
+      for(const i of [0,1]){
+        const fromAxes=fractions.reduce((sum,n,k)=>sum+n*(ends[k][i]-origin[i]),origin[i])
+        assert(Math.abs(fromAxes-point[i])<1e-8)
+      }
+    }
+  }
+})
+test('equal setup time, ties and changes in priorities preserve exact positions',()=>{
+  const data=providers.map(p=>measure(p,initial.weights))
+  const {normalize}=chart(initial,data,frame)
+  const point=id=>normalize(data.find(item=>item.p.id===id))
+  assert.deepEqual(point('ai-agent-teams'),[0,1,4/7])
+  assert.deepEqual(point('nova'),point('molted'))
+  assert.deepEqual(point('nova'),normalize(measure(host('nova'),presets.Agency)))
+  const tied=data.map(item=>({...item,timing:{low:0,high:0}}))
+  const plot=chart(initial,tied,frame)
+  assert(tied.every(d=>plot.normalize(d)[0]===0))
 })
