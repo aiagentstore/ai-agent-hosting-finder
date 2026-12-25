@@ -12,42 +12,963 @@
 <main>
 <div class="intro"><small>HOSTING DIRECTORY &nbsp; / &nbsp; 4 PROVIDERS</small>
 <h1>Where should your agents run?</h1>
-<p>Choose what you need from an OpenClaw, Hermes or Paperclip host. Check the evidence behind every match.</p></div>
-<div class="presets" hidden><button data-preset="hermes,openclaw,mixed" aria-pressed="false">Mixed agent team</button><button data-preset="browser,takeover,sessions" aria-pressed="false">Browser work</button><button data-preset="brand,domain,stripe,pricing" aria-pressed="false">White-label sales</button><button data-preset="openclaw,ssh,keys" aria-pressed="false">Developer access</button><button data-preset="local" aria-pressed="false">Connect a local model</button></div>
+<p>Choose what you need from an OpenClaw, Hermes or Paperclip host. Search 153 capabilities and see how each one works, where to find it and what limits apply.</p></div>
+<div class="presets" hidden><button data-preset="hermes,openclaw,mixed" aria-pressed="false">Mixed agent team</button><button data-preset="daily-news,news-audio,voice" aria-pressed="false">Morning briefing</button><button data-preset="blockers,suggestions,suggestion-progress" aria-pressed="false">Review decisions</button><button data-preset="android,listen,mobile-alerts" aria-pressed="false">Android app</button><button data-preset="browser,takeover,sessions" aria-pressed="false">Browser work</button><button data-preset="brand,domain,stripe,pricing" aria-pressed="false">White-label sales</button><button data-preset="openclaw,ssh,keys" aria-pressed="false">Developer access</button><button data-preset="local" aria-pressed="false">Connect a local model</button></div>
 <div class="layout">
 <aside hidden><div class="row"><h2>Requirements</h2><button id="clear">Clear all</button></div>
-<details open><summary>Hosting <span></span></summary>
-  <label><input type="checkbox" value="openclaw">Managed OpenClaw</label><label><input type="checkbox" value="hermes">Managed Hermes Agent</label><label><input type="checkbox" value="mixed">Hermes and OpenClaw running together</label><label><input type="checkbox" value="sharing">Multiple agents on one computer</label><label><input type="checkbox" value="paperclip">Managed Paperclip</label><label><input type="checkbox" value="restore">Backups</label><label><input type="checkbox" value="ssh">SSH access</label><label><input type="checkbox" value="docker">Bring a Docker application</label></details><details ><summary>Models and tools <span></span></summary>
-  <label><input type="checkbox" value="keys">Bring your own model API key</label><label><input type="checkbox" value="local">Connect a local model over VPN</label><label><input type="checkbox" value="models">Model access through the host</label><label><input type="checkbox" value="browser">Agent browser automation</label><label><input type="checkbox" value="sessions">Persistent browser profiles</label><label><input type="checkbox" value="takeover">Take control of the agent browser</label><label><input type="checkbox" value="proxy">Residential proxy options</label><label><input type="checkbox" value="channels">Messaging integrations</label></details><details ><summary>Running a team <span></span></summary>
-  <label><input type="checkbox" value="schedules">Recurring assignments</label><label><input type="checkbox" value="native">Native agent interfaces</label><label><input type="checkbox" value="tasks">Shared tasks and handoffs</label><label><input type="checkbox" value="manager">Delegate team coordination</label><label><input type="checkbox" value="voice">Voice briefings</label><label><input type="checkbox" value="observers">Private oversight reports</label><label><input type="checkbox" value="chat">Monitor several chats at once</label><label><input type="checkbox" value="files">Shared files with permissions</label><label><input type="checkbox" value="external">External agent reporting</label><label><input type="checkbox" value="usage">Usage by agent and model</label><label><input type="checkbox" value="repair">AI-assisted recovery</label><label><input type="checkbox" value="rental">Short nonrenewing rentals</label></details><details ><summary>Reselling <span></span></summary>
-  <label><input type="checkbox" value="brand">White-label client portal</label><label><input type="checkbox" value="domain">Custom portal domain</label><label><input type="checkbox" value="stripe">Stripe customer billing</label><label><input type="checkbox" value="pricing">Set retail prices</label><label><input type="checkbox" value="markup">Markup on extra AI usage</label><label><input type="checkbox" value="demo">Branded interactive demo</label><label><input type="checkbox" value="analytics">Storefront conversion tracking</label><label><input type="checkbox" value="handoff">Transfer a team setup to a client</label><label><input type="checkbox" value="onboarding">Time-limited onboarding access</label><label><input type="checkbox" value="infrastructure">Resell your own server provider</label></details>
+<label class="search">Find a feature<input id="search" type="search" autocomplete="off" placeholder="Try voice, blockers, invoices"></label>
+<div id="found" role="status"></div>
+<details ><summary>Decisions and improvements <span></span></summary>
+  <label><input type="checkbox" value="blockers">Owner blocker queue</label><label><input type="checkbox" value="blocker-discussion">Blocker comments and corrections</label><label><input type="checkbox" value="suggestions">Agent improvement suggestions</label><label><input type="checkbox" value="suggestion-decisions">Discuss, revise and decide proposals</label><label><input type="checkbox" value="suggestion-progress">Accepted work and delivery tracking</label><label><input type="checkbox" value="delegated-decisions">Delegated decisions on improvements</label><label><input type="checkbox" value="suggestion-limits">Per-agent proposal limits</label></details><details ><summary>Daily news and voice <span></span></summary>
+  <label><input type="checkbox" value="daily-news">Daily agent conversation summaries</label><label><input type="checkbox" value="news-history">Team and agent briefing history</label><label><input type="checkbox" value="news-audio">Listen to one or all daily summaries</label><label><input type="checkbox" value="news-settings">Choose the briefing schedule and model</label><label><input type="checkbox" value="voice">Voice briefings</label><label><input type="checkbox" value="voice-actions">Account-wide voice commands</label><label><input type="checkbox" value="voice-analytics">Ask questions about dashboard data</label><label><input type="checkbox" value="team-voice">Live team voice consultation</label><label><input type="checkbox" value="agent-call">Talk directly to an AI employee</label><label><input type="checkbox" value="caller-test">Caller simulation and voice preview</label><label><input type="checkbox" value="phone-answering">Inbound calls and message taking</label><label><input type="checkbox" value="quick-voice">Dictate and edit a message</label><label><input type="checkbox" value="discuss">Voice Copilot for one agent</label><label><input type="checkbox" value="listen">Listen to individual agent replies</label><label><input type="checkbox" value="voice-controls">Interruptible voice and transcripts</label></details><details ><summary>Mobile access <span></span></summary>
+  <label><input type="checkbox" value="android">Android app</label><label><input type="checkbox" value="pairing">QR sign-in and workspace codes</label><label><input type="checkbox" value="mobile-alerts">Android notification controls</label><label><input type="checkbox" value="background-voice">Manager calls with the screen locked</label></details><details ><summary>Chat and attention <span></span></summary>
+  <label><input type="checkbox" value="chat">Monitor several chats at once</label><label><input type="checkbox" value="views">Personal Chat Wall layouts</label><label><input type="checkbox" value="steer">Queue, edit, cancel and steer messages</label><label><input type="checkbox" value="history">Cross-agent conversation search</label><label><input type="checkbox" value="importance">Message importance filtering</label><label><input type="checkbox" value="mark">Quote, react, pin and bookmark</label><label><input type="checkbox" value="images">Screenshots in chat</label></details><details ><summary>Teams and supervision <span></span></summary>
+  <label><input type="checkbox" value="team-setup">Team templates and operating rules</label><label><input type="checkbox" value="manager">Delegate team coordination</label><label><input type="checkbox" value="account-manager">Delegate routine account operations</label><label><input type="checkbox" value="conversations">Agent-to-agent conversations</label><label><input type="checkbox" value="webhooks">External conversation webhooks</label><label><input type="checkbox" value="authority">Two-way authority settings</label><label><input type="checkbox" value="profiles">Daily agent profiles and comparison</label><label><input type="checkbox" value="assessments">Manager assessments and owner corrections</label><label><input type="checkbox" value="tasks">Shared tasks and handoffs</label><label><input type="checkbox" value="coordination">Native coordination tools</label><label><input type="checkbox" value="workspace">Invite human collaborators</label><label><input type="checkbox" value="membership">Invitation and membership history</label><label><input type="checkbox" value="observers">Private oversight reports</label><label><input type="checkbox" value="observer-access">Separate Observer permissions and PIN</label><label><input type="checkbox" value="observer-alerts">Private questions and Observer alerts</label></details><details ><summary>Company knowledge and files <span></span></summary>
+  <label><input type="checkbox" value="dna">Company DNA and owner-approved guidance</label><label><input type="checkbox" value="learnings">Searchable Company Learnings</label><label><input type="checkbox" value="workspace-files">Individual agent file access</label><label><input type="checkbox" value="files">Shared files with permissions</label><label><input type="checkbox" value="documents">Document extraction and downloads</label><label><input type="checkbox" value="file-history">Version history, milestones and trash</label><label><input type="checkbox" value="file-conflicts">Concurrent edit protection</label><label><input type="checkbox" value="variables">Encrypted variables and protected input</label><label><input type="checkbox" value="secret-entry">Private credential entry from chat</label></details><details open><summary>Hosting <span></span></summary>
+  <label><input type="checkbox" value="openclaw">Managed OpenClaw</label><label><input type="checkbox" value="hermes">Managed Hermes Agent</label><label><input type="checkbox" value="mixed">Hermes and OpenClaw running together</label><label><input type="checkbox" value="sharing">Multiple agents on one computer</label><label><input type="checkbox" value="capacity">Computer resource monitoring</label><label><input type="checkbox" value="lifecycle">Stop, restart and resume</label><label><input type="checkbox" value="persistence">Persistent agent state</label><label><input type="checkbox" value="schedules">Recurring assignments</label><label><input type="checkbox" value="schedule-health">Schedule incident history</label><label><input type="checkbox" value="native">Native agent interfaces</label><label><input type="checkbox" value="paperclip">Managed Paperclip</label><label><input type="checkbox" value="ssh">SSH access</label><label><input type="checkbox" value="docker">Bring a Docker application</label><label><input type="checkbox" value="firewall">Inbound firewall configuration</label><label><input type="checkbox" value="region">Change server region</label></details><details ><summary>Launch and configuration <span></span></summary>
+  <label><input type="checkbox" value="brief">First agent from a work brief</label><label><input type="checkbox" value="generate">Generate editable setup files</label><label><input type="checkbox" value="import">Blank setup or uploaded instructions</label><label><input type="checkbox" value="kits">Starter kits</label><label><input type="checkbox" value="clone">Clone a reusable setup</label><label><input type="checkbox" value="native-tools">Native skills, tools and subagents</label><label><input type="checkbox" value="models">Model access through the host</label><label><input type="checkbox" value="model-switch">Per-agent models and reasoning settings</label><label><input type="checkbox" value="keys">Bring your own model API key</label><label><input type="checkbox" value="local">Connect a local model over VPN</label></details><details ><summary>Browser and channels <span></span></summary>
+  <label><input type="checkbox" value="browser">Agent browser automation</label><label><input type="checkbox" value="sessions">Persistent browser profiles</label><label><input type="checkbox" value="takeover">Take control of the agent browser</label><label><input type="checkbox" value="terminal">Browser-based terminal</label><label><input type="checkbox" value="proxy">Residential proxy options</label><label><input type="checkbox" value="channels">Messaging integrations</label><label><input type="checkbox" value="whatsapp">Reusable WhatsApp profiles</label><label><input type="checkbox" value="manager-browser">Delegated browser assistance</label></details><details ><summary>External agents and developer tools <span></span></summary>
+  <label><input type="checkbox" value="external">External agent reporting</label><label><input type="checkbox" value="scopes">Per-service external permissions</label><label><input type="checkbox" value="chat-sharing">External chat sharing controls</label><label><input type="checkbox" value="connector">Local Codex and Claude Code connectors</label><label><input type="checkbox" value="report-updates">Reporting instruction updates</label><label><input type="checkbox" value="admin-access">Scoped AI inspection and management</label><label><input type="checkbox" value="approvals">Review and approve specific actions</label><label><input type="checkbox" value="muse">Muse connector</label><label><input type="checkbox" value="external-usage">External usage trends</label></details><details ><summary>Dashboards and evidence <span></span></summary>
+  <label><input type="checkbox" value="activity">Choose what each agent reports</label><label><input type="checkbox" value="custom">Agent-built dashboards</label><label><input type="checkbox" value="compare">Compare, inspect and export results</label><label><input type="checkbox" value="activity-api">Activity API and event corrections</label><label><input type="checkbox" value="offline-queue">Offline activity reporting client</label><label><input type="checkbox" value="social">Social activity reporting</label><label><input type="checkbox" value="outreach">Outreach funnel and outcome tracking</label><label><input type="checkbox" value="workrooms">Specialist workrooms</label><label><input type="checkbox" value="goals">Goals, milestones and progress</label></details><details ><summary>Sales, mail and business operations <span></span></summary>
+  <label><input type="checkbox" value="business">Separate business areas and customer flows</label><label><input type="checkbox" value="transfers">Work transfers and outcome evidence</label><label><input type="checkbox" value="overdue">Overdue work checks</label><label><input type="checkbox" value="sales-handoff">Sales handoff receipts</label><label><input type="checkbox" value="mail">Shared sent-mail history</label><label><input type="checkbox" value="exclusions">Shared contact blocklist</label><label><input type="checkbox" value="mail-privacy">Mail content storage preferences</label><label><input type="checkbox" value="receipts">Stripe and PayPal receipt verification</label><label><input type="checkbox" value="attribution">Revenue attribution by role and flow</label></details><details ><summary>Recovery, plans and usage <span></span></summary>
+  <label><input type="checkbox" value="diagnostics">Logs and connection diagnostics</label><label><input type="checkbox" value="restore">Backups</label><label><input type="checkbox" value="backup-health">Automatic backup health and recovery progress</label><label><input type="checkbox" value="updates">Managed runtime updates</label><label><input type="checkbox" value="rollback">Runtime version rollback</label><label><input type="checkbox" value="repair">AI-assisted recovery</label><label><input type="checkbox" value="support">Issue reports and support history</label><label><input type="checkbox" value="rental">Short nonrenewing rentals</label><label><input type="checkbox" value="extend">Extend a rental or keep it monthly</label><label><input type="checkbox" value="upgrade">Prorated computer upgrades</label><label><input type="checkbox" value="usage">Usage by agent and model</label><label><input type="checkbox" value="allowance">Weekly usage and pause controls</label><label><input type="checkbox" value="usage-warning">Usage reminders and reset countdown</label><label><input type="checkbox" value="recharge">Automatic top-ups and monthly caps</label><label><input type="checkbox" value="billing">Invoices and renewal management</label></details><details ><summary>Reselling <span></span></summary>
+  <label><input type="checkbox" value="brand">White-label client portal</label><label><input type="checkbox" value="domain">Custom portal domain</label><label><input type="checkbox" value="login">Branded sign-in and legal pages</label><label><input type="checkbox" value="builder">AI storefront generation</label><label><input type="checkbox" value="editor">Visual editing and preview</label><label><input type="checkbox" value="demo">Branded interactive demo</label><label><input type="checkbox" value="mobile-brand">Branded access in a shared Android app</label><label><input type="checkbox" value="pricing">Set retail prices</label><label><input type="checkbox" value="custom-plans">Multi-computer quote calculator</label><label><input type="checkbox" value="store-options">Storefront rentals and model recommendations</label><label><input type="checkbox" value="stripe">Stripe customer billing</label><label><input type="checkbox" value="markup">Markup on extra AI usage</label><label><input type="checkbox" value="earnings">Reseller payment ledger</label><label><input type="checkbox" value="economics">Interactive reseller earnings estimates</label><label><input type="checkbox" value="analytics">Storefront conversion tracking</label><label><input type="checkbox" value="ads">Consent-aware advertising events</label><label><input type="checkbox" value="clients">Customer invitations and separate workspaces</label><label><input type="checkbox" value="handoff">Transfer a team setup to a client</label><label><input type="checkbox" value="onboarding">Time-limited onboarding access</label><label><input type="checkbox" value="inbox">Customer support inbox and reply address</label><label><input type="checkbox" value="infrastructure">Resell your own server provider</label></details>
 <button class="jump">View results ↓</button></aside>
 <section id="results"><div class="row"><h2 aria-live="polite">All providers</h2><button id="share" hidden>Copy search link</button></div>
 <div id="active"></div>
-<p class="hint">Unknown means the sources reviewed did not confirm a feature. Plans and add-ons vary.</p>
+<p class="hint">Unknown means we could not confirm support. Conditional features require extra checks. AI Agent Store maintains this comparison and covers its own product in more detail.</p>
 <noscript>All profiles are available below. Enable JavaScript to filter them.</noscript>
 <div id="cards">
 <article><div class="row"><h3>AI Agent Teams</h3><span class="score"></span></div>
 <small>BY AI AGENT STORE</small>
 <p>Coordinate specialists across Hermes and OpenClaw, take over a browser for sign-in or sell a branded service to clients.</p><p class="limit">Concurrent work depends on memory and browser load. Monthly plans share a weekly allowance across models, voice and proxies. Reselling requires separate paid setup.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (32)</summary>
-<div class="fact" data-id="openclaw"><strong>Managed OpenClaw</strong> · <a href="https://aiagentstore.ai/agent-teams/superusers">Source ↗</a><br>Run OpenClaw in a hosted workspace with its own tools.</div><div class="fact" data-id="hermes"><strong>Managed Hermes Agent</strong> · <a href="https://aiagentstore.ai/agent-teams/superusers">Source ↗</a><br>Choose Hermes for an agent and keep its native workflow.</div><div class="fact" data-id="mixed"><strong>Hermes and OpenClaw running together</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Choose the software per agent. A Hermes researcher and an OpenClaw operator can work concurrently in the same workspace.</div><div class="fact" data-id="sharing"><strong>Multiple agents on one computer</strong> · <a href="https://aiagentstore.ai/rent-ai-agent">Source ↗</a><br>Add agents to an existing computer while capacity permits. Browser-heavy workloads leave less room for other agents.</div><div class="fact" data-id="restore"><strong>Backups</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Restore an agent’s saved state before retrying a change. This cannot undo actions in third-party services.</div><div class="fact" data-id="models"><strong>Model access through the host</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Select models and supported reasoning settings per agent. Use the included allowance and choose whether to pause or buy more when it runs out.</div><div class="fact" data-id="browser"><strong>Agent browser automation</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Let agents use their hosted browsers to work in web applications.</div><div class="fact" data-id="sessions"><strong>Persistent browser profiles</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Keep tabs, settings and supported extension state in the agent profile. Sites can still require a new sign-in.</div><div class="fact" data-id="takeover"><strong>Take control of the agent browser</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Watch Live Agent Desktop, take exclusive control to sign in, then hand the browser back.</div><div class="fact" data-id="proxy"><strong>Residential proxy options</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Select static or rotating residential routing where available. Reserved IPs can consume allowance while an agent is stopped.</div><div class="fact" data-id="channels"><strong>Messaging integrations</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Connect supported Slack, Telegram or WhatsApp accounts through the agent gateway.</div><div class="fact" data-id="schedules"><strong>Recurring assignments</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Schedule recurring work in the agent’s own interface. Execution requires a running agent and available usage.</div><div class="fact" data-id="native"><strong>Native agent interfaces</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Open the original Hermes or OpenClaw interface to edit schedules, tools and settings.</div><div class="fact" data-id="tasks"><strong>Shared tasks and handoffs</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Assign work with deadlines and track which agent owns the next step in the activity feed.</div><div class="fact" data-id="manager"><strong>Delegate team coordination</strong> · <a href="https://aiagentstore.ai/agent-teams/business">Source ↗</a><br>Put a lead in charge of progress checks and coordination. Account manager access expands its authority over routine operations.</div><div class="fact" data-id="voice"><strong>Voice briefings</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Ask Voice Manager about blockers and priorities using records it has permission to read.</div><div class="fact" data-id="observers"><strong>Private oversight reports</strong> · <a href="https://aiagentstore.ai/agent-teams/business">Source ↗</a><br>Private Observers follow manager conversations and deliver risk alerts and daily decision summaries to selected viewers.</div><div class="fact" data-id="chat"><strong>Monitor several chats at once</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Chat Wall displays up to 40 conversations together. This display limit says nothing about compute capacity.</div><div class="fact" data-id="files"><strong>Shared files with permissions</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Give selected specialists read or edit access to working files and recover previous versions.</div><div class="fact" data-id="external"><strong>External agent reporting</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Accept scoped activity reports over HTTP or MCP while an external agent continues to run elsewhere.</div><div class="fact" data-id="usage"><strong>Usage by agent and model</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Break down recorded consumption by agent, model and service to identify costly workflows.</div><div class="fact" data-id="repair"><strong>AI-assisted recovery</strong> · <a href="https://aiagentstore.ai/agent-teams/business/features">Source ↗</a><br>Expert Repair can inspect diagnostics for an unresponsive agent. Native repairs require stopping the agent.</div><div class="fact" data-id="rental"><strong>Short nonrenewing rentals</strong> · <a href="https://aiagentstore.ai/rent-ai-agent">Source ↗</a><br>Rent a computer for one, three or seven days. Pick a rental for automatic expiry. The separate paid trial converts to monthly unless canceled.</div><div class="fact" data-id="brand"><strong>White-label client portal</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Sell through a branded storefront with separate customer workspaces and a support inbox.</div><div class="fact" data-id="domain"><strong>Custom portal domain</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Use a custom domain or subdomain with a dedicated sign-in and your company’s legal pages.</div><div class="fact" data-id="stripe"><strong>Stripe customer billing</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Connect Stripe to collect subscriptions and optional usage purchases. The platform deducts its share from customer payments.</div><div class="fact" data-id="pricing"><strong>Set retail prices</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Publish monthly offers with a retail markup and optional custom computer pricing.</div><div class="fact" data-id="markup"><strong>Markup on extra AI usage</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Earn a markup on optional additional usage as well as subscriptions without pre-funding a wallet.</div><div class="fact" data-id="demo"><strong>Branded interactive demo</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Let prospects try a first assignment inside a branded demo and return to checkout.</div><div class="fact" data-id="analytics"><strong>Storefront conversion tracking</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Follow the storefront funnel and configure Google Ads or Meta Pixel tracking.</div><div class="fact" data-id="handoff"><strong>Transfer a team setup to a client</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>Send clients a private link to reuse agent names, instructions, models and harnesses. Files, logins and prior chats stay behind.</div><div class="fact" data-id="onboarding"><strong>Time-limited onboarding access</strong> · <a href="https://aiagentstore.ai/white-label-agent-teams">Source ↗</a><br>A customer can grant a reseller temporary access for setup assistance.</div></details></article><article><div class="row"><h3>ClawHosters</h3><span class="score"></span></div>
+<details><summary>All documented features (145)</summary>
+<details class="topic"><summary>Decisions and improvements (7)</summary><section class="fact" data-id="blockers" data-state="listed">
+      <h4>Owner blocker queue</h4>
+      <p>An agent records the exact action it needs after checking alternatives. Review the evidence, mark items read and resolve them.</p>
+      <dl><dt>Problem</dt><dd>A login problem can stall an entire project without anyone noticing.</dd><dt>Example</dt><dd>Clear a verification prompt before a researcher misses a deadline.</dd><dt>Value</dt><dd>Find decisions that actually need a human without reading every chat.</dd><dt>Where</dt><dd>Blockers</dd><dt>Limits</dt><dd>Resolution records a decision. Confirm downstream work resumed.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="blocker-discussion" data-state="listed">
+      <h4>Blocker comments and corrections</h4>
+      <p>Discuss an obstacle, attach screenshots, inspect message delivery and add a correction without erasing the original resolution.</p>
+      <dl><dt>Problem</dt><dd>An agent can keep working from an outdated answer.</dd><dt>Example</dt><dd>Correct the export format and attach a screenshot of the required columns.</dd><dt>Value</dt><dd>Preserve a record of what changed and why.</dd><dt>Where</dt><dd>Blockers</dd><dt>Limits</dt><dd>Search history for earlier comments. Read status and resolution are separate.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="suggestions" data-state="listed">
+      <h4>Agent improvement suggestions</h4>
+      <p>Compare proposed improvements using the agent’s 1–100 estimates of impact, ease and risk.</p>
+      <dl><dt>Problem</dt><dd>A good idea can disappear inside a routine status update.</dd><dt>Example</dt><dd>Compare adding a validation step with replacing a whole import process.</dd><dt>Value</dt><dd>Pick improvements worth investigating before committing time.</dd><dt>Where</dt><dd>Suggestions</dd><dt>Limits</dt><dd>Scores are subjective. Higher risk means more potential harm.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="suggestion-decisions" data-state="listed">
+      <h4>Discuss, revise and decide proposals</h4>
+      <p>Ask questions, inspect revisions and add instructions when accepting. Denial closes the idea silently.</p>
+      <dl><dt>Problem</dt><dd>An initial proposal may be too broad to approve safely.</dd><dt>Example</dt><dd>Ask for a pilot covering five customers before accepting a rollout.</dd><dt>Value</dt><dd>Agree on scope before work starts.</dd><dt>Where</dt><dd>Suggestions</dd><dt>Limits</dt><dd>Acceptance asks the agent to act. It does not prove execution.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="suggestion-progress" data-state="listed">
+      <h4>Accepted work and delivery tracking</h4>
+      <p>Review delivery state, retry eligible failed handoffs and follow agent-reported execution progress.</p>
+      <dl><dt>Problem</dt><dd>A decision can be mistaken for a completed change.</dd><dt>Example</dt><dd>Check whether an accepted reporting fix reached the analyst and what it delivered.</dd><dt>Value</dt><dd>Distinguish a missed handoff from work still underway.</dd><dt>Where</dt><dd>Suggestions</dd><dt>Limits</dt><dd>Progress depends on agent reporting.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="delegated-decisions" data-state="listed">
+      <h4>Delegated decisions on improvements</h4>
+      <p>An authorized manager can discuss, accept or deny proposals from other agents and comment on or resolve blockers.</p>
+      <dl><dt>Problem</dt><dd>Small operational decisions can pile up between owner reviews.</dd><dt>Example</dt><dd>Ask a trusted lead to triage routine proposals and escalate pricing decisions.</dd><dt>Value</dt><dd>Reduce the owner’s queue without losing the discussion record.</dd><dt>Where</dt><dd>Account manager</dd><dt>Limits</dt><dd>An enabled grant can start work without asking you again and can expose business and mail records. Review its scope first.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="suggestion-limits" data-state="listed">
+      <h4>Per-agent proposal limits</h4>
+      <p>Set a limit on active proposals per agent and search historical decisions.</p>
+      <dl><dt>Problem</dt><dd>Too many ideas from one agent can crowd out better suggestions.</dd><dt>Example</dt><dd>Limit open proposals during a busy launch week.</dd><dt>Value</dt><dd>Keep the review queue manageable while retaining decisions.</dd><dt>Where</dt><dd>Suggestions → Settings</dd><dt>Limits</dt><dd>Lowering the limit can prompt agents to close excess ideas.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Daily news and voice (15)</summary><section class="fact" data-id="daily-news" data-state="listed">
+      <h4>Daily agent conversation summaries</h4>
+      <p>Summarize the last 24 hours of manager–employee messages. Choose a daily time, time zone and summary model in Settings.</p>
+      <dl><dt>Problem</dt><dd>Reading every exchange between agents can take longer than reviewing the work.</dd><dt>Example</dt><dd>Start the morning with yesterday’s decisions, risks and items waiting on someone.</dd><dt>Value</dt><dd>Catch changes across teams before the first meeting.</dd><dt>Where</dt><dd>Communication → Daily news</dd><dt>Limits</dt><dd>Enable Daily team news in Settings. Generation uses allowance or credits and requires relevant messages.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="news-history" data-state="listed">
+      <h4>Team and agent briefing history</h4>
+      <p>Filter by team, switch between agent summaries, review the last seven days or request a fresh edition.</p>
+      <dl><dt>Problem</dt><dd>A single recap can hide which specialist first raised a problem.</dd><dt>Example</dt><dd>Compare two days of the sales team’s updates before a pipeline review.</dd><dt>Value</dt><dd>Trace a problem back to the people and decisions involved.</dd><dt>Where</dt><dd>Communication → Daily news</dd><dt>Limits</dt><dd>Manual refresh can consume usage. Quiet days may have no bulletin.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="news-audio" data-state="listed">
+      <h4>Listen to one or all daily summaries</h4>
+      <p>Play the selected update with Listen or use Listen all for a sequence. Pause, resume or stop playback.</p>
+      <dl><dt>Problem</dt><dd>There may be no time to read a morning digest.</dd><dt>Example</dt><dd>Hear the whole team briefing while preparing for a meeting, then replay one agent’s update.</dd><dt>Value</dt><dd>Get the handoffs and risks in order without opening each thread.</dd><dt>Where</dt><dd>Communication → Daily news</dd><dt>Limits</dt><dd>Playback uses voice credits. It reads generated summaries.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="news-settings" data-state="listed">
+      <h4>Choose the briefing schedule and model</h4>
+      <p>Enable or pause automatic summaries and choose local delivery time, time zone and model.</p>
+      <dl><dt>Problem</dt><dd>A fixed reporting time can miss the end of a team’s working day.</dd><dt>Example</dt><dd>Schedule a digest after the overnight shift and use a lower-cost summary model.</dd><dt>Value</dt><dd>Match briefing time and processing cost to the team’s routine.</dd><dt>Where</dt><dd>Settings → Daily team news</dd><dt>Limits</dt><dd>Long exchanges can require several model calls. Playback is charged separately from generation.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="voice" data-state="listed">
+      <h4>Voice briefings</h4>
+      <p>Ask Voice Manager about blockers and priorities using records it has permission to read.</p>
+      <dl><dt>Problem</dt><dd>Owners need an overview across projects without asking every lead separately.</dd><dt>Example</dt><dd>Ask what changed overnight, which deadlines slipped and who needs your decision.</dd><dt>Value</dt><dd>Focus the next hour on unresolved work.</dd><dt>Where</dt><dd>Voice Manager</dd><dt>Limits</dt><dd>Account-wide context respects access permissions and available records.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="voice-actions" data-state="listed">
+      <h4>Account-wide voice commands</h4>
+      <p>Speak to Manager across the workspace, ask follow-up questions while navigating, dispatch work and request supported changes to teams, agents, files or settings.</p>
+      <dl><dt>Problem</dt><dd>A cross-team change otherwise involves several screens and repeated explanations.</dd><dt>Example</dt><dd>Ask Manager to find a stalled project and send a revised brief to its lead.</dd><dt>Value</dt><dd>Move from a briefing to a concrete assignment in one conversation.</dd><dt>Where</dt><dd>Voice Manager</dd><dt>Limits</dt><dd>Protected approvals, credentials and sign-ins stay with the owner.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="voice-analytics" data-state="listed">
+      <h4>Ask questions about dashboard data</h4>
+      <p>Ask for totals, comparisons, averages or underlying events from supported dashboards.</p>
+      <dl><dt>Problem</dt><dd>A chart alone rarely explains which campaign caused a change.</dd><dt>Example</dt><dd>Ask which agent booked more meetings last week and request the underlying records.</dd><dt>Value</dt><dd>Investigate results without manually building several reports.</dd><dt>Where</dt><dd>Voice Manager</dd><dt>Limits</dt><dd>Only reported events and supported metrics are available.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="team-voice" data-state="listed">
+      <h4>Live team voice consultation</h4>
+      <p>Talk to a manager for the selected team. It can read accessible history and consult relevant agents in their native sessions.</p>
+      <dl><dt>Problem</dt><dd>A decision needs input from more than one specialist.</dd><dt>Example</dt><dd>Ask research and sales to reconcile their views of a customer request.</dd><dt>Value</dt><dd>Compare answers in one conversation while specialists retain their context.</dd><dt>Where</dt><dd>Teams → Voice Team Chat</dd><dt>Limits</dt><dd>Consultations can start work and consume model usage.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="agent-call" data-state="conditional">
+      <h4>Talk directly to an AI employee</h4>
+      <p>Start a private live call with a supported agent. Spoken requests can start work and the conversation returns to its chat.</p>
+      <dl><dt>Problem</dt><dd>Typing a complicated assignment can interrupt a fast-moving review.</dd><dt>Example</dt><dd>Call the analyst, clarify a discrepancy and ask for an updated table.</dd><dt>Value</dt><dd>Continue work with the same specialist without rebuilding the brief.</dd><dt>Where</dt><dd>Chat Wall → Talk</dd><dt>Limits</dt><dd>Only where Talk is enabled for an eligible owner and computer. Short calls and agent work use allowance or credits.</dd></dl>
+      <div>Conditional · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="caller-test" data-state="conditional">
+      <h4>Caller simulation and voice preview</h4>
+      <p>Choose a voice, preview it and test how the agent answers a visitor from a caller-facing brief.</p>
+      <dl><dt>Problem</dt><dd>An internal assistant may know more than a caller should hear.</dd><dt>Example</dt><dd>Rehearse a customer asking about delivery times before offering phone support.</dd><dt>Value</dt><dd>Check public answers separately from private instructions.</dd><dt>Where</dt><dd>Chat Wall → Talk</dd><dt>Limits</dt><dd>Requires employee voice access. Browser tests consume voice usage and need no phone number.</dd></dl>
+      <div>Conditional · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="phone-answering" data-state="conditional">
+      <h4>Inbound calls and message taking</h4>
+      <p>Where a number is assigned, enable answering, set a caller brief and minute budget, and review recent calls.</p>
+      <dl><dt>Problem</dt><dd>Calls can arrive while a small team is busy.</dd><dt>Example</dt><dd>Let a caller ask about office hours or leave a message.</dd><dt>Value</dt><dd>Handle routine questions within a defined public brief.</dd><dt>Where</dt><dd>Chat Wall → Talk</dd><dt>Limits</dt><dd>Requires an assigned number and availability. Carrier charges may apply. Caller mode has no private chat or tool access.</dd></dl>
+      <div>Conditional · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="quick-voice" data-state="listed">
+      <h4>Dictate and edit a message</h4>
+      <p>Record a message, review the transcript and correct it before sending.</p>
+      <dl><dt>Problem</dt><dd>A misheard name or amount can change the assignment.</dd><dt>Example</dt><dd>Dictate a follow-up on mobile and check the customer name.</dd><dt>Value</dt><dd>Save typing while retaining control of the final wording.</dd><dt>Where</dt><dd>Chat Wall → Quick</dd><dt>Limits</dt><dd>Recording alone does not dispatch work.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/what-is-ai-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="discuss" data-state="listed">
+      <h4>Voice Copilot for one agent</h4>
+      <p>Talk through an idea with Voice Copilot and review the resulting draft before passing it to the selected agent.</p>
+      <dl><dt>Problem</dt><dd>A rough thought can be too ambiguous to execute.</dd><dt>Example</dt><dd>Turn a spoken product idea into a brief with acceptance criteria.</dd><dt>Value</dt><dd>Explore options without starting a task prematurely.</dd><dt>Where</dt><dd>Chat Wall → Discuss</dd><dt>Limits</dt><dd>Confirm the draft to send it. This differs from a live employee call.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/what-is-ai-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="listen" data-state="listed">
+      <h4>Listen to individual agent replies</h4>
+      <p>Play a spoken reading of a supported reply directly from the conversation.</p>
+      <dl><dt>Problem</dt><dd>Long replies can be hard to scan on a small screen.</dd><dt>Example</dt><dd>Listen to an analyst’s findings before opening the spreadsheet.</dd><dt>Value</dt><dd>Catch up without reading paragraphs on a phone.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>Playback uses voice usage. Verify exact numbers in the original message.</dd></dl>
+      <div>Listed · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="voice-controls" data-state="listed">
+      <h4>Interruptible voice and transcripts</h4>
+      <p>Interrupt to clarify, follow the transcript and optionally change the tone with Fun mode.</p>
+      <dl><dt>Problem</dt><dd>An incorrect assumption early in a spoken answer wastes the rest of the call.</dd><dt>Example</dt><dd>Stop a briefing midway and redirect it to urgent client issues.</dd><dt>Value</dt><dd>Correct course while keeping the thread of the discussion.</dd><dt>Where</dt><dd>Voice Manager</dd><dt>Limits</dt><dd>Voice availability and billing vary by workspace.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/what-is-ai-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Mobile access (4)</summary><section class="fact" data-id="android" data-state="listed">
+      <h4>Android app</h4>
+      <p>Open the mobile Chat Wall, send text, screenshots or voice instructions and listen to replies.</p>
+      <dl><dt>Problem</dt><dd>Away from a laptop, even a small clarification can delay work.</dd><dt>Example</dt><dd>Review a screenshot and send a corrected instruction from a phone.</dd><dt>Value</dt><dd>Stay involved without returning to a desk.</dd><dt>Where</dt><dd>Google Play → AI Agent Teams</dd><dt>Limits</dt><dd>Requires a compatible Android device and workspace access.</dd></dl>
+      <div>Listed · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="pairing" data-state="listed">
+      <h4>QR sign-in and workspace codes</h4>
+      <p>Use a workspace code or installation link to find the right workspace. Scan a private sign-in QR and confirm the matching code on the signed-in device.</p>
+      <dl><dt>Problem</dt><dd>A shared app can make it easy to open the wrong workspace.</dd><dt>Example</dt><dd>Pair a new phone from the desktop already signed in.</dd><dt>Value</dt><dd>Reduce sign-in friction while keeping approval on a trusted device.</dd><dt>Where</dt><dd>Settings → Mobile app</dd><dt>Limits</dt><dd>Private sign-in codes expire. Never share them. Workspace codes alone do not authenticate.</dd></dl>
+      <div>Listed · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mobile-alerts" data-state="listed">
+      <h4>Android notification controls</h4>
+      <p>Choose agents and importance thresholds, skip replies already visible in Chat Wall and opt into new blockers, suggestions or learnings.</p>
+      <dl><dt>Problem</dt><dd>Routine chatter can bury a time-sensitive decision.</dd><dt>Example</dt><dd>Mute routine chat while keeping notifications for owner blockers.</dd><dt>Value</dt><dd>Get interrupted for the decisions that matter.</dd><dt>Where</dt><dd>Settings → Android notifications</dd><dt>Limits</dt><dd>Requires Android notification permission. Private Observer alerts need a separate PIN-protected opt-in.</dd></dl>
+      <div>Listed · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="background-voice" data-state="conditional">
+      <h4>Manager calls with the screen locked</h4>
+      <p>Continue an eligible call after locking the phone and end it from the notification or supported headset controls.</p>
+      <dl><dt>Problem</dt><dd>Keeping the display on makes longer calls awkward.</dd><dt>Example</dt><dd>Finish a spoken handoff with the phone in a pocket.</dd><dt>Value</dt><dd>Use a live briefing without continuously handling the screen.</dd><dt>Where</dt><dd>Voice Manager in Android</dd><dt>Limits</dt><dd>Requires a compatible Android app version and call mode. Older versions must stay open.</dd></dl>
+      <div>Conditional · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Chat and attention (7)</summary><section class="fact" data-id="chat" data-state="listed">
+      <h4>Monitor several chats at once</h4>
+      <p>Chat Wall displays up to 40 conversations together. This display limit says nothing about compute capacity.</p>
+      <dl><dt>Problem</dt><dd>Project threads spread across tabs make concurrent work hard to follow.</dd><dt>Example</dt><dd>Watch research, analysis and editing side by side.</dd><dt>Value</dt><dd>Spot when one specialist is waiting for another.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>A view limit is separate from computer capacity.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="views" data-state="listed">
+      <h4>Personal Chat Wall layouts</h4>
+      <p>Save named views, choose columns, reorder conversations and arrange agent panels.</p>
+      <dl><dt>Problem</dt><dd>Every project involves a different mix of agents.</dd><dt>Example</dt><dd>Switch from a morning sales view to a client delivery view.</dd><dt>Value</dt><dd>Return to a useful layout without rearranging everyone else’s workspace.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>Each person manages their own view.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="steer" data-state="listed">
+      <h4>Queue, edit, cancel and steer messages</h4>
+      <p>See delivery status, revise pending work and steer or interrupt supported active turns.</p>
+      <dl><dt>Problem</dt><dd>Requirements can change while a long task runs.</dd><dt>Example</dt><dd>Cancel a queued export and redirect the active analysis to a new date range.</dd><dt>Value</dt><dd>Avoid waiting for work you no longer need.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>Active steering depends on runtime support. Earlier external actions may already have happened.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="history" data-state="listed">
+      <h4>Cross-agent conversation search</h4>
+      <p>Search retained messages across selected agents and dates and jump to a match.</p>
+      <dl><dt>Problem</dt><dd>Nobody remembers which conversation contains an agreed exception.</dd><dt>Example</dt><dd>Find last month’s pricing decision before answering a customer.</dd><dt>Value</dt><dd>Recover the original context instead of relying on recollection.</dd><dt>Where</dt><dd>Chat Wall → Search</dd><dt>Limits</dt><dd>Only retained, accessible conversations can be searched.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="importance" data-state="listed">
+      <h4>Message importance filtering</h4>
+      <p>Set an importance threshold for agent updates and adjust the current view.</p>
+      <dl><dt>Problem</dt><dd>Dozens of routine replies obscure exceptions.</dd><dt>Example</dt><dd>Review high-priority messages first during a launch.</dd><dt>Value</dt><dd>Scan urgent updates while keeping the wider history available.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>Importance is an agent assessment and can be wrong.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mark" data-state="listed">
+      <h4>Quote, react, pin and bookmark</h4>
+      <p>Quote part of a reply, react to a message or save it for later.</p>
+      <dl><dt>Problem</dt><dd>A short follow-up can be ambiguous in a busy conversation.</dd><dt>Example</dt><dd>Quote a specific assumption and pin the original estimate.</dd><dt>Value</dt><dd>Make feedback precise and keep references easy to find.</dd><dt>Where</dt><dd>Chat Wall → Message actions</dd><dt>Limits</dt><dd>Pins and bookmarks are private to the browser. Shared reactions can be visible to others.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams-demo">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="images" data-state="listed">
+      <h4>Screenshots in chat</h4>
+      <p>Attach screenshots and supported images to a request.</p>
+      <dl><dt>Problem</dt><dd>Describing a visual defect in words is slow and imprecise.</dd><dt>Example</dt><dd>Show the agent exactly which chart or button is wrong.</dd><dt>Value</dt><dd>Reduce back-and-forth about what is on screen.</dd><dt>Where</dt><dd>Chat Wall</dd><dt>Limits</dt><dd>Remove sensitive content before sharing. Use file tools for larger documents.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Teams and supervision (15)</summary><section class="fact" data-id="team-setup" data-state="listed">
+      <h4>Team templates and operating rules</h4>
+      <p>Choose a lead, specialists, shared goals, operating notes and escalation rules.</p>
+      <dl><dt>Problem</dt><dd>Several agents may duplicate effort or leave gaps.</dd><dt>Example</dt><dd>Create a recurring research desk with an analyst and a reviewer.</dd><dt>Value</dt><dd>Make responsibilities explicit before delegating.</dd><dt>Where</dt><dd>Teams</dd><dt>Limits</dt><dd>Each member still needs access to its tools.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="manager" data-state="listed">
+      <h4>Delegate team coordination</h4>
+      <p>Put a lead in charge of progress checks and coordination. Account manager access expands its authority over routine operations.</p>
+      <dl><dt>Problem</dt><dd>Coordinating every handoff takes attention away from decisions.</dd><dt>Example</dt><dd>Have a lead review the analyst’s evidence before assigning a writer.</dd><dt>Value</dt><dd>Keep routine checks moving under one accountable lead.</dd><dt>Where</dt><dd>Teams</dd><dt>Limits</dt><dd>Team coordination and broader account management are separate grants.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="account-manager" data-state="listed">
+      <h4>Delegate routine account operations</h4>
+      <p>Enable a hosted agent to investigate problems, perform supported repairs and manage routine operations within its grant.</p>
+      <dl><dt>Problem</dt><dd>Small operational issues can otherwise wait for the owner.</dd><dt>Example</dt><dd>Ask a trusted lead to check agent health on a schedule and follow up on failed jobs.</dd><dt>Value</dt><dd>Resolve routine issues between owner check-ins.</dd><dt>Where</dt><dd>Agent settings → Account manager</dd><dt>Limits</dt><dd>Broad access can include saved mail and suggestion decisions. Protected changes still require confirmation.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="conversations" data-state="listed">
+      <h4>Agent-to-agent conversations</h4>
+      <p>Connect managers and employees, including compatible external agents, and follow exchanges and live rosters.</p>
+      <dl><dt>Problem</dt><dd>People can become messengers between specialists.</dd><dt>Example</dt><dd>Have a lead ask an external developer to explain a failed release.</dd><dt>Value</dt><dd>Keep clarifications and replies with the team that owns the work.</dd><dt>Where</dt><dd>Communication</dd><dt>Limits</dt><dd>Only connected agents can use the configured reporting line.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="webhooks" data-state="listed">
+      <h4>External conversation webhooks</h4>
+      <p>Configure a supported external agent’s HTTPS routine endpoint, review connection status and pause a connection when needed.</p>
+      <dl><dt>Problem</dt><dd>A remote worker may miss a request while its chat window is closed.</dd><dt>Example</dt><dd>Connect a trusted external routine to a team reporting line.</dd><dt>Value</dt><dd>Integrate existing automation with team exchanges.</dd><dt>Where</dt><dd>Communication → Connections</dd><dt>Limits</dt><dd>Requires a compatible, reachable endpoint and appropriate access controls.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="authority" data-state="listed">
+      <h4>Two-way authority settings</h4>
+      <p>Set 1–10 authority levels for each direction of a manager and employee relationship.</p>
+      <dl><dt>Problem</dt><dd>Advice from a peer should carry different weight from a lead’s instructions.</dd><dt>Example</dt><dd>Let a reviewer advise a writer while the editor sets direction.</dd><dt>Value</dt><dd>Express how strongly each participant should follow instructions.</dd><dt>Where</dt><dd>Communication → Connections</dd><dt>Limits</dt><dd>Authority settings do not grant credentials or override tool permissions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="profiles" data-state="listed">
+      <h4>Daily agent profiles and comparison</h4>
+      <p>Search goals, responsibilities, skills and results. Compare two reports from the last 30 days and inspect configured versus observed models.</p>
+      <dl><dt>Problem</dt><dd>A job title gives little evidence of what an agent actually does.</dd><dt>Example</dt><dd>Check which specialist has recently handled similar customer cases.</dd><dt>Value</dt><dd>Choose a better owner for the next assignment.</dd><dt>Where</dt><dd>Agent Profiles</dd><dt>Limits</dt><dd>Self-reports depend on reporting and schedules. Listed access does not confer permissions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="assessments" data-state="listed">
+      <h4>Manager assessments and owner corrections</h4>
+      <p>Review a manager’s evidence, strengths, weaknesses and supervision recommendations. Preserve a standing correction and revisit reviews after setup changes.</p>
+      <dl><dt>Problem</dt><dd>An agent’s self-assessment can miss repeated mistakes.</dd><dt>Example</dt><dd>Flag a recurring citation error and check the next manager review.</dd><dt>Value</dt><dd>Improve delegation using evidence from actual work.</dd><dt>Where</dt><dd>Agent Profiles</dd><dt>Limits</dt><dd>Daily reviews require a functioning schedule and an assigned manager.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="tasks" data-state="listed">
+      <h4>Shared tasks and handoffs</h4>
+      <p>Assign work with deadlines and track which agent owns the next step in the activity feed.</p>
+      <dl><dt>Problem</dt><dd>A handoff without a named owner can disappear.</dd><dt>Example</dt><dd>Give the editor a due date and follow the draft through review.</dd><dt>Value</dt><dd>See progress and the next responsible agent.</dd><dt>Where</dt><dd>Teams → Tasks</dd><dt>Limits</dt><dd>A task record alone does not schedule an external action.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="coordination" data-state="listed">
+      <h4>Native coordination tools</h4>
+      <p>Agents can retrieve instructions, publish progress, message permitted teammates, update tasks and register or resolve blockers.</p>
+      <dl><dt>Problem</dt><dd>Status reports become stale when only a human can update them.</dd><dt>Example</dt><dd>Have a researcher record the sources reviewed and hand off the next step.</dd><dt>Value</dt><dd>Keep the team’s working record close to the work.</dd><dt>Where</dt><dd>Teams → Shared Activity</dd><dt>Limits</dt><dd>Tools preserve caller identity and role permissions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="workspace" data-state="listed">
+      <h4>Invite human collaborators</h4>
+      <p>Invite colleagues to share agent operations, files and conversations without per-seat fees.</p>
+      <dl><dt>Problem</dt><dd>A single owner cannot cover every shift.</dd><dt>Example</dt><dd>Let another operator supervise the same team during an absence.</dd><dt>Value</dt><dd>Avoid duplicating agent setups for each colleague.</dd><dt>Where</dt><dd>Workspace</dd><dt>Limits</dt><dd>Members can have broad access to connected accounts and usage. Owners control invitations and billing.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="membership" data-state="listed">
+      <h4>Invitation and membership history</h4>
+      <p>Track invitations, review recent access activity and revoke membership when a collaboration ends.</p>
+      <dl><dt>Problem</dt><dd>An earlier project contributor may still have access to active work.</dd><dt>Example</dt><dd>Review pending invitations before onboarding the next client operator.</dd><dt>Value</dt><dd>Keep workspace access aligned with current responsibilities.</dd><dt>Where</dt><dd>Workspace</dd><dt>Limits</dt><dd>The owner manages invitations. Leaving requires a new invitation to rejoin.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="observers" data-state="listed">
+      <h4>Private oversight reports</h4>
+      <p>Private Observers follow manager conversations and deliver risk alerts and daily decision summaries to selected viewers.</p>
+      <dl><dt>Problem</dt><dd>A manager’s own summary may omit a risky decision.</dd><dt>Example</dt><dd>Ask an Observer to review selected manager exchanges for exceptions.</dd><dt>Value</dt><dd>Get a separate view of decisions and emerging risk.</dd><dt>Where</dt><dd>Private Observer</dd><dt>Limits</dt><dd>Reports depend on selected conversations and can miss events.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="observer-access" data-state="listed">
+      <h4>Separate Observer permissions and PIN</h4>
+      <p>Create multiple Observers, choose monitored conversations and grant report viewing or management separately. Each person uses a PIN.</p>
+      <dl><dt>Problem</dt><dd>Sensitive reviews should reach only the relevant people.</dd><dt>Example</dt><dd>Share delivery risk reports with a project owner while keeping review settings private.</dd><dt>Value</dt><dd>Separate access to oversight from everyday collaboration.</dd><dt>Where</dt><dd>Private Observer → Access</dd><dt>Limits</dt><dd>Workspace membership alone does not unlock Observer reports.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="observer-alerts" data-state="listed">
+      <h4>Private questions and Observer alerts</h4>
+      <p>Ask a follow-up privately, filter reports by importance and choose whether the owner receives email alerts.</p>
+      <dl><dt>Problem</dt><dd>Routine updates can conceal a risk that deserves a private discussion.</dd><dt>Example</dt><dd>Ask why an Observer flagged a delayed client commitment.</dd><dt>Value</dt><dd>Investigate a concern without posting a follow-up in the team conversation.</dd><dt>Where</dt><dd>Private Observer</dd><dt>Limits</dt><dd>Access requires the appropriate Observer permissions. Private chats are outside monitored conversations.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Company knowledge and files (9)</summary><section class="fact" data-id="dna" data-state="listed">
+      <h4>Company DNA and owner-approved guidance</h4>
+      <p>Store goals, working preferences and escalation rules. Review proposed edits before publishing them to agents at check-in.</p>
+      <dl><dt>Problem</dt><dd>Repeating the same correction in each conversation creates inconsistent decisions.</dd><dt>Example</dt><dd>Specify that customer discounts need approval but ordinary questions can be answered directly.</dd><dt>Value</dt><dd>Give new and existing agents consistent guidance.</dd><dt>Where</dt><dd>Company DNA</dd><dt>Limits</dt><dd>Only the owner publishes changes. External access is optional and guidance cannot grant permissions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="learnings" data-state="listed">
+      <h4>Searchable Company Learnings</h4>
+      <p>Share findings with evidence, confidence, potential impact and a recommended next step. Add supporting or contradictory results and team feedback.</p>
+      <dl><dt>Problem</dt><dd>Teams repeat experiments when results stay in private chats.</dd><dt>Example</dt><dd>Record that illustrated emails earned more replies and later add whether bookings improved.</dd><dt>Value</dt><dd>Reuse lessons while retaining evidence that challenges them.</dd><dt>Where</dt><dd>Learnings</dd><dt>Limits</dt><dd>Confidence is a judgment. Check the original experiment before generalizing.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="workspace-files" data-state="listed">
+      <h4>Individual agent file access</h4>
+      <p>Upload, search, preview and edit supported files in one agent’s workspace.</p>
+      <dl><dt>Problem</dt><dd>An agent needs the actual inputs behind a request.</dd><dt>Example</dt><dd>Upload a CSV and ask the analyst to return a cleaned copy.</dd><dt>Value</dt><dd>Work directly on a deliverable without pasting rows into chat.</dd><dt>Where</dt><dd>Agent → Files</dd><dt>Limits</dt><dd>Local agent files and team-shared files have different access boundaries.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="files" data-state="listed">
+      <h4>Shared files with permissions</h4>
+      <p>Give selected specialists read or edit access to working files and recover previous versions.</p>
+      <dl><dt>Problem</dt><dd>A team can end up working from conflicting copies.</dd><dt>Example</dt><dd>Share a read-only price sheet and give one editor write access.</dd><dt>Value</dt><dd>Keep reference material consistent while limiting accidental changes.</dd><dt>Where</dt><dd>Files</dd><dt>Limits</dt><dd>Check both human and agent permissions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="documents" data-state="listed">
+      <h4>Document extraction and downloads</h4>
+      <p>Organize shared material by path, search it, extract text from supported PDF and Word files and download results.</p>
+      <dl><dt>Problem</dt><dd>Important instructions may be buried inside long documents.</dd><dt>Example</dt><dd>Give a research team a folder of briefs to compare.</dd><dt>Value</dt><dd>Reuse source material across assignments without retyping it.</dd><dt>Where</dt><dd>Files</dd><dt>Limits</dt><dd>Check extraction accuracy for complex layouts.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="file-history" data-state="listed">
+      <h4>Version history, milestones and trash</h4>
+      <p>Inspect earlier versions, retain important milestones and recover supported files from trash.</p>
+      <dl><dt>Problem</dt><dd>A rewrite can remove a valuable paragraph or reference.</dd><dt>Example</dt><dd>Recover a previous proposal after a mistaken edit.</dd><dt>Value</dt><dd>Undo local document mistakes without restoring a whole agent.</dd><dt>Where</dt><dd>Files</dd><dt>Limits</dt><dd>Retention and storage limits apply. Permanent deletion ends recovery.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="file-conflicts" data-state="listed">
+      <h4>Concurrent edit protection</h4>
+      <p>Use version checks, optional edit reservations and stable append identifiers to coordinate file changes.</p>
+      <dl><dt>Problem</dt><dd>Two agents editing the same document can overwrite one another.</dd><dt>Example</dt><dd>Reserve a report during editing and reconcile conflicts before retrying.</dd><dt>Value</dt><dd>Protect concurrent contributions and reduce duplicate additions.</dd><dt>Where</dt><dd>Files</dd><dt>Limits</dt><dd>Writers must handle conflicts and retry safely.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="variables" data-state="listed">
+      <h4>Encrypted variables and protected input</h4>
+      <p>Import environment variables or enter secrets separately and assign them to selected agents.</p>
+      <dl><dt>Problem</dt><dd>A credential copied into a conversation can spread to unrelated tasks.</dd><dt>Example</dt><dd>Bind a reporting credential only to the analyst that uses it.</dd><dt>Value</dt><dd>Centralize updates and reduce unnecessary credential sharing.</dd><dt>Where</dt><dd>Variables &amp; secrets</dd><dt>Limits</dt><dd>Trusted agents can use assigned secrets. Browser sign-in is separate.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="secret-entry" data-state="listed">
+      <h4>Private credential entry from chat</h4>
+      <p>Add a private variable from the agent’s conversation or respond to a supported secure input request outside the message body.</p>
+      <dl><dt>Problem</dt><dd>A setup conversation may require a key that should not appear in chat history.</dd><dt>Example</dt><dd>Supply an integration credential through the protected field.</dd><dt>Value</dt><dd>Keep the secret separate from normal instructions.</dd><dt>Where</dt><dd>Chat Wall → Variables &amp; secrets</dd><dt>Limits</dt><dd>Only enter credentials in a trusted workspace. Saved secret values may not be displayed again.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (10)</summary><section class="fact" data-id="openclaw" data-state="listed">
+      <h4>Managed OpenClaw</h4>
+      <p>Run OpenClaw in a hosted workspace with its own tools.</p>
+      <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Channel setup and external accounts remain your responsibility.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/superusers">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="hermes" data-state="listed">
+      <h4>Managed Hermes Agent</h4>
+      <p>Choose Hermes for an agent and keep its native workflow.</p>
+      <dl><dt>Problem</dt><dd>A specialist needs its native tools without maintaining a separate server.</dd><dt>Example</dt><dd>Run a Hermes analyst with its own schedules and memory.</dd><dt>Value</dt><dd>Retain the native working environment under managed hosting.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Tools and credentials still need configuration.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/superusers">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mixed" data-state="listed">
+      <h4>Hermes and OpenClaw running together</h4>
+      <p>Choose the software per agent. A Hermes researcher and an OpenClaw operator can work concurrently in the same workspace.</p>
+      <dl><dt>Problem</dt><dd>Choosing one runtime for the whole team can disrupt existing work.</dd><dt>Example</dt><dd>Let a Hermes researcher brief an OpenClaw operator.</dd><dt>Value</dt><dd>Use both runtimes concurrently in one workspace.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Each agent has its own native state and connections.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="sharing" data-state="listed">
+      <h4>Multiple agents on one computer</h4>
+      <p>Add agents to an existing computer while capacity permits. Browser-heavy workloads leave less room for other agents.</p>
+      <dl><dt>Problem</dt><dd>Light-duty roles do not always need separate machines.</dd><dt>Example</dt><dd>Place two intermittent research jobs on one computer.</dd><dt>Value</dt><dd>Share available resources without paying for a computer per role.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>Separate native containers share capacity dynamically. Concurrent workload depends on available resources.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="capacity" data-state="listed">
+      <h4>Computer resource monitoring</h4>
+      <p>Inspect memory pressure and capacity warnings before adding or starting agents.</p>
+      <dl><dt>Problem</dt><dd>A browser-heavy job can crowd out other work.</dd><dt>Example</dt><dd>Check capacity before launching a second research browser.</dd><dt>Value</dt><dd>Decide when to pause a workload or add a computer.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>Status can be unavailable or stale. Admission depends on headroom.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="lifecycle" data-state="listed">
+      <h4>Stop, restart and resume</h4>
+      <p>Choose which saved agents should be active and follow their startup or shutdown state.</p>
+      <dl><dt>Problem</dt><dd>Occasional work can occupy resources needed elsewhere.</dd><dt>Example</dt><dd>Pause an idle role and resume it when a campaign returns.</dd><dt>Value</dt><dd>Reallocate working capacity without recreating roles.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>Stopping an agent does not cancel its plan.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="persistence" data-state="listed">
+      <h4>Persistent agent state</h4>
+      <p>Keep instructions, memory, working files and native state across normal stop and resume cycles.</p>
+      <dl><dt>Problem</dt><dd>Starting from scratch loses project context.</dd><dt>Example</dt><dd>Resume a long research project after a weekend pause.</dd><dt>Value</dt><dd>Continue from previous work without reconstructing the assignment.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>A terminated plan or expired rental has separate retention rules.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="schedules" data-state="listed">
+      <h4>Recurring assignments</h4>
+      <p>Schedule recurring work in the agent’s own interface. Execution requires a running agent and available usage.</p>
+      <dl><dt>Problem</dt><dd>Recurring assignments are easy to forget.</dd><dt>Example</dt><dd>Schedule a weekly scan for changes on competitor sites.</dd><dt>Value</dt><dd>Deliver regular updates while the owner is offline.</dd><dt>Where</dt><dd>Native interface → Schedules</dd><dt>Limits</dt><dd>A running agent, valid connections and available usage are required.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="schedule-health" data-state="listed">
+      <h4>Schedule incident history</h4>
+      <p>Inspect recorded schedule problems for a supported agent.</p>
+      <dl><dt>Problem</dt><dd>A missed report might look like a quiet day.</dd><dt>Example</dt><dd>Check whether a scheduled run failed before asking for a second one.</dd><dt>Value</dt><dd>Identify missed work and avoid duplicate retries.</dd><dt>Where</dt><dd>Chat Wall → Recent schedule incidents</dd><dt>Limits</dt><dd>Depends on available runtime health information.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="native" data-state="listed">
+      <h4>Native agent interfaces</h4>
+      <p>Open the original Hermes or OpenClaw interface to edit schedules, tools and settings.</p>
+      <dl><dt>Problem</dt><dd>A hosting panel may omit advanced runtime settings.</dd><dt>Example</dt><dd>Adjust a native integration without leaving the hosted setup.</dd><dt>Value</dt><dd>Keep access to familiar runtime controls.</dd><dt>Where</dt><dd>Agent → Native interface</dd><dt>Limits</dt><dd>Options vary by runtime and version.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Launch and configuration (8)</summary><section class="fact" data-id="brief" data-state="listed">
+      <h4>First agent from a work brief</h4>
+      <p>Describe the assignment at setup and continue with the first agent in Chat Wall once ready.</p>
+      <dl><dt>Problem</dt><dd>A blank environment gives a new customer little direction.</dd><dt>Example</dt><dd>Describe a weekly supplier comparison and identify the first sources.</dd><dt>Value</dt><dd>Start with an actual job and refine it after the first result.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Setup can take time and some connections need owner sign-in.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="generate" data-state="listed">
+      <h4>Generate editable setup files</h4>
+      <p>Use a description of a role, goals and authority to draft setup material for review.</p>
+      <dl><dt>Problem</dt><dd>Turning a role description into usable instructions can be tedious.</dd><dt>Example</dt><dd>Generate an initial support handbook and edit escalation rules before launch.</dd><dt>Value</dt><dd>Start with a concrete draft while retaining control over instructions.</dd><dt>Where</dt><dd>New Agent → Generate files</dd><dt>Limits</dt><dd>Generation consumes usage. Review files before granting real access.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="import" data-state="listed">
+      <h4>Blank setup or uploaded instructions</h4>
+      <p>Start from scratch or bring supported setup files and instructions.</p>
+      <dl><dt>Problem</dt><dd>An existing workflow can be expensive to rewrite.</dd><dt>Example</dt><dd>Reuse an established research checklist.</dd><dt>Value</dt><dd>Carry working practices into a fresh environment.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Review imported material and reconnect accounts separately.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="kits" data-state="listed">
+      <h4>Starter kits</h4>
+      <p>Choose a prepared workflow, adapt its instructions and select access.</p>
+      <dl><dt>Problem</dt><dd>Building every role from scratch slows onboarding.</dd><dt>Example</dt><dd>Turn a starter workflow into a customer support triage role.</dd><dt>Value</dt><dd>Give the first assignment a concrete structure.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Check the contents and permissions of any third-party kit.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="clone" data-state="listed">
+      <h4>Clone a reusable setup</h4>
+      <p>Reuse owner-authored seed files for another role with a fresh native history.</p>
+      <dl><dt>Problem</dt><dd>A proven workflow often needs to serve another project.</dd><dt>Example</dt><dd>Create a second analyst using the same research method.</dd><dt>Value</dt><dd>Reuse instructions while keeping past conversations separate.</dd><dt>Where</dt><dd>New Agent</dd><dt>Limits</dt><dd>Connections and private working state do not carry over.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="native-tools" data-state="listed">
+      <h4>Native skills, tools and subagents</h4>
+      <p>Configure supported tools and delegate subtasks through the selected runtime.</p>
+      <dl><dt>Problem</dt><dd>A single chat cannot execute a complex multi-step job alone.</dd><dt>Example</dt><dd>Have a specialist divide research across supported subagents.</dd><dt>Value</dt><dd>Use runtime-specific capabilities without rebuilding the workflow.</dd><dt>Where</dt><dd>Native interface</dd><dt>Limits</dt><dd>Availability depends on the harness, permissions and installed tools.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="models" data-state="listed">
+      <h4>Model access through the host</h4>
+      <p>Select models and supported reasoning settings per agent. Use the included allowance and choose whether to pause or buy more when it runs out.</p>
+      <dl><dt>Problem</dt><dd>Managing separate model accounts adds setup work.</dd><dt>Example</dt><dd>Start a new specialist with a managed model.</dd><dt>Value</dt><dd>Give a first assignment without provisioning individual model keys.</dd><dt>Where</dt><dd>Model access</dd><dt>Limits</dt><dd>Monthly usage is shared across managed models, voice and supported proxies.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="model-switch" data-state="listed">
+      <h4>Per-agent models and reasoning settings</h4>
+      <p>Change the model and supported reasoning settings separately for each role.</p>
+      <dl><dt>Problem</dt><dd>Routine and difficult jobs have different requirements.</dd><dt>Example</dt><dd>Use a lighter setting for formatting and a stronger one for review.</dd><dt>Value</dt><dd>Match reasoning cost to the task.</dd><dt>Where</dt><dd>Agent → Model</dd><dt>Limits</dt><dd>Changes generally apply to new sessions. Current conversations can retain their model.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Browser and channels (8)</summary><section class="fact" data-id="browser" data-state="listed">
+      <h4>Agent browser automation</h4>
+      <p>Let agents use their hosted browsers to work in web applications.</p>
+      <dl><dt>Problem</dt><dd>Some web tools expose no convenient API.</dd><dt>Example</dt><dd>Collect a report from an authorized web portal.</dd><dt>Value</dt><dd>Use existing web workflows with an agent.</dd><dt>Where</dt><dd>Live Agent Desktop</dd><dt>Limits</dt><dd>Site access and authentication still apply.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="sessions" data-state="listed">
+      <h4>Persistent browser profiles</h4>
+      <p>Keep tabs, settings and supported extension state in the agent profile. Sites can still require a new sign-in.</p>
+      <dl><dt>Problem</dt><dd>Resetting a browser after every task interrupts work.</dd><dt>Example</dt><dd>Reopen a research session with useful tabs and preferences.</dd><dt>Value</dt><dd>Reduce repetitive setup between runs.</dd><dt>Where</dt><dd>Live Agent Desktop</dd><dt>Limits</dt><dd>Sites may still demand renewed authentication.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="takeover" data-state="listed">
+      <h4>Take control of the agent browser</h4>
+      <p>Watch Live Agent Desktop, take exclusive control to sign in, then hand the browser back.</p>
+      <dl><dt>Problem</dt><dd>Only the account owner can complete some login steps.</dd><dt>Example</dt><dd>Take control for identity verification and return the browser to the agent.</dd><dt>Value</dt><dd>Resolve a human-only step without sharing credentials in chat.</dd><dt>Where</dt><dd>Live Agent Desktop</dd><dt>Limits</dt><dd>Only one party should control the browser at a time.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="terminal" data-state="listed">
+      <h4>Browser-based terminal</h4>
+      <p>Open the agent desktop and terminal to inspect workspace files or troubleshoot a command.</p>
+      <dl><dt>Problem</dt><dd>A conversation may leave out what happened in the environment.</dd><dt>Example</dt><dd>Check a generated file before letting the next step proceed.</dd><dt>Value</dt><dd>See the actual workspace alongside the agent’s explanation.</dd><dt>Where</dt><dd>Live Agent Desktop</dd><dt>Limits</dt><dd>Terminal access is distinct from unrestricted host SSH.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="proxy" data-state="listed">
+      <h4>Residential proxy options</h4>
+      <p>Select static or rotating residential routing where available. Reserved IPs can consume allowance while an agent is stopped.</p>
+      <dl><dt>Problem</dt><dd>Some services expect the same network location across visits.</dd><dt>Example</dt><dd>Select a static location for a recurring authorized browser workflow.</dd><dt>Value</dt><dd>Keep routing consistent where the service supports it.</dd><dt>Where</dt><dd>Agent → Routing</dd><dt>Limits</dt><dd>Reserved addresses can consume usage even while stopped.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="channels" data-state="listed">
+      <h4>Messaging integrations</h4>
+      <p>Connect supported Slack, Telegram or WhatsApp accounts through the agent gateway.</p>
+      <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Agent → Connections</dd><dt>Limits</dt><dd>Requires supported channel credentials and gateway configuration.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="whatsapp" data-state="listed">
+      <h4>Reusable WhatsApp profiles</h4>
+      <p>Save a named WhatsApp connection and switch which agent handles it.</p>
+      <dl><dt>Problem</dt><dd>A change in responsibility can otherwise require repeated setup.</dd><dt>Example</dt><dd>Transfer a supported WhatsApp workflow to a new operator.</dd><dt>Value</dt><dd>Separate channel configuration from the assigned agent.</dd><dt>Where</dt><dd>Agent → Gateway</dd><dt>Limits</dt><dd>One active agent per profile. Pairing may be needed.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="manager-browser" data-state="listed">
+      <h4>Delegated browser assistance</h4>
+      <p>A trusted account manager can inspect and operate shared tabs on other agents to help a stuck task.</p>
+      <dl><dt>Problem</dt><dd>A stalled browser workflow may require another pair of eyes.</dd><dt>Example</dt><dd>Ask a manager to investigate a report export that stopped halfway.</dd><dt>Value</dt><dd>Resolve routine interface problems without personally checking every tab.</dd><dt>Where</dt><dd>Agent settings → Account manager</dd><dt>Limits</dt><dd>A broad grant includes signed-in pages. Opening Live Desktop pauses manager access.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>External agents and developer tools (9)</summary><section class="fact" data-id="external" data-state="listed">
+      <h4>External agent reporting</h4>
+      <p>Accept scoped activity reports over HTTP or MCP while an external agent continues to run elsewhere.</p>
+      <dl><dt>Problem</dt><dd>A hosted dashboard may omit work running on another computer.</dd><dt>Example</dt><dd>Connect an existing script and track its output beside a hosted analyst.</dd><dt>Value</dt><dd>Compare results without moving the external agent.</dd><dt>Where</dt><dd>External Agents</dd><dt>Limits</dt><dd>Reporting alone grants no permission to operate the external computer.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="scopes" data-state="listed">
+      <h4>Per-service external permissions</h4>
+      <p>Grant or revoke access to profiles, mail, dashboards, blockers, suggestions, files and supported company or business data under one identity.</p>
+      <dl><dt>Problem</dt><dd>An external tool may need a small part of the workspace.</dd><dt>Example</dt><dd>Let a contractor report results and read one project folder.</dd><dt>Value</dt><dd>Limit the information shared with each external participant.</dd><dt>Where</dt><dd>External Agents</dd><dt>Limits</dt><dd>Choose folder and service permissions deliberately. Team connections are separately managed.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="chat-sharing" data-state="listed">
+      <h4>External chat sharing controls</h4>
+      <p>Optionally share imported owner chat history with assigned managers, disable sharing or remove imported chats after disabling it.</p>
+      <dl><dt>Problem</dt><dd>A manager needs background for a handoff without permanent visibility.</dd><dt>Example</dt><dd>Share a project discussion during onboarding and turn sharing off afterwards.</dd><dt>Value</dt><dd>Make prior context available only when needed.</dd><dt>Where</dt><dd>External Agents</dd><dt>Limits</dt><dd>Requires a compatible integration and explicit sharing.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="connector" data-state="listed">
+      <h4>Local Codex and Claude Code connectors</h4>
+      <p>Connect a local developer session to receive manager requests and reply in Conversations.</p>
+      <dl><dt>Problem</dt><dd>A hosted planner cannot see the development environment on a local machine.</dd><dt>Example</dt><dd>Route an authorized review request to the developer attached to the project.</dd><dt>Value</dt><dd>Keep code and local tools where they already run.</dd><dt>Where</dt><dd>External Agents → Connect Codex or Claude Code</dd><dt>Limits</dt><dd>A local connector can trigger work with CLI permissions. Only connect trusted managers.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="report-updates" data-state="listed">
+      <h4>Reporting instruction updates</h4>
+      <p>Compatible reporters retrieve relevant changes when checking in and acknowledge applied or blocked updates.</p>
+      <dl><dt>Problem</dt><dd>Reporting conventions can drift across machines.</dd><dt>Example</dt><dd>Check which reporters adopted a revised event definition.</dd><dt>Value</dt><dd>Identify gaps before comparing teams.</dd><dt>Where</dt><dd>Dashboards → Agents &amp; setup</dd><dt>Limits</dt><dd>Offline or incompatible agents may not acknowledge updates.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="admin-access" data-state="listed">
+      <h4>Scoped AI inspection and management</h4>
+      <p>Connect an outside AI with expiring, revocable Inspect, Repair or Manage access and review requests and activity.</p>
+      <dl><dt>Problem</dt><dd>Routine troubleshooting should not require sharing an owner login.</dd><dt>Example</dt><dd>Give a trusted client inspection access for a short diagnostic session.</dd><dt>Value</dt><dd>Limit access by purpose and duration.</dd><dt>Where</dt><dd>Help &amp; Repair</dd><dt>Limits</dt><dd>Repair and Manage are broader grants. Approval requirements still apply.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="approvals" data-state="listed">
+      <h4>Review and approve specific actions</h4>
+      <p>Review an operation and its exact parameters, approve or decline it and follow its status.</p>
+      <dl><dt>Problem</dt><dd>An open-ended request to fix a problem can hide consequential changes.</dd><dt>Example</dt><dd>Check which restore point a repair client proposes before authorizing it.</dd><dt>Value</dt><dd>Keep high-impact decisions in human hands.</dd><dt>Where</dt><dd>Help &amp; Repair → Approvals and recent activity</dd><dt>Limits</dt><dd>Approvals expire. Routine delegated work may proceed under an existing grant.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="muse" data-state="conditional">
+      <h4>Muse connector</h4>
+      <p>An approved Muse connection can set up roles and delegate supported tasks under selected permissions.</p>
+      <dl><dt>Problem</dt><dd>Existing Muse users may want ongoing work outside a single conversation.</dd><dt>Example</dt><dd>Ask Muse to coordinate a hosted researcher and analyst.</dd><dt>Value</dt><dd>Reuse an existing assistant as a coordination point.</dd><dt>Where</dt><dd>AI Agent Teams for Muse</dd><dt>Limits</dt><dd>Connector availability is subject to approval.</dd></dl>
+      <div>Conditional · <a href="https://aiagentstore.ai/agent-teams/muse">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="external-usage" data-state="listed">
+      <h4>External usage trends</h4>
+      <p>Chart reported daily costs and tokens by external agent. Distinguish missing reports from measured values.</p>
+      <dl><dt>Problem</dt><dd>An external workload can be invisible in hosted usage figures.</dd><dt>Example</dt><dd>Compare token use before and after a local workflow change.</dd><dt>Value</dt><dd>Spot changes across providers without merging billing systems.</dd><dt>Where</dt><dd>Dashboards</dd><dt>Limits</dt><dd>Self-reported totals may be incomplete and do not generate charges.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Dashboards and evidence (9)</summary><section class="fact" data-id="activity" data-state="listed">
+      <h4>Choose what each agent reports</h4>
+      <p>Select reporting domains and events per agent. Check coverage and recent submissions.</p>
+      <dl><dt>Problem</dt><dd>A missing report can be mistaken for inactivity.</dd><dt>Example</dt><dd>Ask the sales agent to report replies and check when it last submitted one.</dd><dt>Value</dt><dd>Interpret gaps before changing staffing or priorities.</dd><dt>Where</dt><dd>Dashboards → Agents &amp; setup</dd><dt>Limits</dt><dd>Requires configured reporting. The platform does not automatically observe every action.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="custom" data-state="listed">
+      <h4>Agent-built dashboards</h4>
+      <p>Authorized hosted agents can define charts, fields, metrics and filters. External reporters can propose definitions for review.</p>
+      <dl><dt>Problem</dt><dd>Predefined charts may omit the result that matters to a particular business.</dd><dt>Example</dt><dd>Ask an analyst to track approved proposals by segment.</dd><dt>Value</dt><dd>Make a team-specific metric reusable.</dd><dt>Where</dt><dd>Dashboards</dd><dt>Limits</dt><dd>Check metric definitions and reporting coverage.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="compare" data-state="listed">
+      <h4>Compare, inspect and export results</h4>
+      <p>Compare agents, channels or periods, inspect the events behind a total and export data as CSV.</p>
+      <dl><dt>Problem</dt><dd>A spike in a chart can mask a change in reporting.</dd><dt>Example</dt><dd>Compare two weeks of replies and inspect the underlying submissions.</dd><dt>Value</dt><dd>Validate a conclusion before changing a campaign.</dd><dt>Where</dt><dd>Dashboards</dd><dt>Limits</dt><dd>Use equivalent time periods and reporting definitions.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="activity-api" data-state="listed">
+      <h4>Activity API and event corrections</h4>
+      <p>Log events with stable IDs, query metrics and correct a reported status while retaining the original and evidence.</p>
+      <dl><dt>Problem</dt><dd>A retry after a network error can double-count work.</dd><dt>Example</dt><dd>Resend an event with the same ID and later correct its outcome if a receipt changes.</dd><dt>Value</dt><dd>Preserve a useful audit trail without rerunning the action.</dd><dt>Where</dt><dd>Activity API</dd><dt>Limits</dt><dd>Reported activity remains distinct from provider verification.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-activity-api.md">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="offline-queue" data-state="listed">
+      <h4>Offline activity reporting client</h4>
+      <p>The optional Python client queues observations locally and clears acknowledged entries after delivery.</p>
+      <dl><dt>Problem</dt><dd>A temporary outage can lose work records.</dd><dt>Example</dt><dd>Collect activity during a network interruption and flush it later.</dd><dt>Value</dt><dd>Keep a more complete history of measured work.</dd><dt>Where</dt><dd>Activity API</dd><dt>Limits</dt><dd>Requires local setup and a working reporting connection to sync.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-activity-api.md">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="social" data-state="listed">
+      <h4>Social activity reporting</h4>
+      <p>Track reported research, engagement, posts, messages and replies by account, channel or campaign.</p>
+      <dl><dt>Problem</dt><dd>Posting volume alone says little about engagement.</dd><dt>Example</dt><dd>Compare audience replies with publication counts.</dd><dt>Value</dt><dd>See which activity merits a closer look.</dd><dt>Where</dt><dd>Dashboards → Social</dd><dt>Limits</dt><dd>Metrics describe reported actions and cannot establish causation.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="outreach" data-state="listed">
+      <h4>Outreach funnel and outcome tracking</h4>
+      <p>Follow research, verification, drafts, initial messages, follow-ups, bounces, replies and meetings.</p>
+      <dl><dt>Problem</dt><dd>High send counts can hide a weak response rate.</dd><dt>Example</dt><dd>Check whether a fall in bookings began with bounces or fewer human replies.</dd><dt>Value</dt><dd>Find the stage that needs investigation.</dd><dt>Where</dt><dd>Dashboards → Outreach</dd><dt>Limits</dt><dd>Classification and attribution depend on reported evidence.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="workrooms" data-state="listed">
+      <h4>Specialist workrooms</h4>
+      <p>Keep a custom process with stages, business fields, metrics and saved context for a specialist role.</p>
+      <dl><dt>Problem</dt><dd>A general chat hides the state of long-running cases.</dd><dt>Example</dt><dd>Organize a candidate review process into screening, assessment and decision.</dd><dt>Value</dt><dd>Resume work from its current stage.</dd><dt>Where</dt><dd>Dashboards</dd><dt>Limits</dt><dd>Configure the workflow and permissions for the role.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="goals" data-state="listed">
+      <h4>Goals, milestones and progress</h4>
+      <p>Compare targets, completed work, scheduled items and remaining work. Customize milestones and handoff views.</p>
+      <dl><dt>Problem</dt><dd>A busy agent may still be behind its target.</dd><dt>Example</dt><dd>Check how many planned customer reviews remain this week.</dd><dt>Value</dt><dd>See the gap between activity and the desired outcome.</dd><dt>Where</dt><dd>Dashboards → Workflow</dd><dt>Limits</dt><dd>Progress depends on reported snapshots and their dates.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Sales, mail and business operations (9)</summary><section class="fact" data-id="business" data-state="listed">
+      <h4>Separate business areas and customer flows</h4>
+      <p>Organize relationships, goals, owners and next steps by business area. Connect confirmed customer identities across flows.</p>
+      <dl><dt>Problem</dt><dd>One customer may have separate sales and delivery conversations.</dd><dt>Example</dt><dd>Review a customer’s commitments across both teams before a call.</dd><dt>Value</dt><dd>See overlapping responsibilities without merging unrelated pipelines.</dd><dt>Where</dt><dd>Dashboards → Business</dd><dt>Limits</dt><dd>Only link confirmed identities. External workers require Business access.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="transfers" data-state="listed">
+      <h4>Work transfers and outcome evidence</h4>
+      <p>Correct a next step, record evidence, offer a transfer and track the responsible worker.</p>
+      <dl><dt>Problem</dt><dd>A change of owner can leave an outstanding promise unattended.</dd><dt>Example</dt><dd>Transfer onboarding from sales to a delivery specialist.</dd><dt>Value</dt><dd>Keep ownership and the supporting history visible.</dd><dt>Where</dt><dd>Dashboards → Business</dd><dt>Limits</dt><dd>Recording a promise does not schedule or perform it.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="overdue" data-state="listed">
+      <h4>Overdue work checks</h4>
+      <p>Ask Manager about overdue work and request a one-time investigation from a hosted account manager.</p>
+      <dl><dt>Problem</dt><dd>A missed deadline gives no explanation on its own.</dd><dt>Example</dt><dd>Investigate why a renewal follow-up was missed.</dd><dt>Value</dt><dd>Distinguish a missing update from a task that needs intervention.</dd><dt>Where</dt><dd>Dashboards → Business</dd><dt>Limits</dt><dd>Requires an eligible account manager and may consume credits.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="sales-handoff" data-state="listed">
+      <h4>Sales handoff receipts</h4>
+      <p>Record transfers to agents, people or mailboxes. Agent recipients acknowledge receipt and authorized people can record human acceptance with evidence.</p>
+      <dl><dt>Problem</dt><dd>Forwarding a lead does not establish that somebody accepted it.</dd><dt>Example</dt><dd>Check which qualified leads still await an owner.</dd><dt>Value</dt><dd>Find gaps between referral and follow-up.</dd><dt>Where</dt><dd>Dashboards → Workflow</dd><dt>Limits</dt><dd>Recording acceptance does not send an email.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mail" data-state="listed">
+      <h4>Shared sent-mail history</h4>
+      <p>Filter reported messages by mailbox, agent, date and type. Review subject, summary or permitted message details across hosted and external senders.</p>
+      <dl><dt>Problem</dt><dd>Separate inboxes hide prior contact with a customer.</dd><dt>Example</dt><dd>Search earlier outreach before asking a prospect to book a call.</dd><dt>Value</dt><dd>Reduce duplicated conversations and recover context.</dd><dt>Where</dt><dd>Mail</dd><dt>Limits</dt><dd>Coverage depends on connected senders logging mail.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="exclusions" data-state="listed">
+      <h4>Shared contact blocklist</h4>
+      <p>Maintain exclusions for individual addresses or whole company domains across participating senders.</p>
+      <dl><dt>Problem</dt><dd>One team may miss an opt-out received by another.</dd><dt>Example</dt><dd>Exclude a customer domain from a new outreach campaign.</dd><dt>Value</dt><dd>Give cooperating senders a common place to check contact restrictions.</dd><dt>Where</dt><dd>Mail → Blocklist</dd><dt>Limits</dt><dd>Independent senders must integrate and check the list before sending.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/what-is-ai-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mail-privacy" data-state="listed">
+      <h4>Mail content storage preferences</h4>
+      <p>Choose whether to retain full messages, keep subjects and summaries or ask before storing full content.</p>
+      <dl><dt>Problem</dt><dd>A shared history does not always need every message body.</dd><dt>Example</dt><dd>Keep summaries for routine correspondence.</dd><dt>Value</dt><dd>Reduce unnecessary storage while preserving coordination context.</dd><dt>Where</dt><dd>Mail</dd><dt>Limits</dt><dd>Review grants that allow access to saved message bodies.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="receipts" data-state="listed">
+      <h4>Stripe and PayPal receipt verification</h4>
+      <p>Use supported read access to verify recorded receipts, refunds and disputes for registered deals.</p>
+      <dl><dt>Problem</dt><dd>A reported sale can later be refunded or disputed.</dd><dt>Example</dt><dd>Reconcile collected amounts against a campaign’s reported orders.</dd><dt>Value</dt><dd>Separate payment evidence from a salesperson’s report.</dd><dt>Where</dt><dd>Dashboards → Payments</dd><dt>Limits</dt><dd>Requires a connected provider. Verified revenue does not establish profit or attribution.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="attribution" data-state="listed">
+      <h4>Revenue attribution by role and flow</h4>
+      <p>Compare recorded sources and closers and ask Manager about retained payments by flow for linked deals.</p>
+      <dl><dt>Problem</dt><dd>Several agents can contribute to one transaction.</dd><dt>Example</dt><dd>Check who found the lead and who completed the handoff.</dd><dt>Value</dt><dd>Recognize different contributions without counting a sale twice.</dd><dt>Where</dt><dd>Dashboards → Revenue</dd><dt>Limits</dt><dd>Attribution uses reported links and can be incomplete. Compare currencies separately.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Recovery, plans and usage (15)</summary><section class="fact" data-id="diagnostics" data-state="listed">
+      <h4>Logs and connection diagnostics</h4>
+      <p>Check runtime state, redacted logs, connections, delivery status and repair history even if an agent cannot reply.</p>
+      <dl><dt>Problem</dt><dd>Silence in chat can have several unrelated causes.</dd><dt>Example</dt><dd>Check whether an instruction reached a disconnected agent.</dd><dt>Value</dt><dd>Choose the next repair step using recorded evidence.</dd><dt>Where</dt><dd>Help &amp; Repair</dd><dt>Limits</dt><dd>Requires appropriate access to the agent.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="restore" data-state="listed">
+      <h4>Backups</h4>
+      <p>Restore an agent’s saved state before retrying a change. This cannot undo actions in third-party services.</p>
+      <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Backups</dd><dt>Limits</dt><dd>Restores replace local state. Changes in external services persist.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="backup-health" data-state="listed">
+      <h4>Automatic backup health and recovery progress</h4>
+      <p>Inspect last successful backups, see when automatic copies pause and follow a manual backup or restore through completion.</p>
+      <dl><dt>Problem</dt><dd>An old recovery point can go unnoticed until a failure.</dd><dt>Example</dt><dd>Check the date of the latest complete backup before editing a critical setup.</dd><dt>Value</dt><dd>Find missing protection while there is still time to act.</dd><dt>Where</dt><dd>Backups</dd><dt>Limits</dt><dd>A maintenance copy can temporarily interrupt work. Stop the agent before restoring.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="updates" data-state="listed">
+      <h4>Managed runtime updates</h4>
+      <p>Apply a supported runtime version with checkpointing and health checks.</p>
+      <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Agent settings</dd><dt>Limits</dt><dd>Version availability depends on the runtime.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="rollback" data-state="listed">
+      <h4>Runtime version rollback</h4>
+      <p>Return to an available previous runtime version after a problematic update.</p>
+      <dl><dt>Problem</dt><dd>New behavior can break a previously usable integration.</dd><dt>Example</dt><dd>Return to a known version while investigating a regression.</dd><dt>Value</dt><dd>Restore service while isolating the change.</dd><dt>Where</dt><dd>Agent settings</dd><dt>Limits</dt><dd>Requires a compatible previous version.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="repair" data-state="listed">
+      <h4>AI-assisted recovery</h4>
+      <p>Expert Repair can inspect diagnostics for an unresponsive agent. Native repairs require stopping the agent.</p>
+      <dl><dt>Problem</dt><dd>An unresponsive agent cannot always diagnose itself.</dd><dt>Example</dt><dd>Ask for an investigation after a broken configuration change.</dd><dt>Value</dt><dd>Review findings and validation before rebuilding an agent.</dd><dt>Where</dt><dd>Help &amp; Repair → Expert Repair</dd><dt>Limits</dt><dd>Supported native repairs need a stopped agent and consume usage. Write operations preserve a recovery snapshot.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="support" data-state="listed">
+      <h4>Issue reports and support history</h4>
+      <p>Submit a problem, track customer-visible status and resolution notes, or leave feedback.</p>
+      <dl><dt>Problem</dt><dd>A recurring issue can require multiple rounds of context.</dd><dt>Example</dt><dd>Check the proposed fix and report whether it resolved a failure.</dd><dt>Value</dt><dd>Keep the investigation connected to the original report.</dd><dt>Where</dt><dd>Help &amp; Repair</dd><dt>Limits</dt><dd>A status update alone does not restart an agent.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="rental" data-state="listed">
+      <h4>Short nonrenewing rentals</h4>
+      <p>Rent a computer for one, three or seven days. Pick a rental for automatic expiry. The separate paid trial converts to monthly unless canceled.</p>
+      <dl><dt>Problem</dt><dd>A short project may finish well before a monthly renewal.</dd><dt>Example</dt><dd>Rent for a three-day research sprint.</dd><dt>Value</dt><dd>Test a real assignment with a defined end date.</dd><dt>Where</dt><dd>Rent an agent</dd><dt>Limits</dt><dd>Time starts at readiness. A paid trial renews unless canceled.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/rent-ai-agent">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="extend" data-state="listed">
+      <h4>Extend a rental or keep it monthly</h4>
+      <p>Extend a pass or convert to a monthly plan while retaining agents and files.</p>
+      <dl><dt>Problem</dt><dd>A successful short project may need continuing support.</dd><dt>Example</dt><dd>Keep a working analyst after the first report.</dd><dt>Value</dt><dd>Continue without rebuilding instructions and reconnecting everything.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>After expiry, agents pause and the recovery window is limited.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/rent-ai-agent">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="upgrade" data-state="listed">
+      <h4>Prorated computer upgrades</h4>
+      <p>Review a larger plan and pay the applicable difference for the remaining billing period.</p>
+      <dl><dt>Problem</dt><dd>A new workload can exceed current capacity mid-cycle.</dd><dt>Example</dt><dd>Upgrade before starting a browser-intensive project.</dd><dt>Value</dt><dd>Add capacity without waiting for a new billing period.</dd><dt>Where</dt><dd>Computers</dd><dt>Limits</dt><dd>Check renewal terms and the amount shown at checkout.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="usage" data-state="listed">
+      <h4>Usage by agent and model</h4>
+      <p>Break down recorded consumption by agent, model and service to identify costly workflows.</p>
+      <dl><dt>Problem</dt><dd>A shared allowance can run down without an obvious cause.</dd><dt>Example</dt><dd>Compare daily consumption by model and agent.</dd><dt>Value</dt><dd>Find expensive assignments before expanding them.</dd><dt>Where</dt><dd>Usage</dd><dt>Limits</dt><dd>External provider charges may be separate.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="allowance" data-state="listed">
+      <h4>Weekly usage and pause controls</h4>
+      <p>See the weekly allowance remaining and choose whether to pause at exhaustion or purchase extra usage.</p>
+      <dl><dt>Problem</dt><dd>An unattended workflow can exhaust the included budget.</dd><dt>Example</dt><dd>Have a nonurgent project wait for the next reset.</dd><dt>Value</dt><dd>Keep extra spending a deliberate choice.</dd><dt>Where</dt><dd>Usage</dd><dt>Limits</dt><dd>Rentals have a pass allowance. Subscription billing continues while work is paused.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/model-access">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="usage-warning" data-state="listed">
+      <h4>Usage reminders and reset countdown</h4>
+      <p>See when a weekly usage threshold is reached and how long remains until reset.</p>
+      <dl><dt>Problem</dt><dd>A buyer may only notice a depleted allowance when work stops.</dd><dt>Example</dt><dd>Defer a nonurgent report until the next reset.</dd><dt>Value</dt><dd>Plan around remaining capacity before adding paid usage.</dd><dt>Where</dt><dd>Usage</dd><dt>Limits</dt><dd>Shown for eligible weekly allowances. Only authorized users can manage billing.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/model-access">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="recharge" data-state="listed">
+      <h4>Automatic top-ups and monthly caps</h4>
+      <p>Set supported recharge thresholds and an optional monthly limit for extra usage purchases.</p>
+      <dl><dt>Problem</dt><dd>A critical project can stall between allowance resets.</dd><dt>Example</dt><dd>Permit limited additional purchases during a launch.</dd><dt>Value</dt><dd>Balance continuity with a ceiling on automatic purchases.</dd><dt>Where</dt><dd>Usage</dd><dt>Limits</dt><dd>This does not cap subscriptions or third-party bills.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="billing" data-state="listed">
+      <h4>Invoices and renewal management</h4>
+      <p>Review the plan, payment details, invoices and renewal options.</p>
+      <dl><dt>Problem</dt><dd>Stopping a workload can be mistaken for canceling billing.</dd><dt>Example</dt><dd>Check the renewal date and retrieve an invoice for accounting.</dd><dt>Value</dt><dd>Make recurring commitments visible to the owner.</dd><dt>Where</dt><dd>Usage → Billing</dd><dt>Limits</dt><dd>Check the effective date of renewal changes.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Reselling (20)</summary><section class="fact" data-id="brand" data-state="listed">
+      <h4>White-label client portal</h4>
+      <p>Sell through a branded storefront with separate customer workspaces and a support inbox.</p>
+      <dl><dt>Problem</dt><dd>Clients may want a dedicated portal with familiar branding.</dd><dt>Example</dt><dd>Offer an agency-branded team to each customer.</dd><dt>Value</dt><dd>Deliver a consistent experience across purchase and daily work.</dd><dt>Where</dt><dd>Reseller → Setup</dd><dt>Limits</dt><dd>Separate paid reseller setup applies.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="domain" data-state="listed">
+      <h4>Custom portal domain</h4>
+      <p>Use a custom domain or subdomain with a dedicated sign-in and your company’s legal pages.</p>
+      <dl><dt>Problem</dt><dd>An unfamiliar address can confuse customers at sign-in.</dd><dt>Example</dt><dd>Connect a verified client portal subdomain and check SSL status.</dd><dt>Value</dt><dd>Give customers a recognizable starting point.</dd><dt>Where</dt><dd>Reseller → Domain</dd><dt>Limits</dt><dd>Requires DNS control and domain verification.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="login" data-state="listed">
+      <h4>Branded sign-in and legal pages</h4>
+      <p>Verified custom domains support separate customer sign-in directories and branded Terms, Privacy and Cookie pages.</p>
+      <dl><dt>Problem</dt><dd>Customers can lose context when a checkout switches identities.</dd><dt>Example</dt><dd>Use a dedicated login and your legal company name.</dd><dt>Value</dt><dd>Keep account access and notices aligned with the storefront.</dd><dt>Where</dt><dd>Reseller → Domain</dd><dt>Limits</dt><dd>Review the published pages for your business. A neutral identity handoff may appear.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="builder" data-state="listed">
+      <h4>AI storefront generation</h4>
+      <p>Build a first draft from a questionnaire or brief and generate individual sections, images or branding ideas.</p>
+      <dl><dt>Problem</dt><dd>A new reseller may have no design or development team.</dd><dt>Example</dt><dd>Describe an operations consultancy and generate a page for its target customers.</dd><dt>Value</dt><dd>Start with an editable draft connected to the existing purchase flow.</dd><dt>Where</dt><dd>Reseller → Homepage</dd><dt>Limits</dt><dd>Generation uses credits. Review copy, imagery and claims before publishing.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="editor" data-state="listed">
+      <h4>Visual editing and preview</h4>
+      <p>Edit text and images in place, reorder sections and preview mobile and desktop drafts before publishing.</p>
+      <dl><dt>Problem</dt><dd>A small offer change can otherwise require a separate website release.</dd><dt>Example</dt><dd>Test a shorter headline and move the demo above pricing.</dd><dt>Value</dt><dd>Iterate on the page while keeping checkout and plan cards connected.</dd><dt>Where</dt><dd>Reseller → Homepage</dd><dt>Limits</dt><dd>Manual edits and AI generation have different credit rules.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="demo" data-state="listed">
+      <h4>Branded interactive demo</h4>
+      <p>Let prospects try a first assignment inside a branded demo and return to checkout.</p>
+      <dl><dt>Problem</dt><dd>Buyers may not know what an agent team looks like in use.</dd><dt>Example</dt><dd>Let visitors enter a brief and explore a simulated workspace before checkout.</dd><dt>Value</dt><dd>Make the proposed service concrete before a purchase.</dd><dt>Where</dt><dd>Reseller → Homepage</dd><dt>Limits</dt><dd>The branded demo is a simulation. It preserves the plan and runtime selection on return.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mobile-brand" data-state="conditional">
+      <h4>Branded access in a shared Android app</h4>
+      <p>Enable a workspace code, share an install link or QR and preview the customer’s branded login.</p>
+      <dl><dt>Problem</dt><dd>Shipping a separate app for each agency creates maintenance overhead.</dd><dt>Example</dt><dd>Give an onboarded client a link that opens the correct workspace.</dd><dt>Value</dt><dd>Offer mobile access with recognizable workspace branding.</dd><dt>Where</dt><dd>Reseller → Mobile app</dd><dt>Limits</dt><dd>One shared app uses a neutral icon and name. The reseller must enable access.</dd></dl>
+      <div>Conditional · <a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="pricing" data-state="listed">
+      <h4>Set retail prices</h4>
+      <p>Publish monthly offers with a retail markup and optional custom computer pricing.</p>
+      <dl><dt>Problem</dt><dd>Different customers require different service packages.</dd><dt>Example</dt><dd>Publish several monthly tiers and reorder or hide offers as needs change.</dd><dt>Value</dt><dd>Manage a product range without rebuilding checkout.</dd><dt>Where</dt><dd>Reseller → Plans and markup</dd><dt>Limits</dt><dd>Check the displayed platform share and permitted retail range.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="custom-plans" data-state="listed">
+      <h4>Multi-computer quote calculator</h4>
+      <p>Enable a customer-facing calculator for larger deployments at your markup.</p>
+      <dl><dt>Problem</dt><dd>A customer needing more than a standard plan can stall at checkout.</dd><dt>Example</dt><dd>Price a six-computer client deployment on the storefront.</dd><dt>Value</dt><dd>Make larger requests easier to evaluate before contacting sales.</dd><dt>Where</dt><dd>Reseller → Plans and markup</dd><dt>Limits</dt><dd>Available when enabled for eligible custom plans of four or more computers.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="store-options" data-state="listed">
+      <h4>Storefront rentals and model recommendations</h4>
+      <p>Choose whether to display short rentals and usage comparisons and recommend a starting model.</p>
+      <dl><dt>Problem</dt><dd>An unfamiliar model menu can slow a first purchase.</dd><dt>Example</dt><dd>Offer a short evaluation and suggest a model for initial work.</dd><dt>Value</dt><dd>Give buyers a suitable starting point while preserving their choice.</dd><dt>Where</dt><dd>Reseller → Plans and markup</dd><dt>Limits</dt><dd>Only available compatible models can be selected.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="stripe" data-state="listed">
+      <h4>Stripe customer billing</h4>
+      <p>Connect Stripe to collect subscriptions and optional usage purchases. The platform deducts its share from customer payments.</p>
+      <dl><dt>Problem</dt><dd>Upfront wallet funding can tie up working capital.</dd><dt>Example</dt><dd>Connect a payment account before inviting the first customer.</dd><dt>Value</dt><dd>Collect the platform share from payments as customers buy.</dd><dt>Where</dt><dd>Reseller → Setup</dd><dt>Limits</dt><dd>Payment onboarding, fees and taxes still apply.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="markup" data-state="listed">
+      <h4>Markup on extra AI usage</h4>
+      <p>Earn a markup on optional additional usage as well as subscriptions without pre-funding a wallet.</p>
+      <dl><dt>Problem</dt><dd>An agency may provide ongoing support when usage expands.</dd><dt>Example</dt><dd>Set a margin for additional purchases and preview the retail amount.</dd><dt>Value</dt><dd>Align the retail offer with variable usage.</dd><dt>Where</dt><dd>Reseller → Plans and markup</dd><dt>Limits</dt><dd>Extra purchases depend on customer choices. Gross markup excludes fees and expenses.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="earnings" data-state="listed">
+      <h4>Reseller payment ledger</h4>
+      <p>Inspect customer payments, plan names, platform shares and gross markup.</p>
+      <dl><dt>Problem</dt><dd>Total billings can obscure how much an agency retains.</dd><dt>Example</dt><dd>Reconcile a subscription payment with the chosen markup.</dd><dt>Value</dt><dd>Explain the difference between revenue and gross earnings.</dd><dt>Where</dt><dd>Reseller → Earnings</dd><dt>Limits</dt><dd>Subtract card fees, taxes and expenses separately.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="economics" data-state="listed">
+      <h4>Interactive reseller earnings estimates</h4>
+      <p>Model customer count, subscriptions, model mix, activity, extra usage and expenses.</p>
+      <dl><dt>Problem</dt><dd>One optimistic revenue projection can hide sensitivity to usage.</dd><dt>Example</dt><dd>Compare scenarios with and without paid extra usage.</dd><dt>Value</dt><dd>Test assumptions before choosing a service price.</dd><dt>Where</dt><dd>White-label landing page</dd><dt>Limits</dt><dd>Estimates depend on inputs and do not guarantee earnings.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="analytics" data-state="listed">
+      <h4>Storefront conversion tracking</h4>
+      <p>Follow the storefront funnel and configure Google Ads or Meta Pixel tracking.</p>
+      <dl><dt>Problem</dt><dd>A drop in orders can come from several steps in the buying journey.</dd><dt>Example</dt><dd>Compare plan views, demo opens, checkout starts, payments and activation.</dd><dt>Value</dt><dd>Find the step that merits investigation.</dd><dt>Where</dt><dd>Reseller → Storefront analytics</dd><dt>Limits</dt><dd>Tracking coverage and consent affect totals. Counts alone do not prove causation.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="ads" data-state="listed">
+      <h4>Consent-aware advertising events</h4>
+      <p>Configure Meta Pixel and Google Ads purchase tracking with storefront consent controls.</p>
+      <dl><dt>Problem</dt><dd>A completed checkout is more useful to campaign reporting than a page visit alone.</dd><dt>Example</dt><dd>Review first paid purchases among consenting visitors.</dd><dt>Value</dt><dd>Relate campaign activity to completed customer purchases.</dd><dt>Where</dt><dd>Reseller → Advertising</dd><dt>Limits</dt><dd>Requires ad account setup and consent. Attribution may be incomplete.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="clients" data-state="listed">
+      <h4>Customer invitations and separate workspaces</h4>
+      <p>Invite clients, check active plans and keep customer environments separate.</p>
+      <dl><dt>Problem</dt><dd>A shared agency workspace can mix unrelated client material.</dd><dt>Example</dt><dd>Create separate spaces for two companies using the same workflow.</dd><dt>Value</dt><dd>Organize client administration while separating their work.</dd><dt>Where</dt><dd>Reseller → Customers</dd><dt>Limits</dt><dd>Keep client files and connections within the correct workspace.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="handoff" data-state="listed">
+      <h4>Transfer a team setup to a client</h4>
+      <p>Send clients a private link to reuse agent names, instructions, models and harnesses. Files, logins and prior chats stay behind.</p>
+      <dl><dt>Problem</dt><dd>Rebuilding a proven configuration manually can introduce errors.</dd><dt>Example</dt><dd>Send a configured sales team to a client for their own accounts.</dd><dt>Value</dt><dd>Reuse the design without transferring private history or logins.</dd><dt>Where</dt><dd>Computers → Hand off team</dd><dt>Limits</dt><dd>The client needs a subscription or eligible spare computer slot and must connect their accounts.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="onboarding" data-state="listed">
+      <h4>Time-limited onboarding access</h4>
+      <p>A customer can grant a reseller temporary access for setup assistance.</p>
+      <dl><dt>Problem</dt><dd>Clients may need help without giving an agency permanent access.</dd><dt>Example</dt><dd>Guide the first integration on a customer’s existing computer.</dd><dt>Value</dt><dd>Provide hands-on support under the customer’s control.</dd><dt>Where</dt><dd>Reseller → Customers</dd><dt>Limits</dt><dd>The customer approves, can revoke access and keeps billing control.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="inbox" data-state="listed">
+      <h4>Customer support inbox and reply address</h4>
+      <p>Verify a reply-to address for notices and handle customer questions through the reseller console.</p>
+      <dl><dt>Problem</dt><dd>Client questions can get lost between the platform and the agency.</dd><dt>Example</dt><dd>Respond to a setup ticket under the agency’s identity.</dd><dt>Value</dt><dd>Keep support conversations connected to the customer relationship.</dd><dt>Where</dt><dd>Reseller → Customer inbox</dd><dt>Limits</dt><dd>Customer tickets and private reseller requests to platform support are separate.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details></details>
+<p class="mobile"><a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Android on Google Play ↗</a> · iOS app coming soon</p></article><article><div class="row"><h3>ClawHosters</h3><span class="score"></span></div>
 
 <p>Run OpenClaw on a dedicated server and connect it to a model running on your own hardware through ZeroTier.</p><p class="limit">A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (8)</summary>
-<div class="fact" data-id="openclaw"><strong>Managed OpenClaw</strong> · <a href="https://clawhosters.com/docs/what-is-clawhosters">Source ↗</a><br>Start a dedicated OpenClaw instance with managed server maintenance.</div><div class="fact" data-id="restore"><strong>Backups</strong> · <a href="https://clawhosters.com/">Source ↗</a><br>The service advertises manual and daily backups with recovery for conversations, configuration and files.</div><div class="fact" data-id="ssh"><strong>SSH access</strong> · <a href="https://clawhosters.com/">Source ↗</a><br>Install tools or inspect the server directly over SSH.</div><div class="fact" data-id="keys"><strong>Bring your own model API key</strong> · <a href="https://clawhosters.com/docs/what-is-clawhosters">Source ↗</a><br>Connect your own provider key for supported models, including OpenAI and Anthropic.</div><div class="fact" data-id="local"><strong>Connect a local model over VPN</strong> · <a href="https://clawhosters.com/">Source ↗</a><br>Use ZeroTier to connect the hosted agent to a local model server such as Ollama.</div><div class="fact" data-id="models"><strong>Model access through the host</strong> · <a href="https://clawhosters.com/docs/what-is-clawhosters">Source ↗</a><br>Start with the included model option without setting up a separate key.</div><div class="fact" data-id="browser"><strong>Agent browser automation</strong> · <a href="https://clawhosters.com/">Source ↗</a><br>Use Chromium on the instance for online research and browser tasks.</div><div class="fact" data-id="channels"><strong>Messaging integrations</strong> · <a href="https://clawhosters.com/">Source ↗</a><br>Connect the assistant to messaging channels such as Telegram.</div></details></article><article><div class="row"><h3>Hostinger Managed Apps</h3><span class="score"></span></div>
+<details><summary>All documented features (11)</summary>
+<details class="topic"><summary>Company knowledge and files (1)</summary><section class="fact" data-id="workspace-files" data-state="listed">
+      <h4>Individual agent file access</h4>
+      <p>Upload configurations and retrieve exports from the web file explorer.</p>
+      <dl><dt>Problem</dt><dd>An agent needs the actual inputs behind a request.</dd><dt>Example</dt><dd>Upload a CSV and ask the analyst to return a cleaned copy.</dd><dt>Value</dt><dd>Work directly on a deliverable without pasting rows into chat.</dd><dt>Where</dt><dd>File Explorer</dd><dt>Limits</dt><dd>This documents instance file management, not shared team permissions.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (2)</summary><section class="fact" data-id="openclaw" data-state="listed">
+      <h4>Managed OpenClaw</h4>
+      <p>Start a dedicated OpenClaw instance with managed server maintenance.</p>
+      <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>OpenClaw instance</dd><dt>Limits</dt><dd>Check the selected app and plan before provisioning.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/docs/what-is-clawhosters">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="ssh" data-state="listed">
+      <h4>SSH access</h4>
+      <p>Install tools or inspect the server directly over SSH.</p>
+      <dl><dt>Problem</dt><dd>A browser panel may not expose all diagnostic tools.</dd><dt>Example</dt><dd>Inspect the server with an SSH client.</dd><dt>Value</dt><dd>Use standard administration tools when needed.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>Administrator access can change server configuration.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Launch and configuration (3)</summary><section class="fact" data-id="models" data-state="listed">
+      <h4>Model access through the host</h4>
+      <p>Start with the included model option without setting up a separate key.</p>
+      <dl><dt>Problem</dt><dd>Managing separate model accounts adds setup work.</dd><dt>Example</dt><dd>Start a new specialist with a managed model.</dd><dt>Value</dt><dd>Give a first assignment without provisioning individual model keys.</dd><dt>Where</dt><dd>OpenClaw instance</dd><dt>Limits</dt><dd>Included usage or credits depend on provider terms.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/docs/what-is-clawhosters">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="keys" data-state="listed">
+      <h4>Bring your own model API key</h4>
+      <p>Connect your own provider key for supported models, including OpenAI and Anthropic.</p>
+      <dl><dt>Problem</dt><dd>A team may already pay a model provider directly.</dd><dt>Example</dt><dd>Use an existing provider key for OpenClaw.</dd><dt>Value</dt><dd>Reuse an established provider account.</dd><dt>Where</dt><dd>OpenClaw instance</dd><dt>Limits</dt><dd>Provider usage is billed separately. Supported providers vary.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/docs/what-is-clawhosters">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="local" data-state="listed">
+      <h4>Connect a local model over VPN</h4>
+      <p>Use ZeroTier to connect the hosted agent to a local model server such as Ollama.</p>
+      <dl><dt>Problem</dt><dd>Cloud agents may need access to privately hosted inference.</dd><dt>Example</dt><dd>Connect an Ollama endpoint through a private network.</dd><dt>Value</dt><dd>Run inference on existing hardware.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Browser and channels (2)</summary><section class="fact" data-id="browser" data-state="listed">
+      <h4>Agent browser automation</h4>
+      <p>Use Chromium on the instance for online research and browser tasks.</p>
+      <dl><dt>Problem</dt><dd>Some web tools expose no convenient API.</dd><dt>Example</dt><dd>Collect a report from an authorized web portal.</dd><dt>Value</dt><dd>Use existing web workflows with an agent.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="channels" data-state="listed">
+      <h4>Messaging integrations</h4>
+      <p>Connect the assistant to messaging channels such as Telegram.</p>
+      <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>Connect the relevant channel credentials.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Recovery, plans and usage (3)</summary><section class="fact" data-id="diagnostics" data-state="listed">
+      <h4>Logs and connection diagnostics</h4>
+      <p>Dashboard logs help trace problems with a running instance.</p>
+      <dl><dt>Problem</dt><dd>Silence in chat can have several unrelated causes.</dd><dt>Example</dt><dd>Check whether an instruction reached a disconnected agent.</dd><dt>Value</dt><dd>Choose the next repair step using recorded evidence.</dd><dt>Where</dt><dd>Dashboard</dd><dt>Limits</dt><dd>The level of detail depends on the available logs.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="restore" data-state="listed">
+      <h4>Backups</h4>
+      <p>The service advertises manual and daily backups with recovery for conversations, configuration and files.</p>
+      <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>Check backup frequency, retention and restore availability for the selected plan.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="updates" data-state="listed">
+      <h4>Managed runtime updates</h4>
+      <p>Managed maintenance includes automatic OpenClaw updates.</p>
+      <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Maintenance</dd><dt>Limits</dt><dd>Check the provider’s maintenance policy before relying on a version.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details></details>
+</article><article><div class="row"><h3>Hostinger Managed Apps</h3><span class="score"></span></div>
 <small>BY HOSTINGER</small>
 <p>Choose a managed application on a dedicated microVM and keep root access for custom administration.</p><p class="limit">The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (9)</summary>
-<div class="fact" data-id="openclaw"><strong>Managed OpenClaw</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Install OpenClaw from the managed application catalog.</div><div class="fact" data-id="hermes"><strong>Managed Hermes Agent</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Choose Hermes Agent or Hermes WebUI when creating an app.</div><div class="fact" data-id="paperclip"><strong>Managed Paperclip</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Provision a dedicated Paperclip installation from the catalog.</div><div class="fact" data-id="restore"><strong>Backups</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Restore an automatic backup or take a snapshot before changing the app.</div><div class="fact" data-id="ssh"><strong>SSH access</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Use SSH or the web console for root access.</div><div class="fact" data-id="docker"><strong>Bring a Docker application</strong> · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Source ↗</a><br>Select the Debian and Docker option to deploy your own software instead of a catalog app.</div><div class="fact" data-id="keys"><strong>Bring your own model API key</strong> · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Source ↗</a><br>Save API keys for several supported providers in the OpenClaw dashboard.</div><div class="fact" data-id="models"><strong>Model access through the host</strong> · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Source ↗</a><br>Route OpenClaw requests through Hostinger AI Router using Hostinger Credits.</div><div class="fact" data-id="channels"><strong>Messaging integrations</strong> · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Source ↗</a><br>Configure messaging channels from the OpenClaw management panel.</div></details></article><article><div class="row"><h3>xCloud White Label</h3><span class="score"></span></div>
+<details><summary>All documented features (16)</summary>
+<details class="topic"><summary>Hosting (9)</summary><section class="fact" data-id="openclaw" data-state="listed">
+      <h4>Managed OpenClaw</h4>
+      <p>Install OpenClaw from the managed application catalog.</p>
+      <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>Check the selected app and plan before provisioning.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="hermes" data-state="listed">
+      <h4>Managed Hermes Agent</h4>
+      <p>Choose Hermes Agent or Hermes WebUI when creating an app.</p>
+      <dl><dt>Problem</dt><dd>A specialist needs its native tools without maintaining a separate server.</dd><dt>Example</dt><dd>Run a Hermes analyst with its own schedules and memory.</dd><dt>Value</dt><dd>Retain the native working environment under managed hosting.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="capacity" data-state="listed">
+      <h4>Computer resource monitoring</h4>
+      <p>Overview shows CPU, memory, storage and bandwidth usage.</p>
+      <dl><dt>Problem</dt><dd>A browser-heavy job can crowd out other work.</dd><dt>Example</dt><dd>Check capacity before launching a second research browser.</dd><dt>Value</dt><dd>Decide when to pause a workload or add a computer.</dd><dt>Where</dt><dd>Overview</dd><dt>Limits</dt><dd>The reporting period differs by resource.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="lifecycle" data-state="listed">
+      <h4>Stop, restart and resume</h4>
+      <p>Stop or restart the application from its management menu.</p>
+      <dl><dt>Problem</dt><dd>Occasional work can occupy resources needed elsewhere.</dd><dt>Example</dt><dd>Pause an idle role and resume it when a campaign returns.</dd><dt>Value</dt><dd>Reallocate working capacity without recreating roles.</dd><dt>Where</dt><dd>Overview</dd><dt>Limits</dt><dd>Applies to the application as a whole.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="paperclip" data-state="listed">
+      <h4>Managed Paperclip</h4>
+      <p>Provision a dedicated Paperclip installation from the catalog.</p>
+      <dl><dt>Problem</dt><dd>Teams using Paperclip may prefer to avoid a manual install.</dd><dt>Example</dt><dd>Provision a managed Paperclip deployment.</dd><dt>Value</dt><dd>Start with a supported catalog application.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="ssh" data-state="listed">
+      <h4>SSH access</h4>
+      <p>Use SSH or the web console for root access.</p>
+      <dl><dt>Problem</dt><dd>A browser panel may not expose all diagnostic tools.</dd><dt>Example</dt><dd>Inspect the server with an SSH client.</dd><dt>Value</dt><dd>Use standard administration tools when needed.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>Administrator access can change server configuration.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="docker" data-state="listed">
+      <h4>Bring a Docker application</h4>
+      <p>Select the Debian and Docker option to deploy your own software instead of a catalog app.</p>
+      <dl><dt>Problem</dt><dd>A custom service may be missing from the catalog.</dd><dt>Example</dt><dd>Deploy an application packaged for Docker.</dd><dt>Value</dt><dd>Keep control of the application stack.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>Choose the Docker server option during setup.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="firewall" data-state="listed">
+      <h4>Inbound firewall configuration</h4>
+      <p>Configure which inbound connections can reach an application.</p>
+      <dl><dt>Problem</dt><dd>An application can receive unnecessary incoming traffic.</dd><dt>Example</dt><dd>Limit inbound traffic to the services you intend to expose.</dd><dt>Value</dt><dd>Reduce exposure of unused services.</dd><dt>Where</dt><dd>Firewall</dd><dt>Limits</dt><dd>Confirm that required connections remain reachable.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="region" data-state="listed">
+      <h4>Change server region</h4>
+      <p>The dashboard provides a server-location change workflow.</p>
+      <dl><dt>Problem</dt><dd>A distant server can add latency.</dd><dt>Example</dt><dd>Move an app closer to the team that uses it.</dd><dt>Value</dt><dd>Bring compute closer to users.</dd><dt>Where</dt><dd>Overview</dd><dt>Limits</dt><dd>Check destination availability and downtime before moving.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Launch and configuration (2)</summary><section class="fact" data-id="models" data-state="listed">
+      <h4>Model access through the host</h4>
+      <p>Route OpenClaw requests through Hostinger AI Router using Hostinger Credits.</p>
+      <dl><dt>Problem</dt><dd>Managing separate model accounts adds setup work.</dd><dt>Example</dt><dd>Start a new specialist with a managed model.</dd><dt>Value</dt><dd>Give a first assignment without provisioning individual model keys.</dd><dt>Where</dt><dd>OpenClaw settings</dd><dt>Limits</dt><dd>Included usage or credits depend on provider terms.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="keys" data-state="listed">
+      <h4>Bring your own model API key</h4>
+      <p>Save API keys for several supported providers in the OpenClaw dashboard.</p>
+      <dl><dt>Problem</dt><dd>A team may already pay a model provider directly.</dd><dt>Example</dt><dd>Use an existing provider key for OpenClaw.</dd><dt>Value</dt><dd>Reuse an established provider account.</dd><dt>Where</dt><dd>OpenClaw settings</dd><dt>Limits</dt><dd>Provider usage is billed separately. Supported providers vary.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Browser and channels (2)</summary><section class="fact" data-id="terminal" data-state="listed">
+      <h4>Browser-based terminal</h4>
+      <p>The web console provides root access through the browser.</p>
+      <dl><dt>Problem</dt><dd>A conversation may leave out what happened in the environment.</dd><dt>Example</dt><dd>Check a generated file before letting the next step proceed.</dd><dt>Value</dt><dd>See the actual workspace alongside the agent’s explanation.</dd><dt>Where</dt><dd>Web console</dd><dt>Limits</dt><dd>Root access can change the whole server.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="channels" data-state="listed">
+      <h4>Messaging integrations</h4>
+      <p>Configure messaging channels from the OpenClaw management panel.</p>
+      <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>OpenClaw settings</dd><dt>Limits</dt><dd>Connect the relevant channel credentials.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Recovery, plans and usage (3)</summary><section class="fact" data-id="diagnostics" data-state="listed">
+      <h4>Logs and connection diagnostics</h4>
+      <p>Search and analyze application logs from the management panel.</p>
+      <dl><dt>Problem</dt><dd>Silence in chat can have several unrelated causes.</dd><dt>Example</dt><dd>Check whether an instruction reached a disconnected agent.</dd><dt>Value</dt><dd>Choose the next repair step using recorded evidence.</dd><dt>Where</dt><dd>Logs</dd><dt>Limits</dt><dd>Check which application logs are available.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="restore" data-state="listed">
+      <h4>Backups</h4>
+      <p>Restore an automatic backup or take a snapshot before changing the app.</p>
+      <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>Check backup frequency, retention and restore availability for the selected plan.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="updates" data-state="listed">
+      <h4>Managed runtime updates</h4>
+      <p>Apply available app versions from the dashboard and preserve the designated data directory.</p>
+      <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Overview</dd><dt>Limits</dt><dd>Some software installed outside the data folder can be removed.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details></details>
+</article><article><div class="row"><h3>xCloud White Label</h3><span class="score"></span></div>
 <small>BY XCLOUD</small>
 <p>Sell managed agent deployments through a branded hosting portal with custom packages and Stripe Connect.</p><p class="limit">Check the reseller plan’s server allowance and which server types support your selected agent deployment.</p>
 <div class="matches"></div><p class="unknown"></p>
 <details><summary>All documented features (9)</summary>
-<div class="fact" data-id="openclaw"><strong>Managed OpenClaw</strong> · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Source ↗</a><br>Clients can provision a managed OpenClaw instance from the reseller panel.</div><div class="fact" data-id="hermes"><strong>Managed Hermes Agent</strong> · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Source ↗</a><br>Offer Hermes Agent as a deployment option in the client portal.</div><div class="fact" data-id="paperclip"><strong>Managed Paperclip</strong> · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Source ↗</a><br>Include Paperclip among available client applications.</div><div class="fact" data-id="restore"><strong>Backups</strong> · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Source ↗</a><br>Enable automated backups when configuring a deployment.</div><div class="fact" data-id="brand"><strong>White-label client portal</strong> · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Source ↗</a><br>Let customers deploy agent software from a hosting panel carrying your brand.</div><div class="fact" data-id="domain"><strong>Custom portal domain</strong> · <a href="https://xcloud.host/reseller-hosting/">Source ↗</a><br>Apply your logo and domain to the client portal.</div><div class="fact" data-id="stripe"><strong>Stripe customer billing</strong> · <a href="https://xcloud.host/reseller-hosting/">Source ↗</a><br>Connect Stripe Connect for automated hosting payments.</div><div class="fact" data-id="pricing"><strong>Set retail prices</strong> · <a href="https://xcloud.host/reseller-hosting/">Source ↗</a><br>Design hosting packages and set retail prices.</div><div class="fact" data-id="infrastructure"><strong>Resell your own server provider</strong> · <a href="https://xcloud.host/reseller-hosting/">Source ↗</a><br>The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps.</div></details></article>
+<details class="topic"><summary>Hosting (3)</summary><section class="fact" data-id="openclaw" data-state="listed">
+      <h4>Managed OpenClaw</h4>
+      <p>Clients can provision a managed OpenClaw instance from the reseller panel.</p>
+      <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check the selected app and plan before provisioning.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="hermes" data-state="listed">
+      <h4>Managed Hermes Agent</h4>
+      <p>Offer Hermes Agent as a deployment option in the client portal.</p>
+      <dl><dt>Problem</dt><dd>A specialist needs its native tools without maintaining a separate server.</dd><dt>Example</dt><dd>Run a Hermes analyst with its own schedules and memory.</dd><dt>Value</dt><dd>Retain the native working environment under managed hosting.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check the reseller plan’s server allowance and which server types support your selected agent deployment.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="paperclip" data-state="listed">
+      <h4>Managed Paperclip</h4>
+      <p>Include Paperclip among available client applications.</p>
+      <dl><dt>Problem</dt><dd>Teams using Paperclip may prefer to avoid a manual install.</dd><dt>Example</dt><dd>Provision a managed Paperclip deployment.</dd><dt>Value</dt><dd>Start with a supported catalog application.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check the reseller plan’s server allowance and which server types support your selected agent deployment.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Recovery, plans and usage (1)</summary><section class="fact" data-id="restore" data-state="listed">
+      <h4>Backups</h4>
+      <p>Enable automated backups when configuring a deployment.</p>
+      <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check backup frequency, retention and restore availability for the selected plan.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Reselling (5)</summary><section class="fact" data-id="brand" data-state="listed">
+      <h4>White-label client portal</h4>
+      <p>Let customers deploy agent software from a hosting panel carrying your brand.</p>
+      <dl><dt>Problem</dt><dd>Clients may want a dedicated portal with familiar branding.</dd><dt>Example</dt><dd>Offer an agency-branded team to each customer.</dd><dt>Value</dt><dd>Deliver a consistent experience across purchase and daily work.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Requires reseller enrollment.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="domain" data-state="listed">
+      <h4>Custom portal domain</h4>
+      <p>Apply your logo and domain to the client portal.</p>
+      <dl><dt>Problem</dt><dd>An unfamiliar address can confuse customers at sign-in.</dd><dt>Example</dt><dd>Connect a verified client portal subdomain and check SSL status.</dd><dt>Value</dt><dd>Give customers a recognizable starting point.</dd><dt>Where</dt><dd>Reseller program</dd><dt>Limits</dt><dd>Requires a domain you control.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/reseller-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="pricing" data-state="listed">
+      <h4>Set retail prices</h4>
+      <p>Design hosting packages and set retail prices.</p>
+      <dl><dt>Problem</dt><dd>Different customers require different service packages.</dd><dt>Example</dt><dd>Publish several monthly tiers and reorder or hide offers as needs change.</dd><dt>Value</dt><dd>Manage a product range without rebuilding checkout.</dd><dt>Where</dt><dd>Reseller program</dd><dt>Limits</dt><dd>Review upstream costs before setting customer prices.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/reseller-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="stripe" data-state="listed">
+      <h4>Stripe customer billing</h4>
+      <p>Connect Stripe Connect for automated hosting payments.</p>
+      <dl><dt>Problem</dt><dd>Upfront wallet funding can tie up working capital.</dd><dt>Example</dt><dd>Connect a payment account before inviting the first customer.</dd><dt>Value</dt><dd>Collect the platform share from payments as customers buy.</dd><dt>Where</dt><dd>Reseller program</dd><dt>Limits</dt><dd>Requires Stripe Connect onboarding.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/reseller-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="infrastructure" data-state="listed">
+      <h4>Resell your own server provider</h4>
+      <p>The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps.</p>
+      <dl><dt>Problem</dt><dd>A reseller may have established infrastructure contracts.</dd><dt>Example</dt><dd>Use servers from an existing provider.</dd><dt>Value</dt><dd>Keep control of infrastructure sourcing.</dd><dt>Where</dt><dd>Reseller program</dd><dt>Limits</dt><dd>Check the reseller plan’s server allowance and which server types support your selected agent deployment.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/reseller-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details></details>
+</article>
 </div></section></div>
-<footer>Maintained by <a href="https://aiagentstore.ai/">AI Agent Store</a>, maker of AI Agent Teams. Reviewed 2026-12-25 using provider documentation. We have not tested every setup. <a href="https://github.com/aiagentstore/ai-agent-hosting-finder/issues">Suggest a correction ↗</a></footer>
+<footer>Maintained by <a href="https://aiagentstore.ai/">AI Agent Store</a>, maker of AI Agent Teams. Reviewed 2026-12-25 using provider documentation and maintainer UI review. A related page may omit details observed in the UI. We have not tested every setup. <a href="https://github.com/aiagentstore/ai-agent-hosting-finder/issues">Suggest a correction ↗</a></footer>
 </main></body></html>

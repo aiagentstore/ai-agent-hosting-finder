@@ -1,52 +1,187 @@
 {
   "reviewed": "2026-12-25",
   "maintainer": "AI Agent Store",
-  "method": "Each entry links a capability to provider documentation. Missing entries mean unknown. Plans, add-ons and setup requirements vary. Features under the same provider may require separate purchases.",
+  "method": "One match per selected capability. Missing entries mean unknown. Check availability, scope and evidence for each match. Maintainer reviews describe UI behavior and are not independent tests. Roadmap entries never count.",
   "groups": {
+    "Decisions and improvements": {
+      "blockers": "Owner blocker queue",
+      "blocker-discussion": "Blocker comments and corrections",
+      "suggestions": "Agent improvement suggestions",
+      "suggestion-decisions": "Discuss, revise and decide proposals",
+      "suggestion-progress": "Accepted work and delivery tracking",
+      "delegated-decisions": "Delegated decisions on improvements",
+      "suggestion-limits": "Per-agent proposal limits"
+    },
+    "Daily news and voice": {
+      "daily-news": "Daily agent conversation summaries",
+      "news-history": "Team and agent briefing history",
+      "news-audio": "Listen to one or all daily summaries",
+      "news-settings": "Choose the briefing schedule and model",
+      "voice": "Voice briefings",
+      "voice-actions": "Account-wide voice commands",
+      "voice-analytics": "Ask questions about dashboard data",
+      "team-voice": "Live team voice consultation",
+      "agent-call": "Talk directly to an AI employee",
+      "caller-test": "Caller simulation and voice preview",
+      "phone-answering": "Inbound calls and message taking",
+      "quick-voice": "Dictate and edit a message",
+      "discuss": "Voice Copilot for one agent",
+      "listen": "Listen to individual agent replies",
+      "voice-controls": "Interruptible voice and transcripts"
+    },
+    "Mobile access": {
+      "android": "Android app",
+      "pairing": "QR sign-in and workspace codes",
+      "mobile-alerts": "Android notification controls",
+      "background-voice": "Manager calls with the screen locked"
+    },
+    "Chat and attention": {
+      "chat": "Monitor several chats at once",
+      "views": "Personal Chat Wall layouts",
+      "steer": "Queue, edit, cancel and steer messages",
+      "history": "Cross-agent conversation search",
+      "importance": "Message importance filtering",
+      "mark": "Quote, react, pin and bookmark",
+      "images": "Screenshots in chat"
+    },
+    "Teams and supervision": {
+      "team-setup": "Team templates and operating rules",
+      "manager": "Delegate team coordination",
+      "account-manager": "Delegate routine account operations",
+      "conversations": "Agent-to-agent conversations",
+      "webhooks": "External conversation webhooks",
+      "authority": "Two-way authority settings",
+      "profiles": "Daily agent profiles and comparison",
+      "assessments": "Manager assessments and owner corrections",
+      "tasks": "Shared tasks and handoffs",
+      "coordination": "Native coordination tools",
+      "workspace": "Invite human collaborators",
+      "membership": "Invitation and membership history",
+      "observers": "Private oversight reports",
+      "observer-access": "Separate Observer permissions and PIN",
+      "observer-alerts": "Private questions and Observer alerts"
+    },
+    "Company knowledge and files": {
+      "dna": "Company DNA and owner-approved guidance",
+      "learnings": "Searchable Company Learnings",
+      "workspace-files": "Individual agent file access",
+      "files": "Shared files with permissions",
+      "documents": "Document extraction and downloads",
+      "file-history": "Version history, milestones and trash",
+      "file-conflicts": "Concurrent edit protection",
+      "variables": "Encrypted variables and protected input",
+      "secret-entry": "Private credential entry from chat"
+    },
     "Hosting": {
       "openclaw": "Managed OpenClaw",
       "hermes": "Managed Hermes Agent",
       "mixed": "Hermes and OpenClaw running together",
       "sharing": "Multiple agents on one computer",
+      "capacity": "Computer resource monitoring",
+      "lifecycle": "Stop, restart and resume",
+      "persistence": "Persistent agent state",
+      "schedules": "Recurring assignments",
+      "schedule-health": "Schedule incident history",
+      "native": "Native agent interfaces",
       "paperclip": "Managed Paperclip",
-      "restore": "Backups",
       "ssh": "SSH access",
-      "docker": "Bring a Docker application"
+      "docker": "Bring a Docker application",
+      "firewall": "Inbound firewall configuration",
+      "region": "Change server region"
     },
-    "Models and tools": {
-      "keys": "Bring your own model API key",
-      "local": "Connect a local model over VPN",
+    "Launch and configuration": {
+      "brief": "First agent from a work brief",
+      "generate": "Generate editable setup files",
+      "import": "Blank setup or uploaded instructions",
+      "kits": "Starter kits",
+      "clone": "Clone a reusable setup",
+      "native-tools": "Native skills, tools and subagents",
       "models": "Model access through the host",
+      "model-switch": "Per-agent models and reasoning settings",
+      "keys": "Bring your own model API key",
+      "local": "Connect a local model over VPN"
+    },
+    "Browser and channels": {
       "browser": "Agent browser automation",
       "sessions": "Persistent browser profiles",
       "takeover": "Take control of the agent browser",
+      "terminal": "Browser-based terminal",
       "proxy": "Residential proxy options",
-      "channels": "Messaging integrations"
+      "channels": "Messaging integrations",
+      "whatsapp": "Reusable WhatsApp profiles",
+      "manager-browser": "Delegated browser assistance"
     },
-    "Running a team": {
-      "schedules": "Recurring assignments",
-      "native": "Native agent interfaces",
-      "tasks": "Shared tasks and handoffs",
-      "manager": "Delegate team coordination",
-      "voice": "Voice briefings",
-      "observers": "Private oversight reports",
-      "chat": "Monitor several chats at once",
-      "files": "Shared files with permissions",
+    "External agents and developer tools": {
       "external": "External agent reporting",
-      "usage": "Usage by agent and model",
+      "scopes": "Per-service external permissions",
+      "chat-sharing": "External chat sharing controls",
+      "connector": "Local Codex and Claude Code connectors",
+      "report-updates": "Reporting instruction updates",
+      "admin-access": "Scoped AI inspection and management",
+      "approvals": "Review and approve specific actions",
+      "muse": "Muse connector",
+      "external-usage": "External usage trends"
+    },
+    "Dashboards and evidence": {
+      "activity": "Choose what each agent reports",
+      "custom": "Agent-built dashboards",
+      "compare": "Compare, inspect and export results",
+      "activity-api": "Activity API and event corrections",
+      "offline-queue": "Offline activity reporting client",
+      "social": "Social activity reporting",
+      "outreach": "Outreach funnel and outcome tracking",
+      "workrooms": "Specialist workrooms",
+      "goals": "Goals, milestones and progress"
+    },
+    "Sales, mail and business operations": {
+      "business": "Separate business areas and customer flows",
+      "transfers": "Work transfers and outcome evidence",
+      "overdue": "Overdue work checks",
+      "sales-handoff": "Sales handoff receipts",
+      "mail": "Shared sent-mail history",
+      "exclusions": "Shared contact blocklist",
+      "mail-privacy": "Mail content storage preferences",
+      "receipts": "Stripe and PayPal receipt verification",
+      "attribution": "Revenue attribution by role and flow"
+    },
+    "Recovery, plans and usage": {
+      "diagnostics": "Logs and connection diagnostics",
+      "restore": "Backups",
+      "backup-health": "Automatic backup health and recovery progress",
+      "updates": "Managed runtime updates",
+      "rollback": "Runtime version rollback",
       "repair": "AI-assisted recovery",
-      "rental": "Short nonrenewing rentals"
+      "support": "Issue reports and support history",
+      "rental": "Short nonrenewing rentals",
+      "extend": "Extend a rental or keep it monthly",
+      "upgrade": "Prorated computer upgrades",
+      "usage": "Usage by agent and model",
+      "allowance": "Weekly usage and pause controls",
+      "usage-warning": "Usage reminders and reset countdown",
+      "recharge": "Automatic top-ups and monthly caps",
+      "billing": "Invoices and renewal management"
     },
     "Reselling": {
       "brand": "White-label client portal",
       "domain": "Custom portal domain",
-      "stripe": "Stripe customer billing",
-      "pricing": "Set retail prices",
-      "markup": "Markup on extra AI usage",
+      "login": "Branded sign-in and legal pages",
+      "builder": "AI storefront generation",
+      "editor": "Visual editing and preview",
       "demo": "Branded interactive demo",
+      "mobile-brand": "Branded access in a shared Android app",
+      "pricing": "Set retail prices",
+      "custom-plans": "Multi-computer quote calculator",
+      "store-options": "Storefront rentals and model recommendations",
+      "stripe": "Stripe customer billing",
+      "markup": "Markup on extra AI usage",
+      "earnings": "Reseller payment ledger",
+      "economics": "Interactive reseller earnings estimates",
       "analytics": "Storefront conversion tracking",
+      "ads": "Consent-aware advertising events",
+      "clients": "Customer invitations and separate workspaces",
       "handoff": "Transfer a team setup to a client",
       "onboarding": "Time-limited onboarding access",
+      "inbox": "Customer support inbox and reply address",
       "infrastructure": "Resell your own server provider"
     }
   },
@@ -61,42 +196,1625 @@
         "roles": "https://aiagentstore.ai/agent-teams/business",
         "hosting": "https://aiagentstore.ai/agent-teams/superusers",
         "agency": "https://aiagentstore.ai/white-label-agent-teams",
-        "passes": "https://aiagentstore.ai/rent-ai-agent"
+        "passes": "https://aiagentstore.ai/rent-ai-agent",
+        "guide": "https://aiagentstore.ai/what-is-ai-agent-teams",
+        "reseller": "https://aiagentstore.ai/white-label-agent-teams/features",
+        "android": "https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams",
+        "demoSite": "https://aiagentstore.ai/agent-teams-demo",
+        "muse": "https://aiagentstore.ai/agent-teams/muse",
+        "model": "https://aiagentstore.ai/agent-teams/model-access",
+        "api": "https://aiagentstore.ai/agent-activity-api.md"
       },
       "features": {
-        "openclaw": ["hosting", "Run OpenClaw in a hosted workspace with its own tools."],
-        "hermes": ["hosting", "Choose Hermes for an agent and keep its native workflow."],
-        "mixed": ["teams", "Choose the software per agent. A Hermes researcher and an OpenClaw operator can work concurrently in the same workspace."],
-        "sharing": ["passes", "Add agents to an existing computer while capacity permits. Browser-heavy workloads leave less room for other agents."],
-        "restore": ["teams", "Restore an agent’s saved state before retrying a change. This cannot undo actions in third-party services."],
-        "models": ["teams", "Select models and supported reasoning settings per agent. Use the included allowance and choose whether to pause or buy more when it runs out."],
-        "browser": ["teams", "Let agents use their hosted browsers to work in web applications."],
-        "sessions": ["teams", "Keep tabs, settings and supported extension state in the agent profile. Sites can still require a new sign-in."],
-        "takeover": ["teams", "Watch Live Agent Desktop, take exclusive control to sign in, then hand the browser back."],
-        "proxy": ["teams", "Select static or rotating residential routing where available. Reserved IPs can consume allowance while an agent is stopped."],
-        "channels": ["teams", "Connect supported Slack, Telegram or WhatsApp accounts through the agent gateway."],
-        "schedules": ["teams", "Schedule recurring work in the agent’s own interface. Execution requires a running agent and available usage."],
-        "native": ["teams", "Open the original Hermes or OpenClaw interface to edit schedules, tools and settings."],
-        "tasks": ["teams", "Assign work with deadlines and track which agent owns the next step in the activity feed."],
-        "manager": ["roles", "Put a lead in charge of progress checks and coordination. Account manager access expands its authority over routine operations."],
-        "voice": ["teams", "Ask Voice Manager about blockers and priorities using records it has permission to read."],
-        "observers": ["roles", "Private Observers follow manager conversations and deliver risk alerts and daily decision summaries to selected viewers."],
-        "chat": ["teams", "Chat Wall displays up to 40 conversations together. This display limit says nothing about compute capacity."],
-        "files": ["teams", "Give selected specialists read or edit access to working files and recover previous versions."],
-        "external": ["teams", "Accept scoped activity reports over HTTP or MCP while an external agent continues to run elsewhere."],
-        "usage": ["teams", "Break down recorded consumption by agent, model and service to identify costly workflows."],
-        "repair": ["teams", "Expert Repair can inspect diagnostics for an unresponsive agent. Native repairs require stopping the agent."],
-        "rental": ["passes", "Rent a computer for one, three or seven days. Pick a rental for automatic expiry. The separate paid trial converts to monthly unless canceled."],
-        "brand": ["agency", "Sell through a branded storefront with separate customer workspaces and a support inbox."],
-        "domain": ["agency", "Use a custom domain or subdomain with a dedicated sign-in and your company’s legal pages."],
-        "stripe": ["agency", "Connect Stripe to collect subscriptions and optional usage purchases. The platform deducts its share from customer payments."],
-        "pricing": ["agency", "Publish monthly offers with a retail markup and optional custom computer pricing."],
-        "markup": ["agency", "Earn a markup on optional additional usage as well as subscriptions without pre-funding a wallet."],
-        "demo": ["agency", "Let prospects try a first assignment inside a branded demo and return to checkout."],
-        "analytics": ["agency", "Follow the storefront funnel and configure Google Ads or Meta Pixel tracking."],
-        "handoff": ["agency", "Send clients a private link to reuse agent names, instructions, models and harnesses. Files, logins and prior chats stay behind."],
-        "onboarding": ["agency", "A customer can grant a reseller temporary access for setup assistance."]
-      }
+        "openclaw": [
+          "hosting",
+          "Run OpenClaw in a hosted workspace with its own tools."
+        ],
+        "hermes": [
+          "hosting",
+          "Choose Hermes for an agent and keep its native workflow."
+        ],
+        "mixed": [
+          "teams",
+          "Choose the software per agent. A Hermes researcher and an OpenClaw operator can work concurrently in the same workspace."
+        ],
+        "sharing": [
+          "reseller",
+          "Add agents to an existing computer while capacity permits. Browser-heavy workloads leave less room for other agents."
+        ],
+        "restore": [
+          "teams",
+          "Restore an agent’s saved state before retrying a change. This cannot undo actions in third-party services."
+        ],
+        "models": [
+          "teams",
+          "Select models and supported reasoning settings per agent. Use the included allowance and choose whether to pause or buy more when it runs out."
+        ],
+        "browser": [
+          "teams",
+          "Let agents use their hosted browsers to work in web applications."
+        ],
+        "sessions": [
+          "teams",
+          "Keep tabs, settings and supported extension state in the agent profile. Sites can still require a new sign-in."
+        ],
+        "takeover": [
+          "teams",
+          "Watch Live Agent Desktop, take exclusive control to sign in, then hand the browser back."
+        ],
+        "proxy": [
+          "teams",
+          "Select static or rotating residential routing where available. Reserved IPs can consume allowance while an agent is stopped."
+        ],
+        "channels": [
+          "teams",
+          "Connect supported Slack, Telegram or WhatsApp accounts through the agent gateway."
+        ],
+        "schedules": [
+          "teams",
+          "Schedule recurring work in the agent’s own interface. Execution requires a running agent and available usage."
+        ],
+        "native": [
+          "teams",
+          "Open the original Hermes or OpenClaw interface to edit schedules, tools and settings."
+        ],
+        "tasks": [
+          "teams",
+          "Assign work with deadlines and track which agent owns the next step in the activity feed."
+        ],
+        "manager": [
+          "roles",
+          "Put a lead in charge of progress checks and coordination. Account manager access expands its authority over routine operations."
+        ],
+        "voice": [
+          "teams",
+          "Ask Voice Manager about blockers and priorities using records it has permission to read."
+        ],
+        "observers": [
+          "roles",
+          "Private Observers follow manager conversations and deliver risk alerts and daily decision summaries to selected viewers."
+        ],
+        "chat": [
+          "teams",
+          "Chat Wall displays up to 40 conversations together. This display limit says nothing about compute capacity."
+        ],
+        "files": [
+          "teams",
+          "Give selected specialists read or edit access to working files and recover previous versions."
+        ],
+        "external": [
+          "teams",
+          "Accept scoped activity reports over HTTP or MCP while an external agent continues to run elsewhere."
+        ],
+        "usage": [
+          "teams",
+          "Break down recorded consumption by agent, model and service to identify costly workflows."
+        ],
+        "repair": [
+          "teams",
+          "Expert Repair can inspect diagnostics for an unresponsive agent. Native repairs require stopping the agent."
+        ],
+        "rental": [
+          "passes",
+          "Rent a computer for one, three or seven days. Pick a rental for automatic expiry. The separate paid trial converts to monthly unless canceled."
+        ],
+        "brand": [
+          "agency",
+          "Sell through a branded storefront with separate customer workspaces and a support inbox."
+        ],
+        "domain": [
+          "agency",
+          "Use a custom domain or subdomain with a dedicated sign-in and your company’s legal pages."
+        ],
+        "stripe": [
+          "agency",
+          "Connect Stripe to collect subscriptions and optional usage purchases. The platform deducts its share from customer payments."
+        ],
+        "pricing": [
+          "reseller",
+          "Publish monthly offers with a retail markup and optional custom computer pricing."
+        ],
+        "markup": [
+          "agency",
+          "Earn a markup on optional additional usage as well as subscriptions without pre-funding a wallet."
+        ],
+        "demo": [
+          "reseller",
+          "Let prospects try a first assignment inside a branded demo and return to checkout."
+        ],
+        "analytics": [
+          "reseller",
+          "Follow the storefront funnel and configure Google Ads or Meta Pixel tracking."
+        ],
+        "handoff": [
+          "agency",
+          "Send clients a private link to reuse agent names, instructions, models and harnesses. Files, logins and prior chats stay behind."
+        ],
+        "onboarding": [
+          "reseller",
+          "A customer can grant a reseller temporary access for setup assistance."
+        ],
+        "blockers": [
+          "teams",
+          "An agent records the exact action it needs after checking alternatives. Review the evidence, mark items read and resolve them."
+        ],
+        "blocker-discussion": [
+          "teams",
+          "Discuss an obstacle, attach screenshots, inspect message delivery and add a correction without erasing the original resolution."
+        ],
+        "suggestions": [
+          "teams",
+          "Compare proposed improvements using the agent’s 1–100 estimates of impact, ease and risk."
+        ],
+        "suggestion-decisions": [
+          "teams",
+          "Ask questions, inspect revisions and add instructions when accepting. Denial closes the idea silently."
+        ],
+        "suggestion-progress": [
+          "teams",
+          "Review delivery state, retry eligible failed handoffs and follow agent-reported execution progress."
+        ],
+        "delegated-decisions": [
+          "teams",
+          "An authorized manager can discuss, accept or deny proposals from other agents and comment on or resolve blockers."
+        ],
+        "suggestion-limits": [
+          "teams",
+          "Set a limit on active proposals per agent and search historical decisions."
+        ],
+        "daily-news": [
+          "demoSite",
+          "Summarize the last 24 hours of manager–employee messages. Choose a daily time, time zone and summary model in Settings."
+        ],
+        "news-history": [
+          "demoSite",
+          "Filter by team, switch between agent summaries, review the last seven days or request a fresh edition."
+        ],
+        "news-audio": [
+          "demoSite",
+          "Play the selected update with Listen or use Listen all for a sequence. Pause, resume or stop playback."
+        ],
+        "news-settings": [
+          "demoSite",
+          "Enable or pause automatic summaries and choose local delivery time, time zone and model."
+        ],
+        "voice-actions": [
+          "teams",
+          "Speak to Manager across the workspace, ask follow-up questions while navigating, dispatch work and request supported changes to teams, agents, files or settings."
+        ],
+        "voice-analytics": [
+          "teams",
+          "Ask for totals, comparisons, averages or underlying events from supported dashboards."
+        ],
+        "team-voice": [
+          "teams",
+          "Talk to a manager for the selected team. It can read accessible history and consult relevant agents in their native sessions."
+        ],
+        "agent-call": [
+          "demoSite",
+          "Start a private live call with a supported agent. Spoken requests can start work and the conversation returns to its chat."
+        ],
+        "caller-test": [
+          "demoSite",
+          "Choose a voice, preview it and test how the agent answers a visitor from a caller-facing brief."
+        ],
+        "phone-answering": [
+          "demoSite",
+          "Where a number is assigned, enable answering, set a caller brief and minute budget, and review recent calls."
+        ],
+        "quick-voice": [
+          "guide",
+          "Record a message, review the transcript and correct it before sending."
+        ],
+        "discuss": [
+          "guide",
+          "Talk through an idea with Voice Copilot and review the resulting draft before passing it to the selected agent."
+        ],
+        "listen": [
+          "android",
+          "Play a spoken reading of a supported reply directly from the conversation."
+        ],
+        "voice-controls": [
+          "guide",
+          "Interrupt to clarify, follow the transcript and optionally change the tone with Fun mode."
+        ],
+        "android": [
+          "android",
+          "Open the mobile Chat Wall, send text, screenshots or voice instructions and listen to replies."
+        ],
+        "pairing": [
+          "android",
+          "Use a workspace code or installation link to find the right workspace. Scan a private sign-in QR and confirm the matching code on the signed-in device."
+        ],
+        "mobile-alerts": [
+          "android",
+          "Choose agents and importance thresholds, skip replies already visible in Chat Wall and opt into new blockers, suggestions or learnings."
+        ],
+        "background-voice": [
+          "android",
+          "Continue an eligible call after locking the phone and end it from the notification or supported headset controls."
+        ],
+        "views": [
+          "teams",
+          "Save named views, choose columns, reorder conversations and arrange agent panels."
+        ],
+        "steer": [
+          "teams",
+          "See delivery status, revise pending work and steer or interrupt supported active turns."
+        ],
+        "history": [
+          "teams",
+          "Search retained messages across selected agents and dates and jump to a match."
+        ],
+        "importance": [
+          "teams",
+          "Set an importance threshold for agent updates and adjust the current view."
+        ],
+        "mark": [
+          "demoSite",
+          "Quote part of a reply, react to a message or save it for later."
+        ],
+        "images": [
+          "teams",
+          "Attach screenshots and supported images to a request."
+        ],
+        "team-setup": [
+          "teams",
+          "Choose a lead, specialists, shared goals, operating notes and escalation rules."
+        ],
+        "account-manager": [
+          "teams",
+          "Enable a hosted agent to investigate problems, perform supported repairs and manage routine operations within its grant."
+        ],
+        "conversations": [
+          "teams",
+          "Connect managers and employees, including compatible external agents, and follow exchanges and live rosters."
+        ],
+        "webhooks": [
+          "teams",
+          "Configure a supported external agent’s HTTPS routine endpoint, review connection status and pause a connection when needed."
+        ],
+        "authority": [
+          "teams",
+          "Set 1–10 authority levels for each direction of a manager and employee relationship."
+        ],
+        "profiles": [
+          "teams",
+          "Search goals, responsibilities, skills and results. Compare two reports from the last 30 days and inspect configured versus observed models."
+        ],
+        "assessments": [
+          "teams",
+          "Review a manager’s evidence, strengths, weaknesses and supervision recommendations. Preserve a standing correction and revisit reviews after setup changes."
+        ],
+        "coordination": [
+          "teams",
+          "Agents can retrieve instructions, publish progress, message permitted teammates, update tasks and register or resolve blockers."
+        ],
+        "workspace": [
+          "teams",
+          "Invite colleagues to share agent operations, files and conversations without per-seat fees."
+        ],
+        "membership": [
+          "teams",
+          "Track invitations, review recent access activity and revoke membership when a collaboration ends."
+        ],
+        "observer-access": [
+          "reseller",
+          "Create multiple Observers, choose monitored conversations and grant report viewing or management separately. Each person uses a PIN."
+        ],
+        "observer-alerts": [
+          "roles",
+          "Ask a follow-up privately, filter reports by importance and choose whether the owner receives email alerts."
+        ],
+        "dna": [
+          "teams",
+          "Store goals, working preferences and escalation rules. Review proposed edits before publishing them to agents at check-in."
+        ],
+        "learnings": [
+          "teams",
+          "Share findings with evidence, confidence, potential impact and a recommended next step. Add supporting or contradictory results and team feedback."
+        ],
+        "workspace-files": [
+          "teams",
+          "Upload, search, preview and edit supported files in one agent’s workspace."
+        ],
+        "documents": [
+          "teams",
+          "Organize shared material by path, search it, extract text from supported PDF and Word files and download results."
+        ],
+        "file-history": [
+          "teams",
+          "Inspect earlier versions, retain important milestones and recover supported files from trash."
+        ],
+        "file-conflicts": [
+          "teams",
+          "Use version checks, optional edit reservations and stable append identifiers to coordinate file changes."
+        ],
+        "variables": [
+          "teams",
+          "Import environment variables or enter secrets separately and assign them to selected agents."
+        ],
+        "secret-entry": [
+          "teams",
+          "Add a private variable from the agent’s conversation or respond to a supported secure input request outside the message body."
+        ],
+        "capacity": [
+          "teams",
+          "Inspect memory pressure and capacity warnings before adding or starting agents."
+        ],
+        "lifecycle": [
+          "teams",
+          "Choose which saved agents should be active and follow their startup or shutdown state."
+        ],
+        "persistence": [
+          "teams",
+          "Keep instructions, memory, working files and native state across normal stop and resume cycles."
+        ],
+        "schedule-health": [
+          "teams",
+          "Inspect recorded schedule problems for a supported agent."
+        ],
+        "brief": [
+          "teams",
+          "Describe the assignment at setup and continue with the first agent in Chat Wall once ready."
+        ],
+        "generate": [
+          "teams",
+          "Use a description of a role, goals and authority to draft setup material for review."
+        ],
+        "import": [
+          "teams",
+          "Start from scratch or bring supported setup files and instructions."
+        ],
+        "kits": [
+          "teams",
+          "Choose a prepared workflow, adapt its instructions and select access."
+        ],
+        "clone": [
+          "teams",
+          "Reuse owner-authored seed files for another role with a fresh native history."
+        ],
+        "native-tools": [
+          "teams",
+          "Configure supported tools and delegate subtasks through the selected runtime."
+        ],
+        "model-switch": [
+          "teams",
+          "Change the model and supported reasoning settings separately for each role."
+        ],
+        "terminal": [
+          "teams",
+          "Open the agent desktop and terminal to inspect workspace files or troubleshoot a command."
+        ],
+        "whatsapp": [
+          "teams",
+          "Save a named WhatsApp connection and switch which agent handles it."
+        ],
+        "manager-browser": [
+          "teams",
+          "A trusted account manager can inspect and operate shared tabs on other agents to help a stuck task."
+        ],
+        "scopes": [
+          "teams",
+          "Grant or revoke access to profiles, mail, dashboards, blockers, suggestions, files and supported company or business data under one identity."
+        ],
+        "chat-sharing": [
+          "teams",
+          "Optionally share imported owner chat history with assigned managers, disable sharing or remove imported chats after disabling it."
+        ],
+        "connector": [
+          "teams",
+          "Connect a local developer session to receive manager requests and reply in Conversations."
+        ],
+        "report-updates": [
+          "teams",
+          "Compatible reporters retrieve relevant changes when checking in and acknowledge applied or blocked updates."
+        ],
+        "admin-access": [
+          "teams",
+          "Connect an outside AI with expiring, revocable Inspect, Repair or Manage access and review requests and activity."
+        ],
+        "approvals": [
+          "teams",
+          "Review an operation and its exact parameters, approve or decline it and follow its status."
+        ],
+        "muse": [
+          "muse",
+          "An approved Muse connection can set up roles and delegate supported tasks under selected permissions."
+        ],
+        "external-usage": [
+          "teams",
+          "Chart reported daily costs and tokens by external agent. Distinguish missing reports from measured values."
+        ],
+        "activity": [
+          "teams",
+          "Select reporting domains and events per agent. Check coverage and recent submissions."
+        ],
+        "custom": [
+          "teams",
+          "Authorized hosted agents can define charts, fields, metrics and filters. External reporters can propose definitions for review."
+        ],
+        "compare": [
+          "teams",
+          "Compare agents, channels or periods, inspect the events behind a total and export data as CSV."
+        ],
+        "activity-api": [
+          "api",
+          "Log events with stable IDs, query metrics and correct a reported status while retaining the original and evidence."
+        ],
+        "offline-queue": [
+          "api",
+          "The optional Python client queues observations locally and clears acknowledged entries after delivery."
+        ],
+        "social": [
+          "teams",
+          "Track reported research, engagement, posts, messages and replies by account, channel or campaign."
+        ],
+        "outreach": [
+          "teams",
+          "Follow research, verification, drafts, initial messages, follow-ups, bounces, replies and meetings."
+        ],
+        "workrooms": [
+          "teams",
+          "Keep a custom process with stages, business fields, metrics and saved context for a specialist role."
+        ],
+        "goals": [
+          "teams",
+          "Compare targets, completed work, scheduled items and remaining work. Customize milestones and handoff views."
+        ],
+        "business": [
+          "teams",
+          "Organize relationships, goals, owners and next steps by business area. Connect confirmed customer identities across flows."
+        ],
+        "transfers": [
+          "teams",
+          "Correct a next step, record evidence, offer a transfer and track the responsible worker."
+        ],
+        "overdue": [
+          "teams",
+          "Ask Manager about overdue work and request a one-time investigation from a hosted account manager."
+        ],
+        "sales-handoff": [
+          "teams",
+          "Record transfers to agents, people or mailboxes. Agent recipients acknowledge receipt and authorized people can record human acceptance with evidence."
+        ],
+        "mail": [
+          "teams",
+          "Filter reported messages by mailbox, agent, date and type. Review subject, summary or permitted message details across hosted and external senders."
+        ],
+        "exclusions": [
+          "guide",
+          "Maintain exclusions for individual addresses or whole company domains across participating senders."
+        ],
+        "mail-privacy": [
+          "teams",
+          "Choose whether to retain full messages, keep subjects and summaries or ask before storing full content."
+        ],
+        "receipts": [
+          "teams",
+          "Use supported read access to verify recorded receipts, refunds and disputes for registered deals."
+        ],
+        "attribution": [
+          "teams",
+          "Compare recorded sources and closers and ask Manager about retained payments by flow for linked deals."
+        ],
+        "diagnostics": [
+          "teams",
+          "Check runtime state, redacted logs, connections, delivery status and repair history even if an agent cannot reply."
+        ],
+        "backup-health": [
+          "reseller",
+          "Inspect last successful backups, see when automatic copies pause and follow a manual backup or restore through completion."
+        ],
+        "updates": [
+          "teams",
+          "Apply a supported runtime version with checkpointing and health checks."
+        ],
+        "rollback": [
+          "teams",
+          "Return to an available previous runtime version after a problematic update."
+        ],
+        "support": [
+          "teams",
+          "Submit a problem, track customer-visible status and resolution notes, or leave feedback."
+        ],
+        "extend": [
+          "passes",
+          "Extend a pass or convert to a monthly plan while retaining agents and files."
+        ],
+        "upgrade": [
+          "reseller",
+          "Review a larger plan and pay the applicable difference for the remaining billing period."
+        ],
+        "allowance": [
+          "model",
+          "See the weekly allowance remaining and choose whether to pause at exhaustion or purchase extra usage."
+        ],
+        "usage-warning": [
+          "model",
+          "See when a weekly usage threshold is reached and how long remains until reset."
+        ],
+        "recharge": [
+          "reseller",
+          "Set supported recharge thresholds and an optional monthly limit for extra usage purchases."
+        ],
+        "billing": [
+          "teams",
+          "Review the plan, payment details, invoices and renewal options."
+        ],
+        "login": [
+          "reseller",
+          "Verified custom domains support separate customer sign-in directories and branded Terms, Privacy and Cookie pages."
+        ],
+        "builder": [
+          "reseller",
+          "Build a first draft from a questionnaire or brief and generate individual sections, images or branding ideas."
+        ],
+        "editor": [
+          "reseller",
+          "Edit text and images in place, reorder sections and preview mobile and desktop drafts before publishing."
+        ],
+        "mobile-brand": [
+          "android",
+          "Enable a workspace code, share an install link or QR and preview the customer’s branded login."
+        ],
+        "custom-plans": [
+          "reseller",
+          "Enable a customer-facing calculator for larger deployments at your markup."
+        ],
+        "store-options": [
+          "reseller",
+          "Choose whether to display short rentals and usage comparisons and recommend a starting model."
+        ],
+        "earnings": [
+          "reseller",
+          "Inspect customer payments, plan names, platform shares and gross markup."
+        ],
+        "economics": [
+          "agency",
+          "Model customer count, subscriptions, model mix, activity, extra usage and expenses."
+        ],
+        "ads": [
+          "reseller",
+          "Configure Meta Pixel and Google Ads purchase tracking with storefront consent controls."
+        ],
+        "clients": [
+          "reseller",
+          "Invite clients, check active plans and keep customer environments separate."
+        ],
+        "inbox": [
+          "reseller",
+          "Verify a reply-to address for notices and handle customer questions through the reseller console."
+        ]
+      },
+      "id": "ai-agent-teams",
+      "details": {
+        "blockers": {
+          "where": "Blockers",
+          "limits": "Resolution records a decision. Confirm downstream work resumed.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "blocker-discussion": {
+          "where": "Blockers",
+          "limits": "Search history for earlier comments. Read status and resolution are separate.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "suggestions": {
+          "where": "Suggestions",
+          "limits": "Scores are subjective. Higher risk means more potential harm.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "suggestion-decisions": {
+          "where": "Suggestions",
+          "limits": "Acceptance asks the agent to act. It does not prove execution.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "suggestion-progress": {
+          "where": "Suggestions",
+          "limits": "Progress depends on agent reporting.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "delegated-decisions": {
+          "where": "Account manager",
+          "limits": "An enabled grant can start work without asking you again and can expose business and mail records. Review its scope first.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "suggestion-limits": {
+          "where": "Suggestions → Settings",
+          "limits": "Lowering the limit can prompt agents to close excess ideas.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "daily-news": {
+          "where": "Communication → Daily news",
+          "limits": "Enable Daily team news in Settings. Generation uses allowance or credits and requires relevant messages.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "news-history": {
+          "where": "Communication → Daily news",
+          "limits": "Manual refresh can consume usage. Quiet days may have no bulletin.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "news-audio": {
+          "where": "Communication → Daily news",
+          "limits": "Playback uses voice credits. It reads generated summaries.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "news-settings": {
+          "where": "Settings → Daily team news",
+          "limits": "Long exchanges can require several model calls. Playback is charged separately from generation.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "voice": {
+          "where": "Voice Manager",
+          "limits": "Account-wide context respects access permissions and available records.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "voice-actions": {
+          "where": "Voice Manager",
+          "limits": "Protected approvals, credentials and sign-ins stay with the owner.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "voice-analytics": {
+          "where": "Voice Manager",
+          "limits": "Only reported events and supported metrics are available.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "team-voice": {
+          "where": "Teams → Voice Team Chat",
+          "limits": "Consultations can start work and consume model usage.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "agent-call": {
+          "where": "Chat Wall → Talk",
+          "limits": "Only where Talk is enabled for an eligible owner and computer. Short calls and agent work use allowance or credits.",
+          "availability": "conditional",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "caller-test": {
+          "where": "Chat Wall → Talk",
+          "limits": "Requires employee voice access. Browser tests consume voice usage and need no phone number.",
+          "availability": "conditional",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "phone-answering": {
+          "where": "Chat Wall → Talk",
+          "limits": "Requires an assigned number and availability. Carrier charges may apply. Caller mode has no private chat or tool access.",
+          "availability": "conditional",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "quick-voice": {
+          "where": "Chat Wall → Quick",
+          "limits": "Recording alone does not dispatch work.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "discuss": {
+          "where": "Chat Wall → Discuss",
+          "limits": "Confirm the draft to send it. This differs from a live employee call.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "listen": {
+          "where": "Chat Wall",
+          "limits": "Playback uses voice usage. Verify exact numbers in the original message.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "voice-controls": {
+          "where": "Voice Manager",
+          "limits": "Voice availability and billing vary by workspace.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "android": {
+          "where": "Google Play → AI Agent Teams",
+          "limits": "Requires a compatible Android device and workspace access.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "pairing": {
+          "where": "Settings → Mobile app",
+          "limits": "Private sign-in codes expire. Never share them. Workspace codes alone do not authenticate.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "mobile-alerts": {
+          "where": "Settings → Android notifications",
+          "limits": "Requires Android notification permission. Private Observer alerts need a separate PIN-protected opt-in.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "background-voice": {
+          "where": "Voice Manager in Android",
+          "limits": "Requires a compatible Android app version and call mode. Older versions must stay open.",
+          "availability": "conditional",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "chat": {
+          "where": "Chat Wall",
+          "limits": "A view limit is separate from computer capacity.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "views": {
+          "where": "Chat Wall",
+          "limits": "Each person manages their own view.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "steer": {
+          "where": "Chat Wall",
+          "limits": "Active steering depends on runtime support. Earlier external actions may already have happened.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "history": {
+          "where": "Chat Wall → Search",
+          "limits": "Only retained, accessible conversations can be searched.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "importance": {
+          "where": "Chat Wall",
+          "limits": "Importance is an agent assessment and can be wrong.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "mark": {
+          "where": "Chat Wall → Message actions",
+          "limits": "Pins and bookmarks are private to the browser. Shared reactions can be visible to others.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "images": {
+          "where": "Chat Wall",
+          "limits": "Remove sensitive content before sharing. Use file tools for larger documents.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "team-setup": {
+          "where": "Teams",
+          "limits": "Each member still needs access to its tools.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "manager": {
+          "where": "Teams",
+          "limits": "Team coordination and broader account management are separate grants.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "account-manager": {
+          "where": "Agent settings → Account manager",
+          "limits": "Broad access can include saved mail and suggestion decisions. Protected changes still require confirmation.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "conversations": {
+          "where": "Communication",
+          "limits": "Only connected agents can use the configured reporting line.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "webhooks": {
+          "where": "Communication → Connections",
+          "limits": "Requires a compatible, reachable endpoint and appropriate access controls.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "authority": {
+          "where": "Communication → Connections",
+          "limits": "Authority settings do not grant credentials or override tool permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "profiles": {
+          "where": "Agent Profiles",
+          "limits": "Self-reports depend on reporting and schedules. Listed access does not confer permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "assessments": {
+          "where": "Agent Profiles",
+          "limits": "Daily reviews require a functioning schedule and an assigned manager.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "tasks": {
+          "where": "Teams → Tasks",
+          "limits": "A task record alone does not schedule an external action.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "coordination": {
+          "where": "Teams → Shared Activity",
+          "limits": "Tools preserve caller identity and role permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "workspace": {
+          "where": "Workspace",
+          "limits": "Members can have broad access to connected accounts and usage. Owners control invitations and billing.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "membership": {
+          "where": "Workspace",
+          "limits": "The owner manages invitations. Leaving requires a new invitation to rejoin.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "observers": {
+          "where": "Private Observer",
+          "limits": "Reports depend on selected conversations and can miss events.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "observer-access": {
+          "where": "Private Observer → Access",
+          "limits": "Workspace membership alone does not unlock Observer reports.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "observer-alerts": {
+          "where": "Private Observer",
+          "limits": "Access requires the appropriate Observer permissions. Private chats are outside monitored conversations.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "dna": {
+          "where": "Company DNA",
+          "limits": "Only the owner publishes changes. External access is optional and guidance cannot grant permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "learnings": {
+          "where": "Learnings",
+          "limits": "Confidence is a judgment. Check the original experiment before generalizing.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "workspace-files": {
+          "where": "Agent → Files",
+          "limits": "Local agent files and team-shared files have different access boundaries.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "files": {
+          "where": "Files",
+          "limits": "Check both human and agent permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "documents": {
+          "where": "Files",
+          "limits": "Check extraction accuracy for complex layouts.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "file-history": {
+          "where": "Files",
+          "limits": "Retention and storage limits apply. Permanent deletion ends recovery.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "file-conflicts": {
+          "where": "Files",
+          "limits": "Writers must handle conflicts and retry safely.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "variables": {
+          "where": "Variables & secrets",
+          "limits": "Trusted agents can use assigned secrets. Browser sign-in is separate.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "secret-entry": {
+          "where": "Chat Wall → Variables & secrets",
+          "limits": "Only enter credentials in a trusted workspace. Saved secret values may not be displayed again.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "openclaw": {
+          "where": "New Agent",
+          "limits": "Channel setup and external accounts remain your responsibility.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "hermes": {
+          "where": "New Agent",
+          "limits": "Tools and credentials still need configuration.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "mixed": {
+          "where": "New Agent",
+          "limits": "Each agent has its own native state and connections.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "sharing": {
+          "where": "Computers",
+          "limits": "Separate native containers share capacity dynamically. Concurrent workload depends on available resources.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "capacity": {
+          "where": "Computers",
+          "limits": "Status can be unavailable or stale. Admission depends on headroom.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "lifecycle": {
+          "where": "Computers",
+          "limits": "Stopping an agent does not cancel its plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "persistence": {
+          "where": "Computers",
+          "limits": "A terminated plan or expired rental has separate retention rules.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "schedules": {
+          "where": "Native interface → Schedules",
+          "limits": "A running agent, valid connections and available usage are required.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "schedule-health": {
+          "where": "Chat Wall → Recent schedule incidents",
+          "limits": "Depends on available runtime health information.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "native": {
+          "where": "Agent → Native interface",
+          "limits": "Options vary by runtime and version.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "brief": {
+          "where": "New Agent",
+          "limits": "Setup can take time and some connections need owner sign-in.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "generate": {
+          "where": "New Agent → Generate files",
+          "limits": "Generation consumes usage. Review files before granting real access.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "import": {
+          "where": "New Agent",
+          "limits": "Review imported material and reconnect accounts separately.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "kits": {
+          "where": "New Agent",
+          "limits": "Check the contents and permissions of any third-party kit.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "clone": {
+          "where": "New Agent",
+          "limits": "Connections and private working state do not carry over.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "native-tools": {
+          "where": "Native interface",
+          "limits": "Availability depends on the harness, permissions and installed tools.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "models": {
+          "where": "Model access",
+          "limits": "Monthly usage is shared across managed models, voice and supported proxies.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "model-switch": {
+          "where": "Agent → Model",
+          "limits": "Changes generally apply to new sessions. Current conversations can retain their model.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "browser": {
+          "where": "Live Agent Desktop",
+          "limits": "Site access and authentication still apply.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "sessions": {
+          "where": "Live Agent Desktop",
+          "limits": "Sites may still demand renewed authentication.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "takeover": {
+          "where": "Live Agent Desktop",
+          "limits": "Only one party should control the browser at a time.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "terminal": {
+          "where": "Live Agent Desktop",
+          "limits": "Terminal access is distinct from unrestricted host SSH.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "proxy": {
+          "where": "Agent → Routing",
+          "limits": "Reserved addresses can consume usage even while stopped.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "channels": {
+          "where": "Agent → Connections",
+          "limits": "Requires supported channel credentials and gateway configuration.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "whatsapp": {
+          "where": "Agent → Gateway",
+          "limits": "One active agent per profile. Pairing may be needed.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "manager-browser": {
+          "where": "Agent settings → Account manager",
+          "limits": "A broad grant includes signed-in pages. Opening Live Desktop pauses manager access.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "external": {
+          "where": "External Agents",
+          "limits": "Reporting alone grants no permission to operate the external computer.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "scopes": {
+          "where": "External Agents",
+          "limits": "Choose folder and service permissions deliberately. Team connections are separately managed.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "chat-sharing": {
+          "where": "External Agents",
+          "limits": "Requires a compatible integration and explicit sharing.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "connector": {
+          "where": "External Agents → Connect Codex or Claude Code",
+          "limits": "A local connector can trigger work with CLI permissions. Only connect trusted managers.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "report-updates": {
+          "where": "Dashboards → Agents & setup",
+          "limits": "Offline or incompatible agents may not acknowledge updates.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "admin-access": {
+          "where": "Help & Repair",
+          "limits": "Repair and Manage are broader grants. Approval requirements still apply.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "approvals": {
+          "where": "Help & Repair → Approvals and recent activity",
+          "limits": "Approvals expire. Routine delegated work may proceed under an existing grant.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "muse": {
+          "where": "AI Agent Teams for Muse",
+          "limits": "Connector availability is subject to approval.",
+          "availability": "conditional",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "external-usage": {
+          "where": "Dashboards",
+          "limits": "Self-reported totals may be incomplete and do not generate charges.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "activity": {
+          "where": "Dashboards → Agents & setup",
+          "limits": "Requires configured reporting. The platform does not automatically observe every action.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "custom": {
+          "where": "Dashboards",
+          "limits": "Check metric definitions and reporting coverage.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "compare": {
+          "where": "Dashboards",
+          "limits": "Use equivalent time periods and reporting definitions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "activity-api": {
+          "where": "Activity API",
+          "limits": "Reported activity remains distinct from provider verification.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "offline-queue": {
+          "where": "Activity API",
+          "limits": "Requires local setup and a working reporting connection to sync.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "social": {
+          "where": "Dashboards → Social",
+          "limits": "Metrics describe reported actions and cannot establish causation.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "outreach": {
+          "where": "Dashboards → Outreach",
+          "limits": "Classification and attribution depend on reported evidence.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "workrooms": {
+          "where": "Dashboards",
+          "limits": "Configure the workflow and permissions for the role.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "goals": {
+          "where": "Dashboards → Workflow",
+          "limits": "Progress depends on reported snapshots and their dates.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "business": {
+          "where": "Dashboards → Business",
+          "limits": "Only link confirmed identities. External workers require Business access.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "transfers": {
+          "where": "Dashboards → Business",
+          "limits": "Recording a promise does not schedule or perform it.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "overdue": {
+          "where": "Dashboards → Business",
+          "limits": "Requires an eligible account manager and may consume credits.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "sales-handoff": {
+          "where": "Dashboards → Workflow",
+          "limits": "Recording acceptance does not send an email.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "mail": {
+          "where": "Mail",
+          "limits": "Coverage depends on connected senders logging mail.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "exclusions": {
+          "where": "Mail → Blocklist",
+          "limits": "Independent senders must integrate and check the list before sending.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "mail-privacy": {
+          "where": "Mail",
+          "limits": "Review grants that allow access to saved message bodies.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "receipts": {
+          "where": "Dashboards → Payments",
+          "limits": "Requires a connected provider. Verified revenue does not establish profit or attribution.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "attribution": {
+          "where": "Dashboards → Revenue",
+          "limits": "Attribution uses reported links and can be incomplete. Compare currencies separately.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "diagnostics": {
+          "where": "Help & Repair",
+          "limits": "Requires appropriate access to the agent.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "restore": {
+          "where": "Backups",
+          "limits": "Restores replace local state. Changes in external services persist.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "backup-health": {
+          "where": "Backups",
+          "limits": "A maintenance copy can temporarily interrupt work. Stop the agent before restoring.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "updates": {
+          "where": "Agent settings",
+          "limits": "Version availability depends on the runtime.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "rollback": {
+          "where": "Agent settings",
+          "limits": "Requires a compatible previous version.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "repair": {
+          "where": "Help & Repair → Expert Repair",
+          "limits": "Supported native repairs need a stopped agent and consume usage. Write operations preserve a recovery snapshot.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "support": {
+          "where": "Help & Repair",
+          "limits": "A status update alone does not restart an agent.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "rental": {
+          "where": "Rent an agent",
+          "limits": "Time starts at readiness. A paid trial renews unless canceled.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "extend": {
+          "where": "Computers",
+          "limits": "After expiry, agents pause and the recovery window is limited.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "upgrade": {
+          "where": "Computers",
+          "limits": "Check renewal terms and the amount shown at checkout.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "usage": {
+          "where": "Usage",
+          "limits": "External provider charges may be separate.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "allowance": {
+          "where": "Usage",
+          "limits": "Rentals have a pass allowance. Subscription billing continues while work is paused.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "usage-warning": {
+          "where": "Usage",
+          "limits": "Shown for eligible weekly allowances. Only authorized users can manage billing.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "recharge": {
+          "where": "Usage",
+          "limits": "This does not cap subscriptions or third-party bills.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "billing": {
+          "where": "Usage → Billing",
+          "limits": "Check the effective date of renewal changes.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "brand": {
+          "where": "Reseller → Setup",
+          "limits": "Separate paid reseller setup applies.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "domain": {
+          "where": "Reseller → Domain",
+          "limits": "Requires DNS control and domain verification.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "login": {
+          "where": "Reseller → Domain",
+          "limits": "Review the published pages for your business. A neutral identity handoff may appear.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "builder": {
+          "where": "Reseller → Homepage",
+          "limits": "Generation uses credits. Review copy, imagery and claims before publishing.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "editor": {
+          "where": "Reseller → Homepage",
+          "limits": "Manual edits and AI generation have different credit rules.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "demo": {
+          "where": "Reseller → Homepage",
+          "limits": "The branded demo is a simulation. It preserves the plan and runtime selection on return.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "mobile-brand": {
+          "where": "Reseller → Mobile app",
+          "limits": "One shared app uses a neutral icon and name. The reseller must enable access.",
+          "availability": "conditional",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "pricing": {
+          "where": "Reseller → Plans and markup",
+          "limits": "Check the displayed platform share and permitted retail range.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "custom-plans": {
+          "where": "Reseller → Plans and markup",
+          "limits": "Available when enabled for eligible custom plans of four or more computers.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "store-options": {
+          "where": "Reseller → Plans and markup",
+          "limits": "Only available compatible models can be selected.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "stripe": {
+          "where": "Reseller → Setup",
+          "limits": "Payment onboarding, fees and taxes still apply.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "markup": {
+          "where": "Reseller → Plans and markup",
+          "limits": "Extra purchases depend on customer choices. Gross markup excludes fees and expenses.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "earnings": {
+          "where": "Reseller → Earnings",
+          "limits": "Subtract card fees, taxes and expenses separately.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "economics": {
+          "where": "White-label landing page",
+          "limits": "Estimates depend on inputs and do not guarantee earnings.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "analytics": {
+          "where": "Reseller → Storefront analytics",
+          "limits": "Tracking coverage and consent affect totals. Counts alone do not prove causation.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "ads": {
+          "where": "Reseller → Advertising",
+          "limits": "Requires ad account setup and consent. Attribution may be incomplete.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "clients": {
+          "where": "Reseller → Customers",
+          "limits": "Keep client files and connections within the correct workspace.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "handoff": {
+          "where": "Computers → Hand off team",
+          "limits": "The client needs a subscription or eligible spare computer slot and must connect their accounts.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "onboarding": {
+          "where": "Reseller → Customers",
+          "limits": "The customer approves, can revoke access and keeps billing control.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "inbox": {
+          "where": "Reseller → Customer inbox",
+          "limits": "Customer tickets and private reseller requests to platform support are separate.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        }
+      },
+      "roadmap": [
+        {
+          "id": "ios",
+          "name": "iOS app",
+          "status": "coming-soon",
+          "evidence": "maintainer-announcement",
+          "reviewed": "2026-12-25",
+          "note": "An iOS app is planned. No release date has been announced here."
+        }
+      ]
     },
     {
       "name": "ClawHosters",
@@ -108,15 +1826,132 @@
         "options": "https://clawhosters.com/"
       },
       "features": {
-        "openclaw": ["overview", "Start a dedicated OpenClaw instance with managed server maintenance."],
-        "restore": ["options", "The service advertises manual and daily backups with recovery for conversations, configuration and files."],
-        "ssh": ["options", "Install tools or inspect the server directly over SSH."],
-        "keys": ["overview", "Connect your own provider key for supported models, including OpenAI and Anthropic."],
-        "local": ["options", "Use ZeroTier to connect the hosted agent to a local model server such as Ollama."],
-        "models": ["overview", "Start with the included model option without setting up a separate key."],
-        "browser": ["options", "Use Chromium on the instance for online research and browser tasks."],
-        "channels": ["options", "Connect the assistant to messaging channels such as Telegram."]
-      }
+        "openclaw": [
+          "overview",
+          "Start a dedicated OpenClaw instance with managed server maintenance."
+        ],
+        "restore": [
+          "options",
+          "The service advertises manual and daily backups with recovery for conversations, configuration and files."
+        ],
+        "ssh": [
+          "options",
+          "Install tools or inspect the server directly over SSH."
+        ],
+        "keys": [
+          "overview",
+          "Connect your own provider key for supported models, including OpenAI and Anthropic."
+        ],
+        "local": [
+          "options",
+          "Use ZeroTier to connect the hosted agent to a local model server such as Ollama."
+        ],
+        "models": [
+          "overview",
+          "Start with the included model option without setting up a separate key."
+        ],
+        "browser": [
+          "options",
+          "Use Chromium on the instance for online research and browser tasks."
+        ],
+        "channels": [
+          "options",
+          "Connect the assistant to messaging channels such as Telegram."
+        ],
+        "diagnostics": [
+          "options",
+          "Dashboard logs help trace problems with a running instance."
+        ],
+        "updates": [
+          "options",
+          "Managed maintenance includes automatic OpenClaw updates."
+        ],
+        "workspace-files": [
+          "options",
+          "Upload configurations and retrieve exports from the web file explorer."
+        ]
+      },
+      "id": "clawhosters",
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw instance",
+          "limits": "Check the selected app and plan before provisioning.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "restore": {
+          "where": "Hosting options",
+          "limits": "Check backup frequency, retention and restore availability for the selected plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "ssh": {
+          "where": "Hosting options",
+          "limits": "Administrator access can change server configuration.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "keys": {
+          "where": "OpenClaw instance",
+          "limits": "Provider usage is billed separately. Supported providers vary.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "local": {
+          "where": "Hosting options",
+          "limits": "A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "models": {
+          "where": "OpenClaw instance",
+          "limits": "Included usage or credits depend on provider terms.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "browser": {
+          "where": "Hosting options",
+          "limits": "A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "channels": {
+          "where": "Hosting options",
+          "limits": "Connect the relevant channel credentials.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "diagnostics": {
+          "where": "Dashboard",
+          "limits": "The level of detail depends on the available logs.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "updates": {
+          "where": "Maintenance",
+          "limits": "Check the provider’s maintenance policy before relying on a version.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "workspace-files": {
+          "where": "File Explorer",
+          "limits": "This documents instance file management, not shared team permissions.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        }
+      },
+      "roadmap": []
     },
     {
       "name": "Hostinger Managed Apps",
@@ -128,16 +1963,187 @@
         "setup": "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/"
       },
       "features": {
-        "openclaw": ["catalog", "Install OpenClaw from the managed application catalog."],
-        "hermes": ["catalog", "Choose Hermes Agent or Hermes WebUI when creating an app."],
-        "paperclip": ["catalog", "Provision a dedicated Paperclip installation from the catalog."],
-        "restore": ["catalog", "Restore an automatic backup or take a snapshot before changing the app."],
-        "ssh": ["catalog", "Use SSH or the web console for root access."],
-        "docker": ["catalog", "Select the Debian and Docker option to deploy your own software instead of a catalog app."],
-        "keys": ["setup", "Save API keys for several supported providers in the OpenClaw dashboard."],
-        "models": ["setup", "Route OpenClaw requests through Hostinger AI Router using Hostinger Credits."],
-        "channels": ["setup", "Configure messaging channels from the OpenClaw management panel."]
-      }
+        "openclaw": [
+          "catalog",
+          "Install OpenClaw from the managed application catalog."
+        ],
+        "hermes": [
+          "catalog",
+          "Choose Hermes Agent or Hermes WebUI when creating an app."
+        ],
+        "paperclip": [
+          "catalog",
+          "Provision a dedicated Paperclip installation from the catalog."
+        ],
+        "restore": [
+          "catalog",
+          "Restore an automatic backup or take a snapshot before changing the app."
+        ],
+        "ssh": [
+          "catalog",
+          "Use SSH or the web console for root access."
+        ],
+        "docker": [
+          "catalog",
+          "Select the Debian and Docker option to deploy your own software instead of a catalog app."
+        ],
+        "keys": [
+          "setup",
+          "Save API keys for several supported providers in the OpenClaw dashboard."
+        ],
+        "models": [
+          "setup",
+          "Route OpenClaw requests through Hostinger AI Router using Hostinger Credits."
+        ],
+        "channels": [
+          "setup",
+          "Configure messaging channels from the OpenClaw management panel."
+        ],
+        "capacity": [
+          "catalog",
+          "Overview shows CPU, memory, storage and bandwidth usage."
+        ],
+        "lifecycle": [
+          "catalog",
+          "Stop or restart the application from its management menu."
+        ],
+        "diagnostics": [
+          "catalog",
+          "Search and analyze application logs from the management panel."
+        ],
+        "updates": [
+          "catalog",
+          "Apply available app versions from the dashboard and preserve the designated data directory."
+        ],
+        "terminal": [
+          "catalog",
+          "The web console provides root access through the browser."
+        ],
+        "firewall": [
+          "catalog",
+          "Configure which inbound connections can reach an application."
+        ],
+        "region": [
+          "catalog",
+          "The dashboard provides a server-location change workflow."
+        ]
+      },
+      "id": "hostinger-managed-apps",
+      "details": {
+        "openclaw": {
+          "where": "Managed Apps",
+          "limits": "Check the selected app and plan before provisioning.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "hermes": {
+          "where": "Managed Apps",
+          "limits": "The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "paperclip": {
+          "where": "Managed Apps",
+          "limits": "The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "restore": {
+          "where": "Managed Apps",
+          "limits": "Check backup frequency, retention and restore availability for the selected plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "ssh": {
+          "where": "Managed Apps",
+          "limits": "Administrator access can change server configuration.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "docker": {
+          "where": "Managed Apps",
+          "limits": "Choose the Docker server option during setup.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "keys": {
+          "where": "OpenClaw settings",
+          "limits": "Provider usage is billed separately. Supported providers vary.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "models": {
+          "where": "OpenClaw settings",
+          "limits": "Included usage or credits depend on provider terms.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "channels": {
+          "where": "OpenClaw settings",
+          "limits": "Connect the relevant channel credentials.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "capacity": {
+          "where": "Overview",
+          "limits": "The reporting period differs by resource.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "lifecycle": {
+          "where": "Overview",
+          "limits": "Applies to the application as a whole.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "diagnostics": {
+          "where": "Logs",
+          "limits": "Check which application logs are available.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "updates": {
+          "where": "Overview",
+          "limits": "Some software installed outside the data folder can be removed.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "terminal": {
+          "where": "Web console",
+          "limits": "Root access can change the whole server.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "firewall": {
+          "where": "Firewall",
+          "limits": "Confirm that required connections remain reachable.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "region": {
+          "where": "Overview",
+          "limits": "Check destination availability and downtime before moving.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        }
+      },
+      "roadmap": []
     },
     {
       "name": "xCloud White Label",
@@ -149,16 +2155,878 @@
         "reseller": "https://xcloud.host/reseller-hosting/"
       },
       "features": {
-        "openclaw": ["agents", "Clients can provision a managed OpenClaw instance from the reseller panel."],
-        "hermes": ["agents", "Offer Hermes Agent as a deployment option in the client portal."],
-        "paperclip": ["agents", "Include Paperclip among available client applications."],
-        "restore": ["agents", "Enable automated backups when configuring a deployment."],
-        "brand": ["agents", "Let customers deploy agent software from a hosting panel carrying your brand."],
-        "domain": ["reseller", "Apply your logo and domain to the client portal."],
-        "stripe": ["reseller", "Connect Stripe Connect for automated hosting payments."],
-        "pricing": ["reseller", "Design hosting packages and set retail prices."],
-        "infrastructure": ["reseller", "The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps."]
-      }
+        "openclaw": [
+          "agents",
+          "Clients can provision a managed OpenClaw instance from the reseller panel."
+        ],
+        "hermes": [
+          "agents",
+          "Offer Hermes Agent as a deployment option in the client portal."
+        ],
+        "paperclip": [
+          "agents",
+          "Include Paperclip among available client applications."
+        ],
+        "restore": [
+          "agents",
+          "Enable automated backups when configuring a deployment."
+        ],
+        "brand": [
+          "agents",
+          "Let customers deploy agent software from a hosting panel carrying your brand."
+        ],
+        "domain": [
+          "reseller",
+          "Apply your logo and domain to the client portal."
+        ],
+        "stripe": [
+          "reseller",
+          "Connect Stripe Connect for automated hosting payments."
+        ],
+        "pricing": [
+          "reseller",
+          "Design hosting packages and set retail prices."
+        ],
+        "infrastructure": [
+          "reseller",
+          "The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps."
+        ]
+      },
+      "id": "xcloud-white-label",
+      "details": {
+        "openclaw": {
+          "where": "Agent deployments",
+          "limits": "Check the selected app and plan before provisioning.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "hermes": {
+          "where": "Agent deployments",
+          "limits": "Check the reseller plan’s server allowance and which server types support your selected agent deployment.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "paperclip": {
+          "where": "Agent deployments",
+          "limits": "Check the reseller plan’s server allowance and which server types support your selected agent deployment.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "restore": {
+          "where": "Agent deployments",
+          "limits": "Check backup frequency, retention and restore availability for the selected plan.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "brand": {
+          "where": "Agent deployments",
+          "limits": "Requires reseller enrollment.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "domain": {
+          "where": "Reseller program",
+          "limits": "Requires a domain you control.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "stripe": {
+          "where": "Reseller program",
+          "limits": "Requires Stripe Connect onboarding.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "pricing": {
+          "where": "Reseller program",
+          "limits": "Review upstream costs before setting customer prices.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "infrastructure": {
+          "where": "Reseller program",
+          "limits": "Check the reseller plan’s server allowance and which server types support your selected agent deployment.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        }
+      },
+      "roadmap": []
     }
-  ]
+  ],
+  "schemaVersion": "1.1",
+  "capabilities": {
+    "blockers": {
+      "problem": "A login problem can stall an entire project without anyone noticing.",
+      "useCase": "Clear a verification prompt before a researcher misses a deadline.",
+      "value": "Find decisions that actually need a human without reading every chat."
+    },
+    "blocker-discussion": {
+      "problem": "An agent can keep working from an outdated answer.",
+      "useCase": "Correct the export format and attach a screenshot of the required columns.",
+      "value": "Preserve a record of what changed and why."
+    },
+    "suggestions": {
+      "problem": "A good idea can disappear inside a routine status update.",
+      "useCase": "Compare adding a validation step with replacing a whole import process.",
+      "value": "Pick improvements worth investigating before committing time."
+    },
+    "suggestion-decisions": {
+      "problem": "An initial proposal may be too broad to approve safely.",
+      "useCase": "Ask for a pilot covering five customers before accepting a rollout.",
+      "value": "Agree on scope before work starts."
+    },
+    "suggestion-progress": {
+      "problem": "A decision can be mistaken for a completed change.",
+      "useCase": "Check whether an accepted reporting fix reached the analyst and what it delivered.",
+      "value": "Distinguish a missed handoff from work still underway."
+    },
+    "delegated-decisions": {
+      "problem": "Small operational decisions can pile up between owner reviews.",
+      "useCase": "Ask a trusted lead to triage routine proposals and escalate pricing decisions.",
+      "value": "Reduce the owner’s queue without losing the discussion record."
+    },
+    "suggestion-limits": {
+      "problem": "Too many ideas from one agent can crowd out better suggestions.",
+      "useCase": "Limit open proposals during a busy launch week.",
+      "value": "Keep the review queue manageable while retaining decisions."
+    },
+    "daily-news": {
+      "problem": "Reading every exchange between agents can take longer than reviewing the work.",
+      "useCase": "Start the morning with yesterday’s decisions, risks and items waiting on someone.",
+      "value": "Catch changes across teams before the first meeting."
+    },
+    "news-history": {
+      "problem": "A single recap can hide which specialist first raised a problem.",
+      "useCase": "Compare two days of the sales team’s updates before a pipeline review.",
+      "value": "Trace a problem back to the people and decisions involved."
+    },
+    "news-audio": {
+      "problem": "There may be no time to read a morning digest.",
+      "useCase": "Hear the whole team briefing while preparing for a meeting, then replay one agent’s update.",
+      "value": "Get the handoffs and risks in order without opening each thread."
+    },
+    "news-settings": {
+      "problem": "A fixed reporting time can miss the end of a team’s working day.",
+      "useCase": "Schedule a digest after the overnight shift and use a lower-cost summary model.",
+      "value": "Match briefing time and processing cost to the team’s routine."
+    },
+    "voice": {
+      "problem": "Owners need an overview across projects without asking every lead separately.",
+      "useCase": "Ask what changed overnight, which deadlines slipped and who needs your decision.",
+      "value": "Focus the next hour on unresolved work."
+    },
+    "voice-actions": {
+      "problem": "A cross-team change otherwise involves several screens and repeated explanations.",
+      "useCase": "Ask Manager to find a stalled project and send a revised brief to its lead.",
+      "value": "Move from a briefing to a concrete assignment in one conversation."
+    },
+    "voice-analytics": {
+      "problem": "A chart alone rarely explains which campaign caused a change.",
+      "useCase": "Ask which agent booked more meetings last week and request the underlying records.",
+      "value": "Investigate results without manually building several reports."
+    },
+    "team-voice": {
+      "problem": "A decision needs input from more than one specialist.",
+      "useCase": "Ask research and sales to reconcile their views of a customer request.",
+      "value": "Compare answers in one conversation while specialists retain their context."
+    },
+    "agent-call": {
+      "problem": "Typing a complicated assignment can interrupt a fast-moving review.",
+      "useCase": "Call the analyst, clarify a discrepancy and ask for an updated table.",
+      "value": "Continue work with the same specialist without rebuilding the brief."
+    },
+    "caller-test": {
+      "problem": "An internal assistant may know more than a caller should hear.",
+      "useCase": "Rehearse a customer asking about delivery times before offering phone support.",
+      "value": "Check public answers separately from private instructions."
+    },
+    "phone-answering": {
+      "problem": "Calls can arrive while a small team is busy.",
+      "useCase": "Let a caller ask about office hours or leave a message.",
+      "value": "Handle routine questions within a defined public brief."
+    },
+    "quick-voice": {
+      "problem": "A misheard name or amount can change the assignment.",
+      "useCase": "Dictate a follow-up on mobile and check the customer name.",
+      "value": "Save typing while retaining control of the final wording."
+    },
+    "discuss": {
+      "problem": "A rough thought can be too ambiguous to execute.",
+      "useCase": "Turn a spoken product idea into a brief with acceptance criteria.",
+      "value": "Explore options without starting a task prematurely."
+    },
+    "listen": {
+      "problem": "Long replies can be hard to scan on a small screen.",
+      "useCase": "Listen to an analyst’s findings before opening the spreadsheet.",
+      "value": "Catch up without reading paragraphs on a phone."
+    },
+    "voice-controls": {
+      "problem": "An incorrect assumption early in a spoken answer wastes the rest of the call.",
+      "useCase": "Stop a briefing midway and redirect it to urgent client issues.",
+      "value": "Correct course while keeping the thread of the discussion."
+    },
+    "android": {
+      "problem": "Away from a laptop, even a small clarification can delay work.",
+      "useCase": "Review a screenshot and send a corrected instruction from a phone.",
+      "value": "Stay involved without returning to a desk."
+    },
+    "pairing": {
+      "problem": "A shared app can make it easy to open the wrong workspace.",
+      "useCase": "Pair a new phone from the desktop already signed in.",
+      "value": "Reduce sign-in friction while keeping approval on a trusted device."
+    },
+    "mobile-alerts": {
+      "problem": "Routine chatter can bury a time-sensitive decision.",
+      "useCase": "Mute routine chat while keeping notifications for owner blockers.",
+      "value": "Get interrupted for the decisions that matter."
+    },
+    "background-voice": {
+      "problem": "Keeping the display on makes longer calls awkward.",
+      "useCase": "Finish a spoken handoff with the phone in a pocket.",
+      "value": "Use a live briefing without continuously handling the screen."
+    },
+    "chat": {
+      "problem": "Project threads spread across tabs make concurrent work hard to follow.",
+      "useCase": "Watch research, analysis and editing side by side.",
+      "value": "Spot when one specialist is waiting for another."
+    },
+    "views": {
+      "problem": "Every project involves a different mix of agents.",
+      "useCase": "Switch from a morning sales view to a client delivery view.",
+      "value": "Return to a useful layout without rearranging everyone else’s workspace."
+    },
+    "steer": {
+      "problem": "Requirements can change while a long task runs.",
+      "useCase": "Cancel a queued export and redirect the active analysis to a new date range.",
+      "value": "Avoid waiting for work you no longer need."
+    },
+    "history": {
+      "problem": "Nobody remembers which conversation contains an agreed exception.",
+      "useCase": "Find last month’s pricing decision before answering a customer.",
+      "value": "Recover the original context instead of relying on recollection."
+    },
+    "importance": {
+      "problem": "Dozens of routine replies obscure exceptions.",
+      "useCase": "Review high-priority messages first during a launch.",
+      "value": "Scan urgent updates while keeping the wider history available."
+    },
+    "mark": {
+      "problem": "A short follow-up can be ambiguous in a busy conversation.",
+      "useCase": "Quote a specific assumption and pin the original estimate.",
+      "value": "Make feedback precise and keep references easy to find."
+    },
+    "images": {
+      "problem": "Describing a visual defect in words is slow and imprecise.",
+      "useCase": "Show the agent exactly which chart or button is wrong.",
+      "value": "Reduce back-and-forth about what is on screen."
+    },
+    "team-setup": {
+      "problem": "Several agents may duplicate effort or leave gaps.",
+      "useCase": "Create a recurring research desk with an analyst and a reviewer.",
+      "value": "Make responsibilities explicit before delegating."
+    },
+    "manager": {
+      "problem": "Coordinating every handoff takes attention away from decisions.",
+      "useCase": "Have a lead review the analyst’s evidence before assigning a writer.",
+      "value": "Keep routine checks moving under one accountable lead."
+    },
+    "account-manager": {
+      "problem": "Small operational issues can otherwise wait for the owner.",
+      "useCase": "Ask a trusted lead to check agent health on a schedule and follow up on failed jobs.",
+      "value": "Resolve routine issues between owner check-ins."
+    },
+    "conversations": {
+      "problem": "People can become messengers between specialists.",
+      "useCase": "Have a lead ask an external developer to explain a failed release.",
+      "value": "Keep clarifications and replies with the team that owns the work."
+    },
+    "webhooks": {
+      "problem": "A remote worker may miss a request while its chat window is closed.",
+      "useCase": "Connect a trusted external routine to a team reporting line.",
+      "value": "Integrate existing automation with team exchanges."
+    },
+    "authority": {
+      "problem": "Advice from a peer should carry different weight from a lead’s instructions.",
+      "useCase": "Let a reviewer advise a writer while the editor sets direction.",
+      "value": "Express how strongly each participant should follow instructions."
+    },
+    "profiles": {
+      "problem": "A job title gives little evidence of what an agent actually does.",
+      "useCase": "Check which specialist has recently handled similar customer cases.",
+      "value": "Choose a better owner for the next assignment."
+    },
+    "assessments": {
+      "problem": "An agent’s self-assessment can miss repeated mistakes.",
+      "useCase": "Flag a recurring citation error and check the next manager review.",
+      "value": "Improve delegation using evidence from actual work."
+    },
+    "tasks": {
+      "problem": "A handoff without a named owner can disappear.",
+      "useCase": "Give the editor a due date and follow the draft through review.",
+      "value": "See progress and the next responsible agent."
+    },
+    "coordination": {
+      "problem": "Status reports become stale when only a human can update them.",
+      "useCase": "Have a researcher record the sources reviewed and hand off the next step.",
+      "value": "Keep the team’s working record close to the work."
+    },
+    "workspace": {
+      "problem": "A single owner cannot cover every shift.",
+      "useCase": "Let another operator supervise the same team during an absence.",
+      "value": "Avoid duplicating agent setups for each colleague."
+    },
+    "membership": {
+      "problem": "An earlier project contributor may still have access to active work.",
+      "useCase": "Review pending invitations before onboarding the next client operator.",
+      "value": "Keep workspace access aligned with current responsibilities."
+    },
+    "observers": {
+      "problem": "A manager’s own summary may omit a risky decision.",
+      "useCase": "Ask an Observer to review selected manager exchanges for exceptions.",
+      "value": "Get a separate view of decisions and emerging risk."
+    },
+    "observer-access": {
+      "problem": "Sensitive reviews should reach only the relevant people.",
+      "useCase": "Share delivery risk reports with a project owner while keeping review settings private.",
+      "value": "Separate access to oversight from everyday collaboration."
+    },
+    "observer-alerts": {
+      "problem": "Routine updates can conceal a risk that deserves a private discussion.",
+      "useCase": "Ask why an Observer flagged a delayed client commitment.",
+      "value": "Investigate a concern without posting a follow-up in the team conversation."
+    },
+    "dna": {
+      "problem": "Repeating the same correction in each conversation creates inconsistent decisions.",
+      "useCase": "Specify that customer discounts need approval but ordinary questions can be answered directly.",
+      "value": "Give new and existing agents consistent guidance."
+    },
+    "learnings": {
+      "problem": "Teams repeat experiments when results stay in private chats.",
+      "useCase": "Record that illustrated emails earned more replies and later add whether bookings improved.",
+      "value": "Reuse lessons while retaining evidence that challenges them."
+    },
+    "workspace-files": {
+      "problem": "An agent needs the actual inputs behind a request.",
+      "useCase": "Upload a CSV and ask the analyst to return a cleaned copy.",
+      "value": "Work directly on a deliverable without pasting rows into chat."
+    },
+    "files": {
+      "problem": "A team can end up working from conflicting copies.",
+      "useCase": "Share a read-only price sheet and give one editor write access.",
+      "value": "Keep reference material consistent while limiting accidental changes."
+    },
+    "documents": {
+      "problem": "Important instructions may be buried inside long documents.",
+      "useCase": "Give a research team a folder of briefs to compare.",
+      "value": "Reuse source material across assignments without retyping it."
+    },
+    "file-history": {
+      "problem": "A rewrite can remove a valuable paragraph or reference.",
+      "useCase": "Recover a previous proposal after a mistaken edit.",
+      "value": "Undo local document mistakes without restoring a whole agent."
+    },
+    "file-conflicts": {
+      "problem": "Two agents editing the same document can overwrite one another.",
+      "useCase": "Reserve a report during editing and reconcile conflicts before retrying.",
+      "value": "Protect concurrent contributions and reduce duplicate additions."
+    },
+    "variables": {
+      "problem": "A credential copied into a conversation can spread to unrelated tasks.",
+      "useCase": "Bind a reporting credential only to the analyst that uses it.",
+      "value": "Centralize updates and reduce unnecessary credential sharing."
+    },
+    "secret-entry": {
+      "problem": "A setup conversation may require a key that should not appear in chat history.",
+      "useCase": "Supply an integration credential through the protected field.",
+      "value": "Keep the secret separate from normal instructions."
+    },
+    "openclaw": {
+      "problem": "Installing and maintaining a runtime adds server work.",
+      "useCase": "Run an OpenClaw operator for recurring research.",
+      "value": "Keep familiar tools available after the laptop closes."
+    },
+    "hermes": {
+      "problem": "A specialist needs its native tools without maintaining a separate server.",
+      "useCase": "Run a Hermes analyst with its own schedules and memory.",
+      "value": "Retain the native working environment under managed hosting."
+    },
+    "mixed": {
+      "problem": "Choosing one runtime for the whole team can disrupt existing work.",
+      "useCase": "Let a Hermes researcher brief an OpenClaw operator.",
+      "value": "Use both runtimes concurrently in one workspace."
+    },
+    "sharing": {
+      "problem": "Light-duty roles do not always need separate machines.",
+      "useCase": "Place two intermittent research jobs on one computer.",
+      "value": "Share available resources without paying for a computer per role."
+    },
+    "capacity": {
+      "problem": "A browser-heavy job can crowd out other work.",
+      "useCase": "Check capacity before launching a second research browser.",
+      "value": "Decide when to pause a workload or add a computer."
+    },
+    "lifecycle": {
+      "problem": "Occasional work can occupy resources needed elsewhere.",
+      "useCase": "Pause an idle role and resume it when a campaign returns.",
+      "value": "Reallocate working capacity without recreating roles."
+    },
+    "persistence": {
+      "problem": "Starting from scratch loses project context.",
+      "useCase": "Resume a long research project after a weekend pause.",
+      "value": "Continue from previous work without reconstructing the assignment."
+    },
+    "schedules": {
+      "problem": "Recurring assignments are easy to forget.",
+      "useCase": "Schedule a weekly scan for changes on competitor sites.",
+      "value": "Deliver regular updates while the owner is offline."
+    },
+    "schedule-health": {
+      "problem": "A missed report might look like a quiet day.",
+      "useCase": "Check whether a scheduled run failed before asking for a second one.",
+      "value": "Identify missed work and avoid duplicate retries."
+    },
+    "native": {
+      "problem": "A hosting panel may omit advanced runtime settings.",
+      "useCase": "Adjust a native integration without leaving the hosted setup.",
+      "value": "Keep access to familiar runtime controls."
+    },
+    "brief": {
+      "problem": "A blank environment gives a new customer little direction.",
+      "useCase": "Describe a weekly supplier comparison and identify the first sources.",
+      "value": "Start with an actual job and refine it after the first result."
+    },
+    "generate": {
+      "problem": "Turning a role description into usable instructions can be tedious.",
+      "useCase": "Generate an initial support handbook and edit escalation rules before launch.",
+      "value": "Start with a concrete draft while retaining control over instructions."
+    },
+    "import": {
+      "problem": "An existing workflow can be expensive to rewrite.",
+      "useCase": "Reuse an established research checklist.",
+      "value": "Carry working practices into a fresh environment."
+    },
+    "kits": {
+      "problem": "Building every role from scratch slows onboarding.",
+      "useCase": "Turn a starter workflow into a customer support triage role.",
+      "value": "Give the first assignment a concrete structure."
+    },
+    "clone": {
+      "problem": "A proven workflow often needs to serve another project.",
+      "useCase": "Create a second analyst using the same research method.",
+      "value": "Reuse instructions while keeping past conversations separate."
+    },
+    "native-tools": {
+      "problem": "A single chat cannot execute a complex multi-step job alone.",
+      "useCase": "Have a specialist divide research across supported subagents.",
+      "value": "Use runtime-specific capabilities without rebuilding the workflow."
+    },
+    "models": {
+      "problem": "Managing separate model accounts adds setup work.",
+      "useCase": "Start a new specialist with a managed model.",
+      "value": "Give a first assignment without provisioning individual model keys."
+    },
+    "model-switch": {
+      "problem": "Routine and difficult jobs have different requirements.",
+      "useCase": "Use a lighter setting for formatting and a stronger one for review.",
+      "value": "Match reasoning cost to the task."
+    },
+    "browser": {
+      "problem": "Some web tools expose no convenient API.",
+      "useCase": "Collect a report from an authorized web portal.",
+      "value": "Use existing web workflows with an agent."
+    },
+    "sessions": {
+      "problem": "Resetting a browser after every task interrupts work.",
+      "useCase": "Reopen a research session with useful tabs and preferences.",
+      "value": "Reduce repetitive setup between runs."
+    },
+    "takeover": {
+      "problem": "Only the account owner can complete some login steps.",
+      "useCase": "Take control for identity verification and return the browser to the agent.",
+      "value": "Resolve a human-only step without sharing credentials in chat."
+    },
+    "terminal": {
+      "problem": "A conversation may leave out what happened in the environment.",
+      "useCase": "Check a generated file before letting the next step proceed.",
+      "value": "See the actual workspace alongside the agent’s explanation."
+    },
+    "proxy": {
+      "problem": "Some services expect the same network location across visits.",
+      "useCase": "Select a static location for a recurring authorized browser workflow.",
+      "value": "Keep routing consistent where the service supports it."
+    },
+    "channels": {
+      "problem": "People already work in messaging apps.",
+      "useCase": "Receive updates in a team’s existing Slack channel.",
+      "value": "Bring the agent to a familiar conversation."
+    },
+    "whatsapp": {
+      "problem": "A change in responsibility can otherwise require repeated setup.",
+      "useCase": "Transfer a supported WhatsApp workflow to a new operator.",
+      "value": "Separate channel configuration from the assigned agent."
+    },
+    "manager-browser": {
+      "problem": "A stalled browser workflow may require another pair of eyes.",
+      "useCase": "Ask a manager to investigate a report export that stopped halfway.",
+      "value": "Resolve routine interface problems without personally checking every tab."
+    },
+    "external": {
+      "problem": "A hosted dashboard may omit work running on another computer.",
+      "useCase": "Connect an existing script and track its output beside a hosted analyst.",
+      "value": "Compare results without moving the external agent."
+    },
+    "scopes": {
+      "problem": "An external tool may need a small part of the workspace.",
+      "useCase": "Let a contractor report results and read one project folder.",
+      "value": "Limit the information shared with each external participant."
+    },
+    "chat-sharing": {
+      "problem": "A manager needs background for a handoff without permanent visibility.",
+      "useCase": "Share a project discussion during onboarding and turn sharing off afterwards.",
+      "value": "Make prior context available only when needed."
+    },
+    "connector": {
+      "problem": "A hosted planner cannot see the development environment on a local machine.",
+      "useCase": "Route an authorized review request to the developer attached to the project.",
+      "value": "Keep code and local tools where they already run."
+    },
+    "report-updates": {
+      "problem": "Reporting conventions can drift across machines.",
+      "useCase": "Check which reporters adopted a revised event definition.",
+      "value": "Identify gaps before comparing teams."
+    },
+    "admin-access": {
+      "problem": "Routine troubleshooting should not require sharing an owner login.",
+      "useCase": "Give a trusted client inspection access for a short diagnostic session.",
+      "value": "Limit access by purpose and duration."
+    },
+    "approvals": {
+      "problem": "An open-ended request to fix a problem can hide consequential changes.",
+      "useCase": "Check which restore point a repair client proposes before authorizing it.",
+      "value": "Keep high-impact decisions in human hands."
+    },
+    "muse": {
+      "problem": "Existing Muse users may want ongoing work outside a single conversation.",
+      "useCase": "Ask Muse to coordinate a hosted researcher and analyst.",
+      "value": "Reuse an existing assistant as a coordination point."
+    },
+    "external-usage": {
+      "problem": "An external workload can be invisible in hosted usage figures.",
+      "useCase": "Compare token use before and after a local workflow change.",
+      "value": "Spot changes across providers without merging billing systems."
+    },
+    "activity": {
+      "problem": "A missing report can be mistaken for inactivity.",
+      "useCase": "Ask the sales agent to report replies and check when it last submitted one.",
+      "value": "Interpret gaps before changing staffing or priorities."
+    },
+    "custom": {
+      "problem": "Predefined charts may omit the result that matters to a particular business.",
+      "useCase": "Ask an analyst to track approved proposals by segment.",
+      "value": "Make a team-specific metric reusable."
+    },
+    "compare": {
+      "problem": "A spike in a chart can mask a change in reporting.",
+      "useCase": "Compare two weeks of replies and inspect the underlying submissions.",
+      "value": "Validate a conclusion before changing a campaign."
+    },
+    "activity-api": {
+      "problem": "A retry after a network error can double-count work.",
+      "useCase": "Resend an event with the same ID and later correct its outcome if a receipt changes.",
+      "value": "Preserve a useful audit trail without rerunning the action."
+    },
+    "offline-queue": {
+      "problem": "A temporary outage can lose work records.",
+      "useCase": "Collect activity during a network interruption and flush it later.",
+      "value": "Keep a more complete history of measured work."
+    },
+    "social": {
+      "problem": "Posting volume alone says little about engagement.",
+      "useCase": "Compare audience replies with publication counts.",
+      "value": "See which activity merits a closer look."
+    },
+    "outreach": {
+      "problem": "High send counts can hide a weak response rate.",
+      "useCase": "Check whether a fall in bookings began with bounces or fewer human replies.",
+      "value": "Find the stage that needs investigation."
+    },
+    "workrooms": {
+      "problem": "A general chat hides the state of long-running cases.",
+      "useCase": "Organize a candidate review process into screening, assessment and decision.",
+      "value": "Resume work from its current stage."
+    },
+    "goals": {
+      "problem": "A busy agent may still be behind its target.",
+      "useCase": "Check how many planned customer reviews remain this week.",
+      "value": "See the gap between activity and the desired outcome."
+    },
+    "business": {
+      "problem": "One customer may have separate sales and delivery conversations.",
+      "useCase": "Review a customer’s commitments across both teams before a call.",
+      "value": "See overlapping responsibilities without merging unrelated pipelines."
+    },
+    "transfers": {
+      "problem": "A change of owner can leave an outstanding promise unattended.",
+      "useCase": "Transfer onboarding from sales to a delivery specialist.",
+      "value": "Keep ownership and the supporting history visible."
+    },
+    "overdue": {
+      "problem": "A missed deadline gives no explanation on its own.",
+      "useCase": "Investigate why a renewal follow-up was missed.",
+      "value": "Distinguish a missing update from a task that needs intervention."
+    },
+    "sales-handoff": {
+      "problem": "Forwarding a lead does not establish that somebody accepted it.",
+      "useCase": "Check which qualified leads still await an owner.",
+      "value": "Find gaps between referral and follow-up."
+    },
+    "mail": {
+      "problem": "Separate inboxes hide prior contact with a customer.",
+      "useCase": "Search earlier outreach before asking a prospect to book a call.",
+      "value": "Reduce duplicated conversations and recover context."
+    },
+    "exclusions": {
+      "problem": "One team may miss an opt-out received by another.",
+      "useCase": "Exclude a customer domain from a new outreach campaign.",
+      "value": "Give cooperating senders a common place to check contact restrictions."
+    },
+    "mail-privacy": {
+      "problem": "A shared history does not always need every message body.",
+      "useCase": "Keep summaries for routine correspondence.",
+      "value": "Reduce unnecessary storage while preserving coordination context."
+    },
+    "receipts": {
+      "problem": "A reported sale can later be refunded or disputed.",
+      "useCase": "Reconcile collected amounts against a campaign’s reported orders.",
+      "value": "Separate payment evidence from a salesperson’s report."
+    },
+    "attribution": {
+      "problem": "Several agents can contribute to one transaction.",
+      "useCase": "Check who found the lead and who completed the handoff.",
+      "value": "Recognize different contributions without counting a sale twice."
+    },
+    "diagnostics": {
+      "problem": "Silence in chat can have several unrelated causes.",
+      "useCase": "Check whether an instruction reached a disconnected agent.",
+      "value": "Choose the next repair step using recorded evidence."
+    },
+    "restore": {
+      "problem": "An experiment may damage a working configuration.",
+      "useCase": "Save a restore point before changing tools.",
+      "value": "Recover earlier local state without rebuilding the setup."
+    },
+    "backup-health": {
+      "problem": "An old recovery point can go unnoticed until a failure.",
+      "useCase": "Check the date of the latest complete backup before editing a critical setup.",
+      "value": "Find missing protection while there is still time to act."
+    },
+    "updates": {
+      "problem": "Manual upgrades can interrupt an active workflow.",
+      "useCase": "Plan an update after saving a working setup.",
+      "value": "Reduce manual maintenance and check startup after a change."
+    },
+    "rollback": {
+      "problem": "New behavior can break a previously usable integration.",
+      "useCase": "Return to a known version while investigating a regression.",
+      "value": "Restore service while isolating the change."
+    },
+    "repair": {
+      "problem": "An unresponsive agent cannot always diagnose itself.",
+      "useCase": "Ask for an investigation after a broken configuration change.",
+      "value": "Review findings and validation before rebuilding an agent."
+    },
+    "support": {
+      "problem": "A recurring issue can require multiple rounds of context.",
+      "useCase": "Check the proposed fix and report whether it resolved a failure.",
+      "value": "Keep the investigation connected to the original report."
+    },
+    "rental": {
+      "problem": "A short project may finish well before a monthly renewal.",
+      "useCase": "Rent for a three-day research sprint.",
+      "value": "Test a real assignment with a defined end date."
+    },
+    "extend": {
+      "problem": "A successful short project may need continuing support.",
+      "useCase": "Keep a working analyst after the first report.",
+      "value": "Continue without rebuilding instructions and reconnecting everything."
+    },
+    "upgrade": {
+      "problem": "A new workload can exceed current capacity mid-cycle.",
+      "useCase": "Upgrade before starting a browser-intensive project.",
+      "value": "Add capacity without waiting for a new billing period."
+    },
+    "usage": {
+      "problem": "A shared allowance can run down without an obvious cause.",
+      "useCase": "Compare daily consumption by model and agent.",
+      "value": "Find expensive assignments before expanding them."
+    },
+    "allowance": {
+      "problem": "An unattended workflow can exhaust the included budget.",
+      "useCase": "Have a nonurgent project wait for the next reset.",
+      "value": "Keep extra spending a deliberate choice."
+    },
+    "usage-warning": {
+      "problem": "A buyer may only notice a depleted allowance when work stops.",
+      "useCase": "Defer a nonurgent report until the next reset.",
+      "value": "Plan around remaining capacity before adding paid usage."
+    },
+    "recharge": {
+      "problem": "A critical project can stall between allowance resets.",
+      "useCase": "Permit limited additional purchases during a launch.",
+      "value": "Balance continuity with a ceiling on automatic purchases."
+    },
+    "billing": {
+      "problem": "Stopping a workload can be mistaken for canceling billing.",
+      "useCase": "Check the renewal date and retrieve an invoice for accounting.",
+      "value": "Make recurring commitments visible to the owner."
+    },
+    "brand": {
+      "problem": "Clients may want a dedicated portal with familiar branding.",
+      "useCase": "Offer an agency-branded team to each customer.",
+      "value": "Deliver a consistent experience across purchase and daily work."
+    },
+    "domain": {
+      "problem": "An unfamiliar address can confuse customers at sign-in.",
+      "useCase": "Connect a verified client portal subdomain and check SSL status.",
+      "value": "Give customers a recognizable starting point."
+    },
+    "login": {
+      "problem": "Customers can lose context when a checkout switches identities.",
+      "useCase": "Use a dedicated login and your legal company name.",
+      "value": "Keep account access and notices aligned with the storefront."
+    },
+    "builder": {
+      "problem": "A new reseller may have no design or development team.",
+      "useCase": "Describe an operations consultancy and generate a page for its target customers.",
+      "value": "Start with an editable draft connected to the existing purchase flow."
+    },
+    "editor": {
+      "problem": "A small offer change can otherwise require a separate website release.",
+      "useCase": "Test a shorter headline and move the demo above pricing.",
+      "value": "Iterate on the page while keeping checkout and plan cards connected."
+    },
+    "demo": {
+      "problem": "Buyers may not know what an agent team looks like in use.",
+      "useCase": "Let visitors enter a brief and explore a simulated workspace before checkout.",
+      "value": "Make the proposed service concrete before a purchase."
+    },
+    "mobile-brand": {
+      "problem": "Shipping a separate app for each agency creates maintenance overhead.",
+      "useCase": "Give an onboarded client a link that opens the correct workspace.",
+      "value": "Offer mobile access with recognizable workspace branding."
+    },
+    "pricing": {
+      "problem": "Different customers require different service packages.",
+      "useCase": "Publish several monthly tiers and reorder or hide offers as needs change.",
+      "value": "Manage a product range without rebuilding checkout."
+    },
+    "custom-plans": {
+      "problem": "A customer needing more than a standard plan can stall at checkout.",
+      "useCase": "Price a six-computer client deployment on the storefront.",
+      "value": "Make larger requests easier to evaluate before contacting sales."
+    },
+    "store-options": {
+      "problem": "An unfamiliar model menu can slow a first purchase.",
+      "useCase": "Offer a short evaluation and suggest a model for initial work.",
+      "value": "Give buyers a suitable starting point while preserving their choice."
+    },
+    "stripe": {
+      "problem": "Upfront wallet funding can tie up working capital.",
+      "useCase": "Connect a payment account before inviting the first customer.",
+      "value": "Collect the platform share from payments as customers buy."
+    },
+    "markup": {
+      "problem": "An agency may provide ongoing support when usage expands.",
+      "useCase": "Set a margin for additional purchases and preview the retail amount.",
+      "value": "Align the retail offer with variable usage."
+    },
+    "earnings": {
+      "problem": "Total billings can obscure how much an agency retains.",
+      "useCase": "Reconcile a subscription payment with the chosen markup.",
+      "value": "Explain the difference between revenue and gross earnings."
+    },
+    "economics": {
+      "problem": "One optimistic revenue projection can hide sensitivity to usage.",
+      "useCase": "Compare scenarios with and without paid extra usage.",
+      "value": "Test assumptions before choosing a service price."
+    },
+    "analytics": {
+      "problem": "A drop in orders can come from several steps in the buying journey.",
+      "useCase": "Compare plan views, demo opens, checkout starts, payments and activation.",
+      "value": "Find the step that merits investigation."
+    },
+    "ads": {
+      "problem": "A completed checkout is more useful to campaign reporting than a page visit alone.",
+      "useCase": "Review first paid purchases among consenting visitors.",
+      "value": "Relate campaign activity to completed customer purchases."
+    },
+    "clients": {
+      "problem": "A shared agency workspace can mix unrelated client material.",
+      "useCase": "Create separate spaces for two companies using the same workflow.",
+      "value": "Organize client administration while separating their work."
+    },
+    "handoff": {
+      "problem": "Rebuilding a proven configuration manually can introduce errors.",
+      "useCase": "Send a configured sales team to a client for their own accounts.",
+      "value": "Reuse the design without transferring private history or logins."
+    },
+    "onboarding": {
+      "problem": "Clients may need help without giving an agency permanent access.",
+      "useCase": "Guide the first integration on a customer’s existing computer.",
+      "value": "Provide hands-on support under the customer’s control."
+    },
+    "inbox": {
+      "problem": "Client questions can get lost between the platform and the agency.",
+      "useCase": "Respond to a setup ticket under the agency’s identity.",
+      "value": "Keep support conversations connected to the customer relationship."
+    },
+    "paperclip": {
+      "problem": "Teams using Paperclip may prefer to avoid a manual install.",
+      "useCase": "Provision a managed Paperclip deployment.",
+      "value": "Start with a supported catalog application."
+    },
+    "ssh": {
+      "problem": "A browser panel may not expose all diagnostic tools.",
+      "useCase": "Inspect the server with an SSH client.",
+      "value": "Use standard administration tools when needed."
+    },
+    "docker": {
+      "problem": "A custom service may be missing from the catalog.",
+      "useCase": "Deploy an application packaged for Docker.",
+      "value": "Keep control of the application stack."
+    },
+    "keys": {
+      "problem": "A team may already pay a model provider directly.",
+      "useCase": "Use an existing provider key for OpenClaw.",
+      "value": "Reuse an established provider account."
+    },
+    "local": {
+      "problem": "Cloud agents may need access to privately hosted inference.",
+      "useCase": "Connect an Ollama endpoint through a private network.",
+      "value": "Run inference on existing hardware."
+    },
+    "infrastructure": {
+      "problem": "A reseller may have established infrastructure contracts.",
+      "useCase": "Use servers from an existing provider.",
+      "value": "Keep control of infrastructure sourcing."
+    },
+    "firewall": {
+      "problem": "An application can receive unnecessary incoming traffic.",
+      "useCase": "Limit inbound traffic to the services you intend to expose.",
+      "value": "Reduce exposure of unused services."
+    },
+    "region": {
+      "problem": "A distant server can add latency.",
+      "useCase": "Move an app closer to the team that uses it.",
+      "value": "Bring compute closer to users."
+    }
+  }
 }
