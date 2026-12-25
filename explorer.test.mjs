@@ -127,10 +127,42 @@ test('every advertised rate identifies AI billing and distinguishes capacity exa
   for(const c of plans.values()){
     assert.match(c.usage,/AI/)
     assert.ok(c.agents && c.capacity)
-    if(c.billing==='separate')assert.match(c.usage,/separate/)
-    if(c.billing==='unknown')assert.match(c.usage,/Check/)
+    if(c.billing==='separate')assert.equal(c.usage,'No AI usage included')
+    if(c.billing==='unknown')assert.match(c.usage,/unverified/)
   }
   assert.match(plans.get('ai-agent-teams').agents,/light-duty.*example/)
   assert.equal(plans.get('cloudways').agents,'1 agent')
-  assert.equal(plans.get('hostinger-managed-apps').billing,'credits')
+  assert.equal(plans.get('hostinger-managed-apps').billing,'unknown')
+})
+
+test('ongoing rates exclude introductory and prepaid discounts from the budget',()=>{
+  const vm=host('hostinger-managed-apps')
+  assert.equal(price(vm).rate,'$14.99/mo per VM')
+  assert.deepEqual(price(vm).alternatives,['$119.76 upfront for 24 mo · renews at $239.76 for 24 mo'])
+  assert(measure(vm,initial.weights,{...initial,budget:14}).over)
+  assert(!measure(vm,initial.weights,{...initial,budget:15}).over)
+  assert.equal(price(host('xcloud-white-label')).usd,50)
+  assert.equal(price(host('getclaw')).usd,20)
+  assert.deepEqual(price(host('getclaw')).alternatives,['$200 upfront for 12 mo'])
+  assert.equal(price(host('bearhost')).usd,null)
+  assert.equal(price(host('bearhost')).rate,'Coming soon')
+})
+test('rate labels distinguish shared hosting from per-agent billing and flag unknown usage',()=>{
+  const checks=[
+    ['cloudways','per agent','No AI usage included'],
+    ['hostinger-managed-apps','per VM','AI usage unverified'],
+    ['ai-agent-teams','per computer','AI usage included'],
+    ['molted','per agent','No AI usage included']
+  ]
+  for(const [id,unit,usage] of checks){
+    const q=price(host(id))
+    assert.ok(q.rate.endsWith(unit))
+    assert.equal(q.lines[1],usage)
+  }
+  for(const p of providers.filter(p=>p.comparison)){
+    const c=p.comparison,q=price(p)
+    assert.notEqual(c.agents,'Multiple possible')
+    if(q.usd!==null)assert.ok(q.rate.endsWith('per '+c.unit))
+    for(const text of q.alternatives)assert.match(text,/upfront for \d+ mo/)
+  }
 })

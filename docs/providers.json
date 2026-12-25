@@ -1860,9 +1860,12 @@
           "https://aiagentstore.ai/white-label-agent-teams/features"
         ],
         "billing": "included",
-        "usage": "Weekly AI included",
+        "usage": "Weekly AI usage included",
         "agents": "10+ light-duty agents (example)",
-        "capacity": "One computer shares a weekly allowance across agents. Browser work and heavier tasks reduce how many can work at once."
+        "capacity": "Multiple agents share one computer and one weekly allowance. Browser-heavy work and larger workloads can reduce concurrency.",
+        "unit": "computer",
+        "basis": "renewal",
+        "mapAgents": "e.g. 10+ light agents"
       }
     },
     {
@@ -2055,7 +2058,7 @@
         "monthly": 19,
         "currency": "EUR",
         "term": "Monthly",
-        "pricing": "A managed model allowance is included. Check optional add-ons and usage limits.",
+        "pricing": "Each instance is billed separately. Managed AI has daily and monthly limits. Extra usage can consume prepaid credits.",
         "growth": "Choose a higher tier in the dashboard. The instance restarts and retains configuration and data.",
         "steps": [
           "host",
@@ -2070,9 +2073,12 @@
           "https://clawhosters.com/"
         ],
         "billing": "included",
-        "usage": "AI included",
-        "agents": "Multiple possible",
-        "capacity": "OpenClaw supports separate roles on one instance. Confirm the workload that fits Budget."
+        "usage": "AI usage included with limits",
+        "agents": "Multiple agents share one instance",
+        "capacity": "OpenClaw supports separate roles on one instance. Confirm the workload that fits Budget.",
+        "unit": "instance",
+        "basis": "standard",
+        "mapAgents": "Agents share instance"
       }
     },
     {
@@ -2315,10 +2321,10 @@
       "comparison": {
         "reviewed": "2026-12-25",
         "plan": "VM 1",
-        "monthly": 4.99,
+        "monthly": 14.99,
         "currency": "USD",
-        "term": "24 months prepaid",
-        "pricing": "Pay $119.76 upfront. Renewal is $9.99 a month for 24 months. OpenClaw supports Hostinger credits. Budget for top-ups.",
+        "term": "One-month renewal",
+        "pricing": "US checkout showed $7.99 for month one, then $14.99 monthly. The $4.99/mo offer requires paying for 24 months at once. The product page advertises preloaded credits, but the cart offered 1,000 model credits separately for $9.99. No recurring allowance was confirmed. Bring a model key or budget for credits. Taxes vary.",
         "growth": "Upgrade from Overview to keep the app address, settings and data. A second simultaneous application needs a separate plan.",
         "steps": [
           "host",
@@ -2329,12 +2335,23 @@
         "sources": [
           "https://www.hostinger.com/managed-openclaw",
           "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/",
-          "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/"
+          "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/",
+          "https://www.hostinger.com/support/hostinger-managed-apps-how-to-run-multiple-agents-in-openclaw/"
         ],
-        "billing": "credits",
-        "usage": "AI starter credits",
-        "agents": "Multiple possible",
-        "capacity": "One app per VM. OpenClaw supports several agents within that app. Check the starting balance, renewal and memory before sizing a team."
+        "billing": "unknown",
+        "usage": "AI allowance unverified · credit pack extra",
+        "agents": "Multiple agents share one VM",
+        "capacity": "The hosting fee covers one VM with one OpenClaw app. Several agents can share that app without a separate VM charge per agent. They share 1 vCPU and 4 GB RAM. Concurrent capacity depends on workload.",
+        "unit": "VM",
+        "basis": "renewal",
+        "prepay": [
+          {
+            "months": 24,
+            "total": 119.76,
+            "renewalMonthly": 9.99
+          }
+        ],
+        "mapAgents": "2+ agents share VM"
       }
     },
     {
@@ -2488,10 +2505,10 @@
       "comparison": {
         "reviewed": "2026-12-25",
         "plan": "Startup",
-        "monthly": 25,
+        "monthly": 50,
         "currency": "USD",
-        "term": "Monthly offer",
-        "pricing": "Advertised reseller panel fee, discounted from $50. Server charges and any applicable sales fees are additional. Confirm the renewal rate.",
+        "term": "Standard monthly panel fee",
+        "pricing": "The reseller panel is advertised at $25/mo against a regular $50/mo. The offer duration is unclear. Managed servers cost extra. Using your own provider on Startup carries a 25% fee per sale with a $3 minimum.",
         "growth": "This example uses xCloud managed servers. The alternative self-managed option changes the responsibilities. Confirm app migration and model setup before selling a plan.",
         "steps": [
           "host",
@@ -2504,9 +2521,12 @@
           "https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/"
         ],
         "billing": "unknown",
-        "usage": "Check AI fees",
-        "agents": "Agent count unknown",
-        "capacity": "This panel covers sales of up to 25 servers. Compute is extra. Verify agent density and model billing for each deployment."
+        "usage": "AI usage unverified",
+        "agents": "Up to 25 servers · hosting extra",
+        "capacity": "The server limit applies to resale. Agent capacity depends on the servers you provision.",
+        "unit": "panel",
+        "basis": "standard",
+        "mapAgents": "Servers extra"
       }
     },
     {
@@ -2620,16 +2640,19 @@
           "https://support.cloudways.com/en/articles/15799891-how-to-choose-the-right-instance-size-for-your-managed-ai-agent-on-cloudways"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "1 agent",
-        "capacity": "One active agent per plan. Budget for another instance for each additional agent."
+        "capacity": "One active agent per plan. Each additional agent requires another paid instance.",
+        "unit": "agent",
+        "basis": "standard",
+        "mapAgents": "1 agent"
       }
     },
     {
       "name": "BearHost",
       "vendor": "BearHost",
       "summary": "Schedule a browser task and receive the results in your team chat.",
-      "limit": "Bring model credentials and check resource needs for concurrent browser sessions.",
+      "limit": "The Cub plan was marked Coming soon. Confirm availability before planning a deployment. Supply model credentials separately.",
       "sources": {
         "product": "https://bearhost.com/openclaw-hosting"
       },
@@ -2718,11 +2741,11 @@
       "roadmap": [],
       "comparison": {
         "reviewed": "2026-12-25",
-        "plan": "OpenClaw hosting",
-        "monthly": 18.99,
+        "plan": "OpenClaw Cub",
+        "monthly": null,
         "currency": "USD",
-        "term": "Monthly rate",
-        "pricing": "Advertised hosting rate. Supply your own model credentials and check billing term at checkout.",
+        "term": "Coming soon",
+        "pricing": "The order button was disabled and marked Coming soon. Advertised rates were $18.99 monthly or $193.70 per year. Excluded from the budget comparison.",
         "growth": "Provisioning is automated. Confirm the upgrade process and data transfer before changing tiers.",
         "steps": [
           "host",
@@ -2734,9 +2757,12 @@
           "https://bearhost.com/openclaw-hosting"
         ],
         "billing": "separate",
-        "usage": "AI separate",
-        "agents": "Agent count unknown",
-        "capacity": "One dedicated instance. Check how many roles can share it."
+        "usage": "No AI usage included",
+        "agents": "Multiple agents share one instance",
+        "capacity": "The advertised plan allows multiple agents on one instance. Hardware limits still apply. Confirm availability.",
+        "unit": "instance",
+        "basis": "unavailable",
+        "mapAgents": "Agents share instance"
       }
     },
     {
@@ -2837,7 +2863,7 @@
         "monthly": 14.99,
         "currency": "EUR",
         "term": "Monthly",
-        "pricing": "Monthly rate after the trial. A separate annual option is advertised. Connect your own model account.",
+        "pricing": "The monthly rate applies after the trial and any first-month discount. Supply model access separately.",
         "growth": "Larger plans are available with prorated upgrades. Confirm how existing files carry over.",
         "steps": [
           "host",
@@ -2849,9 +2875,18 @@
           "https://oneclickclaw.io/openclaw"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "Agent count unknown",
-        "capacity": "One dedicated server. Confirm the memory needed for additional agents."
+        "capacity": "One dedicated server. Confirm the memory needed for additional agents.",
+        "unit": "server",
+        "basis": "renewal",
+        "prepay": [
+          {
+            "months": 12,
+            "total": 149.88
+          }
+        ],
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -2930,9 +2965,12 @@
           "https://wpmudev.com/openclaw-hosting/"
         ],
         "billing": "unknown",
-        "usage": "Check AI fees",
-        "agents": "Resource-based",
-        "capacity": "Multiple agents share the server. No fixed count is advertised. Confirm model charges."
+        "usage": "AI usage unverified",
+        "agents": "Multiple agents share one server",
+        "capacity": "Multiple agents share the server. No fixed count is advertised. Confirm model charges.",
+        "unit": "server",
+        "basis": "standard",
+        "mapAgents": "Agents share server"
       }
     },
     {
@@ -3044,9 +3082,12 @@
           "https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/"
         ],
         "billing": "separate",
-        "usage": "AI separate",
-        "agents": "Multiple possible",
-        "capacity": "Multi-agent routing is documented. Confirm capacity for the VPS size and region."
+        "usage": "No AI usage included",
+        "agents": "Multiple agents can share one VPS",
+        "capacity": "Multi-agent routing is documented. Confirm capacity for the VPS size and region.",
+        "unit": "VPS",
+        "basis": "unknown",
+        "mapAgents": "Agents share VPS"
       }
     },
     {
@@ -3136,9 +3177,18 @@
           "https://www.hermify.io/en/hermes-agent-hosting"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "Agent count unknown",
-        "capacity": "Check the Starter allowance for persistent agents before adding a second role."
+        "capacity": "Check the Starter allowance for persistent agents before adding a second role.",
+        "unit": "subscription",
+        "basis": "standard",
+        "prepay": [
+          {
+            "months": 12,
+            "total": 228
+          }
+        ],
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -3240,9 +3290,12 @@
           "https://zap-hosting.com/en/hermes-agent-hosting"
         ],
         "billing": "included",
-        "usage": "500k AI tokens/mo",
+        "usage": "500,000 AI tokens/month included",
         "agents": "Agent count unknown",
-        "capacity": "The token budget limits model usage. Verify concurrent agent capacity separately."
+        "capacity": "The token budget limits model usage. Verify concurrent agent capacity separately.",
+        "unit": "package",
+        "basis": "standard",
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -3366,9 +3419,12 @@
           "https://openhosst.com/hermes-agent-hosting"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "1 personal agent example",
-        "capacity": "The server guide describes a personal agent with several chat channels. Confirm capacity for more."
+        "capacity": "The server guide describes a personal agent with several chat channels. Confirm capacity for more.",
+        "unit": "server",
+        "basis": "standard",
+        "mapAgents": "e.g. 1 personal agent"
       }
     },
     {
@@ -3458,9 +3514,24 @@
           "https://hostingsurge.com/hermes-agent-hosting"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "Agent count unknown",
-        "capacity": "One isolated instance. Check whether more agents require additional instances."
+        "capacity": "One isolated instance. Check whether more agents require additional instances.",
+        "unit": "instance",
+        "basis": "renewal",
+        "prepay": [
+          {
+            "months": 12,
+            "total": 124.68,
+            "renewalMonthly": 15.59
+          },
+          {
+            "months": 24,
+            "total": 186.96,
+            "renewalMonthly": 15.59
+          }
+        ],
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -3548,7 +3619,7 @@
         "plan": "Power · Poland",
         "monthly": 2.9,
         "currency": "USD",
-        "term": "Hourly billing",
+        "term": "Hourly from prepaid balance",
         "pricing": "Monthly equivalent for Poland. Australia and the US start at $3.90. Usage draws from prepaid credit. Model calls are separate.",
         "growth": "Change tiers in the panel. Check which data survives a resize.",
         "steps": [
@@ -3561,9 +3632,12 @@
           "https://corehost.io/apps/openclaw"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "Agent count unknown",
-        "capacity": "Confirm how many OpenClaw roles can run on the selected server size."
+        "capacity": "Confirm how many OpenClaw roles can run on the selected server size.",
+        "unit": "server",
+        "basis": "metered",
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -3697,9 +3771,12 @@
           "https://www.nova.host/openclaw-hosting"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "1 isolated agent",
-        "capacity": "The tiers describe one agent. Confirm costs for additional agents."
+        "capacity": "The tiers describe one agent. Confirm costs for additional agents.",
+        "unit": "agent",
+        "basis": "standard",
+        "mapAgents": "1 isolated agent"
       }
     },
     {
@@ -3788,7 +3865,7 @@
         "monthly": 39,
         "currency": "USD",
         "term": "Monthly",
-        "pricing": "Regular rate after the introductory week. Includes 7,000 monthly credits.",
+        "pricing": "The first week costs $6.99 with 1,000 credits. The subscription then renews monthly at $39 with 7,000 credits.",
         "growth": "Upgrade the subscription for more credits. Confirm how bot settings carry over.",
         "steps": [
           "host",
@@ -3800,9 +3877,12 @@
           "https://www.goclaw.app/openclaw-hosting"
         ],
         "billing": "included",
-        "usage": "7,000 AI credits/mo",
+        "usage": "7,000 monthly AI credits included",
         "agents": "1 bot per instance",
-        "capacity": "Each bot runs in isolation. Check whether additional bots need another subscription."
+        "capacity": "Each bot runs in isolation. Check whether additional bots need another subscription.",
+        "unit": "subscription",
+        "basis": "renewal",
+        "mapAgents": "1 bot per instance"
       }
     },
     {
@@ -3876,15 +3956,15 @@
       "roadmap": [],
       "comparison": {
         "reviewed": "2026-12-25",
-        "plan": "Lite",
-        "monthly": 3.99,
+        "plan": "Pro",
+        "monthly": 20,
         "currency": "USD",
-        "term": "Annual prepayment",
-        "pricing": "Billed $47.88 annually. Lite uses your own key. Pro adds dedicated compute and credits.",
-        "growth": "Confirm whether switching from Lite to a dedicated machine requires manual data transfer.",
+        "term": "Monthly",
+        "pricing": "The pricing selector showed Pro at $20 when billed monthly or $200 billed annually. Top-ups are extra. Check purchase availability and limits before signing up.",
+        "growth": "Confirm how storage and runtime state carry over when switching plans.",
         "steps": [
           "host",
-          "customer",
+          "host",
           "unknown",
           "unknown"
         ],
@@ -3892,10 +3972,19 @@
           "https://www.getclaw.me/pricing",
           "https://www.getclaw.me/"
         ],
-        "billing": "separate",
-        "usage": "AI separate",
+        "billing": "included",
+        "usage": "20,000 monthly AI credits included",
         "agents": "Agent count unknown",
-        "capacity": "Confirm how many independent agents Lite supports."
+        "capacity": "One dedicated VPS is specified. Confirm how many independent agents Pro supports.",
+        "unit": "VPS",
+        "basis": "standard",
+        "prepay": [
+          {
+            "months": 12,
+            "total": 200
+          }
+        ],
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -3962,7 +4051,7 @@
         "monthly": 29,
         "currency": "USD",
         "term": "Monthly",
-        "pricing": "Rate after the trial. Telegram and external model credentials are required.",
+        "pricing": "The seven-day trial requires a card. Pro renews monthly. Telegram and external model credentials are required.",
         "growth": "Business has the same capacity as Pro. No in-place expansion path was verified. Check limits before committing.",
         "steps": [
           "host",
@@ -3974,9 +4063,12 @@
           "https://deploycloud.ai/index.html"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "Agent count unknown",
-        "capacity": "One managed instance per account. Verify how many bots can share it."
+        "capacity": "One managed instance per account. Verify how many bots can share it.",
+        "unit": "instance",
+        "basis": "renewal",
+        "mapAgents": "Agent count unknown"
       }
     },
     {
@@ -4064,7 +4156,7 @@
         "plan": "Small",
         "monthly": 2.88,
         "currency": "USD",
-        "term": "Per agent, billed daily",
+        "term": "Billed daily",
         "pricing": "Hosting per small agent. Model charges and paid extras are separate. Confirm branded platform terms.",
         "growth": "Larger sizes and volume pricing are offered. Check how existing agent storage moves.",
         "steps": [
@@ -4078,9 +4170,12 @@
           "https://www.molted.net/pricing"
         ],
         "billing": "separate",
-        "usage": "AI separate",
+        "usage": "No AI usage included",
         "agents": "1 small agent",
-        "capacity": "The rate is per agent. Multiply by the number of small agents before adding usage."
+        "capacity": "The rate is per agent. Multiply by the number of small agents before adding usage.",
+        "unit": "agent",
+        "basis": "metered",
+        "mapAgents": "1 small agent"
       }
     },
     {
@@ -4170,9 +4265,12 @@
           "https://deployclaw.com/pricing"
         ],
         "billing": "separate",
-        "usage": "AI separate",
-        "agents": "Depends on server",
-        "capacity": "Management covers one server. Confirm agent capacity on the hardware you supply."
+        "usage": "No AI usage included",
+        "agents": "Management only · server extra",
+        "capacity": "Agent capacity depends on the hardware you supply. The fee manages one server.",
+        "unit": "server",
+        "basis": "standard",
+        "mapAgents": "Server extra"
       }
     }
   ],

@@ -13,6 +13,13 @@ validate(data)
 const teams = providers.find(p=>p.id==='ai-agent-teams')
 writeFileSync('AI-AGENT-TEAMS.md',guide(data,teams))
 
+function planCard(p){
+  const c=p.comparison
+  if(!c)return ''
+  const q=price(p)
+  return `<p><b>${escape(q.rate)} · ${escape(c.usage)}</b><br>${escape(c.agents)} · ${escape(q.note||c.term)}${q.alternatives.map(t=>'<br><b>'+escape(t)+'</b>').join('')}<br><small>${escape(c.pricing)} ${escape(c.capacity)}</small></p>`
+}
+
 const presets = {
   'Mixed agent team': ['hermes','openclaw','mixed'],
   'Morning briefing': ['daily-news','news-audio','voice'],
@@ -60,7 +67,7 @@ ${Object.entries(groups).map(([group,items],i) =>
 ${providers.map(p => `<article data-planned="${p.roadmap.map(item=>item.id).join(',')}"><div class="row"><h3>${escape(p.name)}</h3><span class="score"></span></div>
 ${p.name!==p.vendor?`<small>BY ${escape(p.vendor.toUpperCase())}</small>`:''}
 <p>${escape(p.summary)}</p><p class="limit">${escape(p.limit)}</p>
-${p.comparison?`<p><b>${escape(price(p).label+price(p).term)} · ${escape(p.comparison.usage)}</b><br>${escape(p.comparison.agents)} · ${escape(p.comparison.term)}<br><small>${escape(p.comparison.pricing)} ${escape(p.comparison.capacity)}</small></p>`:''}
+${planCard(p)}
 <div class="matches"></div><p class="unknown"></p>
 <details><summary>All documented features (${Object.keys(p.features).length})</summary>
 ${profile(data,p)}</details>
@@ -73,10 +80,10 @@ writeFileSync('docs/index.html',html)
 const matrix = ['# AI agent hosting comparison', '',
   `Reviewed ${reviewed} by AI Agent Store, which makes AI Agent Teams. Each listing links to provider documentation or a related page for maintainer-reviewed features. Conditional entries depend on eligibility. See the [feature guide](AI-AGENT-TEAMS.md) for evidence and limits. A dash means unknown. Coverage varies by provider. Confirm the combination and plan with the vendor before buying.`, '',
   '[Find a host](https://aiagentstore.github.io/ai-agent-hosting-finder/) · [Read the evidence notes](docs/providers.json)']
-matrix.push('', '## What the starting price covers', '', 'Examples vary by workload. A server or an app may support several roles. Check concurrency and renewals. Separate AI requires your own model access. An asterisk marks prepaid offers.', '', '| Plan | Base rate | AI usage | Agent capacity | Terms |', '|---|---|---|---|---|')
+matrix.push('', '## What the ongoing price covers', '', 'Examples vary by workload. A server or an app may support several roles. Check concurrency and renewals. Compare regular monthly renewals or published standard rates per billing unit. Prepaid options show the full term cost. Taxes and extra usage may apply.', '', '| Plan | Ongoing rate | AI usage | Agent capacity | Terms |', '|---|---|---|---|---|')
 for(const p of providers.filter(p=>p.comparison)){
   const c=p.comparison,q=price(p)
-  matrix.push(`| [${p.name} · ${c.plan}](${c.sources[0]}) | ${q.label}${q.term} | ${c.usage} | ${c.agents}. ${c.capacity} | ${c.term}. ${c.pricing} |`)
+  matrix.push(`| [${p.name} · ${c.plan}](${c.sources[0]}) | ${q.rate} | ${c.usage} | ${c.agents}. ${c.capacity} | ${[c.term,...q.alternatives,c.pricing].join(' · ')} |`)
 }
 for (const [group, items] of Object.entries(groups)) {
   matrix.push('', '## ' + group, '', '| Capability | ' + providers.map(p => p.name).join(' | ') + ' |',

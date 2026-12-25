@@ -33,7 +33,18 @@ export function validate(data) {
     if(p.comparison){
       const c=p.comparison
       date(c.reviewed)
-      checkText(c.plan,c.term,c.pricing,c.growth,c.usage,c.agents,c.capacity)
+      checkText(c.plan,c.term,c.pricing,c.growth,c.usage,c.agents,c.capacity,c.mapAgents,c.unit)
+      assert(['standard','renewal','metered','unknown','unavailable'].includes(c.basis))
+      assert.equal(c.monthly===null,['unknown','unavailable'].includes(c.basis))
+      if(c.billing==='separate')assert.equal(c.usage,'No AI usage included')
+      if(c.prepay){
+        assert(Array.isArray(c.prepay)&&c.prepay.length)
+        for(const offer of c.prepay){
+          assert(Number.isInteger(offer.months)&&offer.months>=2)
+          assert(Number.isFinite(offer.total)&&offer.total>0)
+          if(offer.renewalMonthly!=null)assert(Number.isFinite(offer.renewalMonthly)&&offer.renewalMonthly>0)
+        }
+      }
       assert(['included','credits','separate','unknown'].includes(c.billing))
       assert(['USD','EUR'].includes(c.currency))
       assert(c.monthly===null||(Number.isFinite(c.monthly)&&c.monthly>=0))

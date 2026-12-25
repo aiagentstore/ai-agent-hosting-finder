@@ -102,7 +102,7 @@ async function start(){
     budget.style.setProperty('--amount',state.budget/noLimit*100+'%')
     $('#cap').value=state.budget===noLimit?'Any':'$'+state.budget
     budget.setAttribute('aria-valuetext',state.budget===noLimit?'Any budget':state.budget+' US dollars')
-    $('#countBudget').textContent=(state.budget===noLimit?priced.length+' rates':priced.filter(x=>!x.over).length+' within budget')+' · '+(data.length-priced.length)+' unpriced'
+    $('#countBudget').textContent=(state.budget===noLimit?priced.length+' rates':priced.filter(x=>!x.over).length+' within budget')+' · '+(data.length-priced.length)+' unpriced or pending'
     selected=data.find(d=>d.p.id===state.host)
     const {p,coverage,matches,conditional,unknown,planned}=selected
     document.title=p.name+' · Agent Atlas'
@@ -127,8 +127,11 @@ async function start(){
     el('small','Compare time estimates ›',$('#timeline'))
     const rate=$('#rate')
     rate.replaceChildren()
-    el('strong',quote.label+quote.term+' · '+(p.comparison?.usage??'Check AI fees')+'  ›',rate)
-    el('span',(p.comparison?.agents??'Agent count unknown')+(over?' · Over budget':''),rate)
+    el('strong',quote.rate+'  ›',rate)
+    if(quote.note||over)el('small',[quote.note,over?'Over budget':''].filter(Boolean).join(' · '),rate)
+    el('span',p.comparison?.agents??'Agent count unknown',rate)
+    el('span',p.comparison?.usage??'AI usage unverified',rate)
+    for(const text of quote.alternatives)el('small',text,rate).className='prepay'
     rate.classList.toggle('over',over)
     rate.onclick=()=>terms(3)
     $('#metrics').replaceChildren()
@@ -159,8 +162,10 @@ async function start(){
         const btn=el('button','',rows)
         btn.setAttribute('aria-pressed',row===selected)
         el('span',row.p.name,btn)
-        const price=el('small',row.quote.label+row.quote.term+(row.over?' · Over':''),btn)
-        el('span',row.p.comparison?.usage??'Check AI fees',price)
+        const price=el('small',row.quote.rate+(row.over?' · Over':''),btn)
+        if(row.quote.note)el('span',row.quote.note,price)
+        el('span',row.p.comparison?.usage??'AI usage unverified',price)
+        for(const text of row.quote.alternatives)el('span',text,price).className='prepay'
         el('span',row.p.comparison?.agents??'Agent count unknown',price)
         price.classList.toggle('over',row.over)
         el('small','~'+row.values[0],btn)
@@ -279,12 +284,14 @@ async function start(){
     }
     if(i===3){
       if(!c){el('p','No offer verified yet.',body);return}
-      el('h3',quote.label+quote.term+' · '+c.plan+' · '+c.usage,body)
+      el('h3',quote.rate+' · '+c.plan,body)
+      el('p',c.usage,body)
+      for(const text of quote.alternatives)el('p',text,body).className='prepay'
       el('strong',c.agents,body)
       el('p',c.capacity,body)
       el('p',c.growth,body)
       el('p',c.term+' · '+c.pricing,body)
-      el('p','Budget compares published base rates for these example plans. Other tools, setup, taxes and usage can cost extra. Capabilities may require another tier or runtime.',body)
+      el('p','Budget uses ongoing renewals or the regular published rate for one billing unit. Prepaid alternatives and introductory discounts are excluded. Other tools, setup, taxes and usage can cost extra. Capabilities may require another tier or runtime.',body)
       if(c.currency==='EUR'){
         el('p','About $'+quote.usd.toFixed(2)+' at $'+fx.eurUsd+' per euro on '+fx.date+'.',body)
         source(fx.source,'ECB reference rate',body)
@@ -372,7 +379,7 @@ async function start(){
       el('p',descriptions[i],body)
     })
     el('h3','Monthly budget',body)
-    el('p','The cap dims plans above your budget. Unknown prices remain visible. Rates are monthly examples, including prepaid (*) and 30-day offers. Select the rate for terms. AI separate means you supply model access. Starter credits may run out. Agent examples depend on workload. Model use, servers and taxes may add cost.',body)
+    el('p','The cap dims plans above your budget. Unknown prices remain visible. Each rate covers one stated billing unit. The cap uses the one-month renewal or regular published rate, including monthly equivalents for metered offers and 30-day packages. Discounts and longer commitments are excluded. Select a rate to see terms and sources. Shared agents compete for resources. Agent examples depend on workload. Model use, servers and taxes may add cost.',body)
     el('p','Euro offers use the ECB rate on '+fx.date+' of $'+fx.eurUsd+' per euro.',body)
     el('h3','Priority match',body)
     el('p','Each slider weights five questions from 0 to 10. Zero skips them. Only listed answers earn points. Divide earned points by all active weights across the questions. Select any slider title to inspect its evidence. Unknown means unverified.',body)

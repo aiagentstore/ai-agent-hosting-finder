@@ -35,7 +35,7 @@
 <button data-icon="center" id="home" aria-label="Reset camera" title="Reset camera"></button>
 </div></div>
 </section>
-<section id="results" class="glass" hidden><h2>Compare hosts</h2><p>Base price · Estimated setup time · Priority match. Select a host for assumptions and sources.</p><div id="rows"></div></section>
+<section id="results" class="glass" hidden><h2>Compare hosts</h2><p>Ongoing rate per unit · Setup time · Priority match. Longer terms show the full upfront cost. Select a host for sources.</p><div id="rows"></div></section>
 <aside class="glass" id="controls">
 <div class="row"><h2 data-icon="sliders">Your setup</h2><button id="reset">Reset</button></div>
 <div class="scenario">
@@ -46,7 +46,7 @@
 </div>
 <label class="preset"><span>Preset</span><select id="preset" aria-label="Choose priorities"></select></label>
 <div id="budgetBox">
-<div class="row"><label for="budget">Monthly budget</label><output id="cap" for="budget">Any</output></div>
+<div class="row"><label for="budget">Monthly budget per unit</label><output id="cap" for="budget">Any</output></div>
 <input type="range" min="0" max="255" step="1" value="255" id="budget">
 <small id="countBudget"></small>
 </div>
@@ -63,7 +63,7 @@
 <button class="more" id="details" data-icon="right">Explore evidence</button>
 <a id="visit" class="primary" data-icon="external" target="_blank" rel="noopener">Visit</a>
 </section>
-<div id="key"><strong id="count"></strong><span>Base prices · * prepaid</span></div>
+<div id="key"><strong id="count"></strong><span>Ongoing rates</span></div>
 <button id="tune" aria-pressed="false" data-icon="sliders">Your setup</button>
 <div id="credit">By <a href="https://aiagentstore.ai/">AI Agent Store</a> · More detail on our own product<a href="../"> · Finder</a></div>
 </main>

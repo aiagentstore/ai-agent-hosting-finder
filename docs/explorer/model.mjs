@@ -39,14 +39,26 @@ export const controlChecks=[
 ]
 export const fx={eurUsd:1.0695,date:'2026-12-24',source:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'}
 export const noLimit=255
+// Monthly comparisons use the ongoing one-month rate. Longer commitments
+// are separate cash totals and never enter the budget filter.
 export function price(p){
   const c=p.comparison
-  if(c?.monthly==null)return {usd:null,label:'Check price',term:''}
-  const eur=c.currency==='EUR'
-  const usd=Math.round(c.monthly*(eur?fx.eurUsd:1)*100)/100
-  const label=(eur?'€':'$')+c.monthly.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(c.monthly)?0:2})
-  const term=c.term==='Per 30 days'?'/30d':c.term.startsWith('Per agent')?'/agent':c.term.includes('prepa')?'/mo*':'/mo'
-  return {usd,label,term}
+  const eur=c?.currency==='EUR'
+  const money=n=>(eur?'€':'$')+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})
+  const usd=c?.monthly==null?null:Math.round(c.monthly*(eur?fx.eurUsd:1)*100)/100
+  const label=usd===null?(c?.basis==='unavailable'?'Coming soon':'Check price'):money(c.monthly)
+  const term=usd===null?'':c.term==='Per 30 days'?'/30d':'/mo'
+  const rate=label+term+(term?' per '+c.unit:'')
+  const alternatives=(c?.prepay??[]).map(o=>{
+    const renewal=o.renewalMonthly==null?'':' · renews at '+money(Math.round(o.renewalMonthly*o.months*100)/100)+' for '+o.months+' mo'
+    return money(o.total)+' upfront for '+o.months+' mo'+renewal
+  })
+  const note={renewal:'Renewal rate',standard:'Standard rate',metered:c?.term}[c?.basis]??''
+  const usage={included:'AI usage included',credits:'AI starter credits',separate:'No AI usage included',unknown:'AI usage unverified'}[c?.billing]??'AI usage unverified'
+  const mapRate=rate.replace('per computer','per PC').replace('per subscription','per plan')
+  const lines=[mapRate,usage,c?.mapAgents??'Agent count unknown']
+  if(c?.basis==='metered')lines.push(c.term==='Billed daily'?'Daily billing':'Hourly · prepaid')
+  return {usd,label,term,rate,alternatives,note,lines}
 }
 export function dimension(p,checks){
   return checks.map(([name,...ids])=>{
