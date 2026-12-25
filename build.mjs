@@ -28,6 +28,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agent Hosting Finder · Compare OpenClaw, Hermes and white-label hosting</title>
 <meta name="description" content="Compare managed AI agent hosting for OpenClaw, Hermes Agent and Paperclip. Filter by browser control, SSH, white-label resale, Stripe billing and more.">
+<link rel="icon" href="explorer/mark.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="alternate" type="application/json" href="providers.json">
 <script src="finder.js" defer></script></head>
@@ -36,6 +37,7 @@ const html = `<!doctype html>
 <main>
 <div class="intro"><small>HOSTING DIRECTORY &nbsp; / &nbsp; ${providers.length} PROVIDERS</small>
 <h1>Where should your agents run?</h1>
+<a class="explorer" href="explorer/">Explore the 3D hosting map ↗</a>
 <p>Choose what you need from an OpenClaw, Hermes or Paperclip host. Search ${keys.length} capabilities and see how each one works, where to find it and what limits apply.</p></div>
 <div class="presets" hidden>${Object.entries(presets).map(([name,list]) => {
   assert(list.every(k => keys.includes(k)))

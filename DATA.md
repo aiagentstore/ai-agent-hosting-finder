@@ -1,6 +1,6 @@
 # Hosting data format 1.1
 
-[providers.json](docs/providers.json) is the source for the searchable finder, comparison table and product guide. The original lookup `provider.features[id]` and all existing IDs still work. Add fields in minor versions. Renaming a key, removing a field, changing its meaning or changing a tuple requires a migration and a major version.
+[providers.json](docs/providers.json) is the source for the 3D atlas, searchable finder, comparison table and product guide. The original lookup `provider.features[id]` and all existing IDs still work. Add fields in minor versions. Renaming a key, removing a field, changing its meaning or changing a tuple requires a migration and a major version.
 
 | Field | How to use it |
 | --- | --- |

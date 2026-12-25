@@ -1,5 +1,13 @@
 # AI Agent Hosting Finder
 
+**[Launch Agent Atlas in 3D →](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)** · [Developer view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=hostinger-managed-apps&w=7,1,10,8,0,3) · [Agency view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=xcloud-white-label&w=4,3,2,6,10,8) · [Voice-first team](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=4,10,0,1,0,1)
+
+[![Agent Atlas showing AI Agent Teams and other hosting platforms as planets, with six adjustable priorities](docs/explorer/preview.png)](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)
+
+Drag to orbit the map. Move a slider to see which hosts document what matters to you. Select a planet to inspect its evidence and limits, or choose **List** for a keyboard-friendly comparison. On a phone, tap **Priorities** to bring the sliders up. **Share view** copies a link or embed code and lets you download a map image.
+
+AI Agent Store publishes the atlas. Our own [AI Agent Teams](https://aiagentstore.ai/agent-teams/business) opens selected and has more detailed coverage. Every selected planet gets rings. Every host uses the [same scoring formula](docs/explorer/model.mjs).
+
 **[Open the finder](https://aiagentstore.github.io/ai-agent-hosting-finder/)** · [Compare features on GitHub](COMPARISON.md) · [Download the JSON dataset](docs/providers.json)
 
 Which managed host lets you run Hermes Agent and OpenClaw together? Can you take over an agent’s browser for sign-in? Can your agency bill clients through a white-label portal?
@@ -28,9 +36,13 @@ Choose your requirements and share the resulting shortlist. Each match shows the
 
 ## How to read a match
 
-[AI Agent Store](https://aiagentstore.ai/) maintains this project and sells AI Agent Teams. Our own product has more detailed coverage in this first edition. We welcome evidence for every provider.
+[AI Agent Store](https://aiagentstore.ai/) maintains this project and sells AI Agent Teams. Our own product has more detailed coverage in this catalog. We welcome evidence for every provider.
 
-Each selected requirement counts once. Providers with more matches appear first. Ties favor results without conditional requirements, then alphabetical order. A conditional result needs an eligibility check. Roadmap items never count. An unknown means we have not confirmed support. A match across several features may involve different plans or separate purchases. For example, a host offering both runtime choices might require two subscriptions to operate them simultaneously.
+**Agent Atlas** uses 30 questions grouped into six sliders. Each slider weights five questions from 0 to 10. A listed match earns that weight. A zero skips those questions. Documented coverage divides earned points by all active question weights. Unknown and conditional answers earn no points and appear separately. Cost control measures billing choices such as bringing your own key, not the price of a plan.
+
+Each pair of sliders sets a coordinate for agent capabilities, infrastructure or business tools. Planet size reflects active listed matches, with perspective and enlargement for selection. Nearby planets are spaced apart to keep them selectable. **Explore evidence** shows the exact coordinates and the full provider profile. Shared views load the latest catalog, so coverage can change as new evidence arrives.
+
+**The text finder** includes the entire feature catalog. Each selected requirement counts once. Providers with more matches appear first. Ties favor results without conditional requirements, then alphabetical order. A conditional result needs an eligibility check. Roadmap items never count. An unknown means we have not confirmed support. A match across several features may involve different plans or separate purchases. For example, a host offering both runtime choices might require two subscriptions to operate them simultaneously.
 
 The dataset combines first-party documentation and maintainer review of customer-facing controls. A related page gives context for a UI review and may omit the specific control. Evidence type and review date are recorded per capability. We have not run performance tests or verified every combination. Check current costs, permissions and limits before you sign up.
 
@@ -55,6 +67,10 @@ See [the data format](DATA.md) for field meanings, evidence requirements and com
 
 ## Run locally or contribute
 
-Open `docs/index.html` in a browser. To add or correct a claim, [open an issue](https://github.com/aiagentstore/ai-agent-hosting-finder/issues) with a first-party URL, plan and any restrictions, or edit `docs/providers.json` and run `node --test && node build.mjs`. Commit the regenerated HTML and Markdown with the data. No package install is required. Only advance the dataset review date after checking the whole catalog.
+For both views, serve the repository with `python3 -m http.server 8000 --directory docs --bind 127.0.0.1` and open [the atlas](http://127.0.0.1:8000/explorer/) or [the finder](http://127.0.0.1:8000/). The text finder also works by opening `docs/index.html` directly.
+
+GitHub Pages publishes `/docs` automatically on changes to `main`. The catalog check runs on pull requests and verifies the tests and generated files. The atlas reads the same JSON as the finder build.
+
+To add or correct a claim, [open an issue](https://github.com/aiagentstore/ai-agent-hosting-finder/issues) with a first-party URL, plan and any restrictions, or edit `docs/providers.json` and run `node --test && node build.mjs`. Commit the regenerated HTML and Markdown with the data. No package install is required. Only advance the dataset review date after checking the whole catalog.
 
 [MIT license](LICENSE)

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Atlas · Explore AI agent hosting in 3D</title>
+<meta name="description" content="Map OpenClaw, Hermes and Paperclip hosts in 3D. Set priorities, compare documented capabilities and share your own view.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:title" content="Agent Atlas · A 3D map of AI agent hosting">
+<meta property="og:description" content="Pick your priorities. Explore the planets. Share your own comparison.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="atlas.css">
+<script type="module" src="atlas.mjs"></script>
+</head>
+<body>
+<header>
+<div class="brand"><img src="mark.svg" width="38" height="38" alt="">Agent Atlas</div>
+<nav aria-label="View"><button id="map" aria-pressed="true" data-icon="globe">3D map</button><button id="list" aria-pressed="false" data-icon="list">List</button></nav>
+<div class="actions"><a href="../" class="finder">Feature finder</a><a href="https://github.com/aiagentstore/ai-agent-hosting-finder" data-icon="github" aria-label="GitHub" title="Source on GitHub"></a><button class="primary" data-icon="share" id="share">Share<span> view</span></button></div>
+</header>
+<main>
+<section id="sky" aria-label="Map of hosting providers">
+<canvas id="space" tabindex="0" aria-label="Hosting planets. Use arrows to rotate, plus and minus to zoom. Select a host from List for keyboard navigation."></canvas>
+<div id="status" role="status">Mapping hosts…</div>
+<div class="maptools">
+<span id="hint">Drag to orbit · Select a planet</span>
+<div class="toolbar glass">
+<button data-icon="minus" id="out" aria-label="Zoom out" title="Zoom out"></button>
+<button data-icon="plus" id="in" aria-label="Zoom in" title="Zoom in"></button>
+<button data-icon="rotate" id="spin" aria-pressed="false" aria-label="Auto rotate" title="Auto rotate"></button>
+<button data-icon="center" id="home" aria-label="Reset camera" title="Reset camera"></button>
+</div></div>
+</section>
+<section id="results" class="glass" hidden><h2>Documented coverage</h2><p>Weighted by your priorities. Unknowns may still be supported.</p><div id="rows"></div></section>
+<aside class="glass" id="controls">
+<div class="row"><h2 data-icon="sliders">Priorities</h2><button id="reset">Reset</button></div>
+<label class="preset"><span>Preset</span><select id="preset" aria-label="Choose priorities"></select></label>
+<div id="sliders"></div>
+<button id="guide" data-icon="info">How to read the map</button>
+</aside>
+<section class="glass" id="card" hidden>
+<div class="row"><span id="tag"></span><div class="steps"><button id="prev" data-icon="left" aria-label="Previous host"></button><button id="next" data-icon="right" aria-label="Next host"></button></div></div>
+<div aria-live="polite"><h1 id="name"></h1><p id="description"></p></div>
+<div id="coverage"></div>
+<div id="examples"></div>
+<button class="more" id="details" data-icon="right">Explore evidence</button>
+<a id="visit" class="primary" data-icon="external" target="_blank" rel="noopener">Visit</a>
+</section>
+<div id="key"><strong id="count"></strong><span>AI agent hosting</span></div>
+<button id="tune" aria-pressed="false" data-icon="sliders">Priorities</button>
+<div id="credit">By <a href="https://aiagentstore.ai/">AI Agent Store</a> · More detail on our own product<a href="../"> · Finder</a></div>
+</main>
+<dialog id="modal"><form method="dialog"><button data-icon="close" aria-label="Close"></button></form><div id="content"></div></dialog>
+<noscript><a href="../">Use the text directory without JavaScript</a></noscript>
+</body></html>

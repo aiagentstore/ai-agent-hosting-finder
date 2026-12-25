@@ -86,3 +86,6 @@ aside summary span {color:var(--blue)}
   .fact dt {margin-top:8px}
   .jump {position:sticky;bottom:0;background:white;width:100%;text-align:left;padding:10px 0}
 }
+a.explorer{display:inline-flex;padding:8px 14px;margin:6px 0 16px;align-items:center;color:#85fce1;background:#0a1a36;border-radius:12px;text-decoration:none}
+a.explorer:before{content:'';background:url('explorer/mark.svg') center/contain no-repeat;width:26px;height:26px;margin-right:9px}
+a.explorer:hover{background:#17375d}

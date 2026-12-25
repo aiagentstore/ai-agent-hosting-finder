@@ -2259,6 +2259,1225 @@
         }
       },
       "roadmap": []
+    },
+    {
+      "name": "Cloudways",
+      "vendor": "Cloudways",
+      "summary": "Deploy OpenClaw with tested updates and a recovery path if a change goes wrong.",
+      "limit": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+      "sources": {
+        "product": "https://www.cloudways.com/en/managed-ai-agents/openclaw.php"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Launch a managed OpenClaw instance with its own server environment."
+        ],
+        "keys": [
+          "product",
+          "Connect a supported model provider during setup."
+        ],
+        "channels": [
+          "product",
+          "Route agent messages to Slack, Discord, Telegram or WhatsApp."
+        ],
+        "updates": [
+          "product",
+          "Cloudways tests OpenClaw updates before rollout."
+        ],
+        "restore": [
+          "product",
+          "Recover a recent backup from the dashboard."
+        ],
+        "terminal": [
+          "product",
+          "Use terminal access for hands-on troubleshooting."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "updates": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "terminal": {
+          "where": "Managed AI Agents → OpenClaw",
+          "limits": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "cloudways",
+      "roadmap": []
+    },
+    {
+      "name": "BearHost",
+      "vendor": "BearHost",
+      "summary": "Schedule a browser task and receive the results in your team chat.",
+      "limit": "Bring model credentials and check resource needs for concurrent browser sessions.",
+      "sources": {
+        "product": "https://bearhost.com/openclaw-hosting"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Run OpenClaw in an isolated container."
+        ],
+        "keys": [
+          "product",
+          "Supply your own OpenAI or Anthropic credentials."
+        ],
+        "channels": [
+          "product",
+          "Connect chat apps including Telegram and Discord."
+        ],
+        "ssh": [
+          "product",
+          "Use SSH to inspect or customize the instance."
+        ],
+        "restore": [
+          "product",
+          "Daily backups are part of the hosting plans."
+        ],
+        "browser": [
+          "product",
+          "Use the built-in browser tools to interact with web pages."
+        ],
+        "schedules": [
+          "product",
+          "Trigger recurring work with cron jobs."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "ssh": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "schedules": {
+          "where": "OpenClaw hosting plans and use cases",
+          "limits": "Bring model credentials and check resource needs for concurrent browser sessions.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "bearhost",
+      "roadmap": []
+    },
+    {
+      "name": "OneClickClaw",
+      "vendor": "OneClickClaw",
+      "summary": "Keep admin access available while a host handles routine OpenClaw maintenance.",
+      "limit": "Request administrative access if needed. Included recovery history is short.",
+      "sources": {
+        "product": "https://oneclickclaw.io/openclaw"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Launch an OpenClaw assistant on a dedicated server."
+        ],
+        "keys": [
+          "product",
+          "Use your own provider credentials for inference."
+        ],
+        "channels": [
+          "product",
+          "Connect Telegram or WhatsApp for messages."
+        ],
+        "ssh": [
+          "product",
+          "Request SSH access with administrator privileges."
+        ],
+        "restore": [
+          "product",
+          "Recover the server from twice-daily copies covering up to two days."
+        ],
+        "updates": [
+          "product",
+          "Configuration is backed up before managed updates."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "ssh": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "conditional",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "updates": {
+          "where": "OpenClaw plans and advanced controls",
+          "limits": "Request administrative access if needed. Included recovery history is short.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "oneclickclaw",
+      "roadmap": []
+    },
+    {
+      "name": "WPMU DEV",
+      "vendor": "WPMU DEV",
+      "summary": "Manage an OpenClaw server from the Hub and drop into its CLI for custom work.",
+      "limit": "Check beta plan terms. Connecting client accounts and granting access are separate steps.",
+      "sources": {
+        "product": "https://wpmudev.com/openclaw-hosting/"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Create and administer OpenClaw agents from the Hub."
+        ],
+        "ssh": [
+          "product",
+          "Connect with SSH to run OpenClaw commands or inspect configuration."
+        ],
+        "diagnostics": [
+          "product",
+          "Read the agent logs through the server CLI."
+        ],
+        "restore": [
+          "product",
+          "Use the hosting backup and restore controls."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "The Hub → OpenClaw hosting",
+          "limits": "Check beta plan terms. Connecting client accounts and granting access are separate steps.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "ssh": {
+          "where": "The Hub → OpenClaw hosting",
+          "limits": "Check beta plan terms. Connecting client accounts and granting access are separate steps.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "diagnostics": {
+          "where": "The Hub → OpenClaw hosting",
+          "limits": "Check beta plan terms. Connecting client accounts and granting access are separate steps.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "The Hub → OpenClaw hosting",
+          "limits": "Check beta plan terms. Connecting client accounts and granting access are separate steps.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "wpmu-dev",
+      "roadmap": []
+    },
+    {
+      "name": "hosting.com",
+      "vendor": "hosting.com",
+      "summary": "Start with a preinstalled OpenClaw server and pair an existing messaging account.",
+      "limit": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+      "sources": {
+        "product": "https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "The server image starts OpenClaw as a service on first boot."
+        ],
+        "restore": [
+          "product",
+          "Hosting packages list daily backups."
+        ],
+        "ssh": [
+          "product",
+          "Use SSH to apply an OpenClaw release."
+        ],
+        "keys": [
+          "product",
+          "Enter a supported model API key or choose another documented model connection."
+        ],
+        "channels": [
+          "product",
+          "Pair Telegram or WhatsApp from setup."
+        ],
+        "browser": [
+          "product",
+          "Use OpenClaw browser control for web tasks."
+        ],
+        "schedules": [
+          "product",
+          "Run recurring work with the included scheduling tools."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "ssh": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "schedules": {
+          "where": "OpenClaw VPS plans and FAQ",
+          "limits": "Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "hosting-com",
+      "roadmap": []
+    },
+    {
+      "name": "Hermify",
+      "vendor": "Hermify",
+      "summary": "Keep a Hermes persona and memory across restarts, with a choice of model billing.",
+      "limit": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+      "sources": {
+        "product": "https://www.hermify.io/en/hermes-agent-hosting"
+      },
+      "features": {
+        "hermes": [
+          "product",
+          "Deploy Hermes with the runtime maintained by Hermify."
+        ],
+        "persistence": [
+          "product",
+          "Keep agent memory through restarts."
+        ],
+        "keys": [
+          "product",
+          "Use your own provider key on Starter or higher tiers."
+        ],
+        "models": [
+          "product",
+          "Choose Pro or Dedicated for managed model access."
+        ],
+        "channels": [
+          "product",
+          "Connect Telegram from Messaging."
+        ]
+      },
+      "details": {
+        "hermes": {
+          "where": "Hermes Agent deployment settings",
+          "limits": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "persistence": {
+          "where": "Hermes Agent deployment settings",
+          "limits": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Hermes Agent deployment settings",
+          "limits": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "models": {
+          "where": "Hermes Agent deployment settings",
+          "limits": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+          "reviewed": "2026-12-25",
+          "availability": "conditional",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Hermes Agent deployment settings",
+          "limits": "Starter needs an external model key. Managed inference is available on Pro and Dedicated.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "hermify",
+      "roadmap": []
+    },
+    {
+      "name": "ZAP-Hosting",
+      "vendor": "ZAP-Hosting",
+      "summary": "Run a recurring Hermes briefing with a monthly token budget.",
+      "limit": "Choose a package with enough tokens for scheduled work and interactive replies.",
+      "sources": {
+        "product": "https://zap-hosting.com/en/hermes-agent-hosting"
+      },
+      "features": {
+        "hermes": [
+          "product",
+          "Start Hermes directly from the hosting panel."
+        ],
+        "models": [
+          "product",
+          "Use the package token allowance without setting up a separate key."
+        ],
+        "channels": [
+          "product",
+          "Pair a Telegram or Discord bot and select who may message it."
+        ],
+        "schedules": [
+          "product",
+          "Have Hermes repeat a task on a weekly schedule."
+        ],
+        "persistence": [
+          "product",
+          "Hermes retains conversational memory for later requests."
+        ]
+      },
+      "details": {
+        "hermes": {
+          "where": "Hermes Agent packages and panel",
+          "limits": "Choose a package with enough tokens for scheduled work and interactive replies.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "models": {
+          "where": "Hermes Agent packages and panel",
+          "limits": "Choose a package with enough tokens for scheduled work and interactive replies.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Hermes Agent packages and panel",
+          "limits": "Choose a package with enough tokens for scheduled work and interactive replies.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "schedules": {
+          "where": "Hermes Agent packages and panel",
+          "limits": "Choose a package with enough tokens for scheduled work and interactive replies.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "persistence": {
+          "where": "Hermes Agent packages and panel",
+          "limits": "Choose a package with enough tokens for scheduled work and interactive replies.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "zap-hosting",
+      "roadmap": []
+    },
+    {
+      "name": "OpenHosst",
+      "vendor": "OpenHosst",
+      "summary": "Review proposed changes to a Hermes server before applying them.",
+      "limit": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+      "sources": {
+        "product": "https://openhosst.com/hermes-agent-hosting"
+      },
+      "features": {
+        "hermes": [
+          "product",
+          "Use the server assistant to deploy Hermes as a service."
+        ],
+        "keys": [
+          "product",
+          "Configure a provider key for a compatible model endpoint."
+        ],
+        "ssh": [
+          "product",
+          "Connect directly to administer the Linux host."
+        ],
+        "channels": [
+          "product",
+          "Set up a Telegram bot with an allowlist."
+        ],
+        "restore": [
+          "product",
+          "Memory and skills are backed up nightly and before changes."
+        ],
+        "updates": [
+          "product",
+          "Inspect a proposed Hermes update and approve it after backup."
+        ]
+      },
+      "details": {
+        "hermes": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "ssh": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "updates": {
+          "where": "Hermes Agent hosting and maintenance",
+          "limits": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "openhosst",
+      "roadmap": []
+    },
+    {
+      "name": "Hostingsurge",
+      "vendor": "Hostingsurge",
+      "summary": "Keep a Hermes assistant in an isolated EU instance and pick up conversations days later.",
+      "limit": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+      "sources": {
+        "product": "https://hostingsurge.com/hermes-agent-hosting"
+      },
+      "features": {
+        "hermes": [
+          "product",
+          "Provision an isolated Hermes instance from the agent dashboard."
+        ],
+        "keys": [
+          "product",
+          "Connect a supported service such as OpenRouter for model requests."
+        ],
+        "channels": [
+          "product",
+          "Message Hermes through Telegram, Slack or Discord."
+        ],
+        "persistence": [
+          "product",
+          "Return to earlier work with persistent conversation memory."
+        ],
+        "restore": [
+          "product",
+          "Backups are included with the hosted instance."
+        ]
+      },
+      "details": {
+        "hermes": {
+          "where": "Dashboard → Hermes Agent",
+          "limits": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Dashboard → Hermes Agent",
+          "limits": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Dashboard → Hermes Agent",
+          "limits": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "persistence": {
+          "where": "Dashboard → Hermes Agent",
+          "limits": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "Dashboard → Hermes Agent",
+          "limits": "Provide a model key and budget separately for inference. Confirm backup scope with the host.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "hostingsurge",
+      "roadmap": []
+    },
+    {
+      "name": "CoreHost",
+      "vendor": "CoreHost",
+      "summary": "Use a Chromium browser inside an OpenClaw container for recurring web research.",
+      "limit": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+      "sources": {
+        "product": "https://corehost.io/apps/openclaw"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Deploy the published OpenClaw release on a managed instance."
+        ],
+        "keys": [
+          "product",
+          "Choose a provider and add its model key."
+        ],
+        "channels": [
+          "product",
+          "Connect a chat service such as Slack or Telegram."
+        ],
+        "browser": [
+          "product",
+          "Drive Chromium in the agent container."
+        ],
+        "restore": [
+          "product",
+          "Restore a daily backup from the hosting controls."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw application settings",
+          "limits": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "OpenClaw application settings",
+          "limits": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "OpenClaw application settings",
+          "limits": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "OpenClaw application settings",
+          "limits": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "OpenClaw application settings",
+          "limits": "Model usage is billed separately. Browser actions are confined to the hosted environment.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "corehost",
+      "roadmap": []
+    },
+    {
+      "name": "Nova",
+      "vendor": "Nova",
+      "summary": "Monitor a managed OpenClaw container and inspect memory, storage and scheduler status.",
+      "limit": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+      "sources": {
+        "product": "https://www.nova.host/openclaw-hosting"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Launch a tested OpenClaw release in its own container."
+        ],
+        "keys": [
+          "product",
+          "Provide a model key in the dashboard."
+        ],
+        "channels": [
+          "product",
+          "Set up Telegram, Discord or Slack with a bot token."
+        ],
+        "restore": [
+          "product",
+          "Use daily recovery points for the instance."
+        ],
+        "browser": [
+          "product",
+          "Enable Chromium automation on Pro."
+        ],
+        "persistence": [
+          "product",
+          "Storage survives approved updates and restarts."
+        ],
+        "capacity": [
+          "product",
+          "Review sampled memory and disk usage."
+        ],
+        "diagnostics": [
+          "product",
+          "Inspect restart history, readiness and scheduler diagnostics."
+        ],
+        "updates": [
+          "product",
+          "Install a runtime release after Nova approves it."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "restore": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "conditional",
+          "evidence": "public-documentation"
+        },
+        "persistence": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "capacity": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "diagnostics": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "updates": {
+          "where": "OpenClaw dashboard and plan comparison",
+          "limits": "Supply your own model key. Browser automation requires Pro and server administration stays with Nova.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "nova",
+      "roadmap": []
+    },
+    {
+      "name": "GoClaw",
+      "vendor": "GoClaw",
+      "summary": "Talk to a hosted OpenClaw assistant from a phone without managing model keys.",
+      "limit": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+      "sources": {
+        "product": "https://www.goclaw.app/openclaw-hosting"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Start a private bot with OpenClaw managed by the host."
+        ],
+        "models": [
+          "product",
+          "Use monthly credits for inference."
+        ],
+        "channels": [
+          "product",
+          "Link Telegram or WhatsApp in the dashboard."
+        ],
+        "android": [
+          "product",
+          "Message the assistant from the GoClaw Android app."
+        ],
+        "updates": [
+          "product",
+          "The service handles updates for the hosted assistant."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "GoClaw app and dashboard",
+          "limits": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "models": {
+          "where": "GoClaw app and dashboard",
+          "limits": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "GoClaw app and dashboard",
+          "limits": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "android": {
+          "where": "GoClaw app and dashboard",
+          "limits": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "updates": {
+          "where": "GoClaw app and dashboard",
+          "limits": "AI usage draws on plan credits. Check the allowance for frequent tasks.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "goclaw",
+      "roadmap": []
+    },
+    {
+      "name": "GetClaw",
+      "vendor": "GetClaw",
+      "summary": "Try OpenClaw with your own keys before moving to dedicated compute.",
+      "limit": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+      "sources": {
+        "product": "https://www.getclaw.me/"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Open a hosted OpenClaw workspace with a private runtime."
+        ],
+        "keys": [
+          "product",
+          "Start with your own model credentials."
+        ],
+        "models": [
+          "product",
+          "Pro includes credits for model calls."
+        ],
+        "terminal": [
+          "product",
+          "Inspect the hosted workspace through its terminal."
+        ],
+        "channels": [
+          "product",
+          "Pair Telegram, Discord or Slack."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "Hosted OpenClaw workspace and plans",
+          "limits": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Hosted OpenClaw workspace and plans",
+          "limits": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "models": {
+          "where": "Hosted OpenClaw workspace and plans",
+          "limits": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+          "reviewed": "2026-12-25",
+          "availability": "conditional",
+          "evidence": "public-documentation"
+        },
+        "terminal": {
+          "where": "Hosted OpenClaw workspace and plans",
+          "limits": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Hosted OpenClaw workspace and plans",
+          "limits": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "getclaw",
+      "roadmap": []
+    },
+    {
+      "name": "DeployCloud",
+      "vendor": "DeployCloud",
+      "summary": "Pair a Telegram bot with a hosted OpenClaw agent and choose who can message it.",
+      "limit": "Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.",
+      "sources": {
+        "product": "https://deploycloud.ai/index.html"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Deploy an OpenClaw instance from the dashboard."
+        ],
+        "keys": [
+          "product",
+          "Save credentials for a model in the dashboard catalog."
+        ],
+        "channels": [
+          "product",
+          "Connect Telegram and restrict replies to a specific user."
+        ],
+        "lifecycle": [
+          "product",
+          "Stop or restart the agent from the management dashboard."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "Dashboard → Settings",
+          "limits": "Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Dashboard → Settings",
+          "limits": "Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Dashboard → Settings",
+          "limits": "Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "lifecycle": {
+          "where": "Dashboard → Settings",
+          "limits": "Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "deploycloud",
+      "roadmap": []
+    },
+    {
+      "name": "Molted",
+      "vendor": "Molted",
+      "summary": "Sell hosted agents to your community through a portal with your name and domain.",
+      "limit": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+      "sources": {
+        "product": "https://www.molted.net/white-label-ai-agent-hosting"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Offer a managed OpenClaw deployment to members."
+        ],
+        "hermes": [
+          "product",
+          "Let a member choose Hermes as the hosted agent."
+        ],
+        "brand": [
+          "product",
+          "Customize the member experience with a logo, colors and account links."
+        ],
+        "domain": [
+          "product",
+          "Connect the hosting portal through a DNS record."
+        ],
+        "pricing": [
+          "product",
+          "Choose the amount members pay for their hosted agents."
+        ],
+        "browser": [
+          "product",
+          "Provide a cloud browser for agent work."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "hermes": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "brand": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "domain": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "pricing": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "White label hosting → Reseller setup",
+          "limits": "Model consumption and paid extras are separate. Check the instance costs before setting member rates.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "molted",
+      "roadmap": []
+    },
+    {
+      "name": "DeployClaw",
+      "vendor": "DeployClaw",
+      "summary": "Have OpenClaw managed on a server you provision yourself.",
+      "limit": "You supply infrastructure access and model credentials. Server cost is separate from the management subscription.",
+      "sources": {
+        "product": "https://deployclaw.com/pricing"
+      },
+      "features": {
+        "openclaw": [
+          "product",
+          "Have the service install and manage OpenClaw on your own host."
+        ],
+        "keys": [
+          "product",
+          "Supply credentials for a supported model service."
+        ],
+        "channels": [
+          "product",
+          "Connect team chat apps using their platform tokens."
+        ],
+        "browser": [
+          "product",
+          "Give a gateway access to browser controls for web workflows."
+        ]
+      },
+      "details": {
+        "openclaw": {
+          "where": "Deployment plans and FAQ",
+          "limits": "You supply infrastructure access and model credentials. Server cost is separate from the management subscription.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "keys": {
+          "where": "Deployment plans and FAQ",
+          "limits": "You supply infrastructure access and model credentials. Server cost is separate from the management subscription.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "channels": {
+          "where": "Deployment plans and FAQ",
+          "limits": "You supply infrastructure access and model credentials. Server cost is separate from the management subscription.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "browser": {
+          "where": "Deployment plans and FAQ",
+          "limits": "You supply infrastructure access and model credentials. Server cost is separate from the management subscription.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        }
+      },
+      "id": "deployclaw",
+      "roadmap": []
     }
   ],
   "schemaVersion": "1.1",
