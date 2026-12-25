@@ -1,6 +1,5 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {isDeepStrictEqual} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
 import {axisColors,camera,chart} from './docs/explorer/world.mjs'
@@ -183,7 +182,7 @@ test('guides and exact positions use the same camera across rotation',()=>{
     }
   }
 })
-test('each dashed guide ends on the matching axis at the selected score',()=>{
+test('each reading is marked on its axis at the selected score',()=>{
   const data=providers.map(p=>measure(p,initial.weights))
   for(const [yaw,pitch,zoom] of [[34,29,100],[-45,20,100],[93,-30,180],[0,0,65]]){
     const plot=chart({...initial,yaw,pitch,zoom},data,frame)
@@ -195,24 +194,44 @@ test('each dashed guide ends on the matching axis at the selected score',()=>{
     }
   }
 })
-test('guide paths change one 3D coordinate at a time through rotation and zoom',()=>{
+test('the same four corners define the selected height through rotation and zoom',()=>{
   const data=providers.map(p=>measure(p,initial.weights))
-  for(const [yaw,pitch,zoom] of [[34,29,100],[-45,20,100],[93,-30,180],[0,0,65],[180,70,100]]){
-    const {guides,project}=chart({...initial,yaw,pitch,zoom},data,frame)
+  for(const [yaw,pitch,zoom] of [[-118,-24,100],[34,29,100],[-45,20,100],[93,-30,180],[0,0,65],[180,70,100]]){
+    const {guides,project,origin}=chart({...initial,yaw,pitch,zoom},data,frame)
     for(const [x,y,z] of [[1,1,1],[.25,.7,.5],[1,1,4/7]]){
-      const {segments,marks,floor,side}=guides([x,y,z])
+      const {segments,marks,floor,footprint,level}=guides([x,y,z])
       const point=project([x,y,z])
       assert.deepEqual(floor,project([x,0,z]))
-      // Either face can carry the Y guide. The bend must preserve height.
-      assert(isDeepStrictEqual(side,project([x,y,0]))||isDeepStrictEqual(side,project([0,y,z])))
-      assert.deepEqual(segments.map(([a,b])=>[a,b]),[
-        [point,floor],[floor,marks[0]],[floor,marks[2]],[point,side],[side,marks[1]]
+      assert.deepEqual(footprint,[origin,marks[0],floor,marks[2]])
+      assert.deepEqual(level,[marks[1],project([x,y,0]),point,project([0,y,z])])
+      // All four verticals must be parallel to Y and show the same score.
+      for(let i=0;i<4;i++){
+        assert.equal(level[i][0],footprint[i][0])
+        assert(Math.abs(level[i][1]-footprint[i][1]-(marks[1][1]-origin[1]))<1e-8)
+      }
+      assert.deepEqual(segments,[
+        [point,floor,axisColors[1]],[floor,marks[0],axisColors[0]],[floor,marks[2],axisColors[2]]
       ])
-      assert.deepEqual(segments.slice(1).map(s=>s[2]),[axisColors[0],axisColors[2],axisColors[1],axisColors[1]])
     }
-    for(const vector of [[0,0,0],[1,0,0],[0,1,0],[0,0,1]])assert.deepEqual(guides(vector).segments,[])
-    for(const vector of [[1,0,1],[0,1,1],[1,1,0]])assert.equal(guides(vector).segments.length,2)
   }
+})
+test('zero scores collapse the box without drawing duplicate guides',()=>{
+  const data=providers.map(p=>measure(p,initial.weights))
+  const {guides,project}=chart(initial,data,frame)
+  for(const v of [[0,0,0],[1,0,0],[0,1,0],[0,0,1]]){
+    const {level,footprint,segments}=guides(v)
+    assert.deepEqual([level,footprint,segments],[[],[],[]])
+  }
+  for(const v of [[0,1,1],[1,1,0]]){
+    const {level,footprint,segments}=guides(v)
+    assert.deepEqual(level,[project([0,1,0]),project(v)])
+    assert.deepEqual(footprint,[])
+    assert.equal(segments.length,1)
+  }
+  const flat=guides([1,0,1])
+  assert.deepEqual(flat.level,[])
+  assert.equal(flat.footprint.length,4)
+  assert.equal(flat.segments.length,2)
 })
 test('faster setup, more team tools and more control all extend farther along their arrows',()=>{
   const hostWith=(low,high,listed)=>({

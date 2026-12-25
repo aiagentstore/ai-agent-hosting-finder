@@ -382,7 +382,7 @@ async function start(){
   $('#details').onclick=()=>details()
   $('#guide').onclick=()=>{
     dialog('Reading the map')
-    el('p','Follow the white drop to the grid, then the green and pink guides to X and Z. The blue guide stays at the same height as the selected point and leads to Y. Farther along X means faster setup, Y means more team tools and Z means more control. Use Priority match for an overall comparison based on your preferences. Select an axis above the map for the calculation.',body)
+    el('p','The shaded box runs from the origin to the selected point. Read setup time on X and control on Z along its base. Its height shows the number of team tools on Y. A zero score flattens the box along that axis. Farther along X means faster setup, Y means more team tools and Z means more control. Use Priority match for an overall comparison based on your preferences. Select an axis above the map for the calculation.',body)
     const descriptions=[
       'X measures the work you put into launching and connecting agents. Fewer minutes put a host closer to the arrowhead. The map uses the midpoint of each estimated range on a logarithmic scale. If every midpoint is equal, all hosts start at zero on X. Select your setup time to adjust the estimates.',
       'More team tools give you more ways to delegate work, review handoffs and approve actions. The score counts documented features across nine checks. Ease of use is untested. Agent counts are excluded.',

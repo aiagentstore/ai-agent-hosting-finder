@@ -138,23 +138,23 @@ export function chart(view,items,{left,right,top,bottom}){
     const f=Math.min(1,dx?((dx>0?right:left)-ox)/dx:1,dy?((dy>0?bottom:top)-oy)/dy:1)
     return [ox+dx*f,oy+dy*f]
   }
-  // Build right angles in model space. Projecting a screen-space perpendicular
-  // would shift the reading when the viewer rotates the camera.
+  // Keep the same corners through every rotation. Choosing just one path
+  // across the top face creates a hairpin that flips as the camera turns.
   function guides([x,y,z]){
     const point=project([x,y,z]),floor=project([x,0,z])
     const marks=[project([x,0,0]),project([0,y,0]),project([0,0,z])]
-    const segments=[]
-    // X and Z share the drop to the floor. Skip legs that retrace an axis.
-    if(y && (x||z))segments.push([point,floor,'#e1ebff'])
-    if(x && z){
+    const footprint=x&&z?[origin,marks[0],floor,marks[2]]:[]
+    const level=[],segments=[]
+    if(y && (x||z)){
+      segments.push([point,floor,axisColors[1]])
+      // One zero horizontal coordinate collapses the top face to an edge.
+      if(footprint.length)level.push(marks[1],project([x,y,0]),point,project([0,y,z]))
+      else level.push(marks[1],point)
+    }
+    if(footprint.length){
       segments.push([floor,marks[0],axisColors[0]],[floor,marks[2],axisColors[2]])
     }
-    // Keep the bend on the same side of the Y axis as the selected point.
-    const viaX=Math.abs(x*vectors[0][0])>=Math.abs(z*vectors[2][0])
-    const side=project(viaX?[x,y,0]:[0,y,z])
-    if(y && (viaX?z:x))segments.push([point,side,axisColors[1]])
-    if(y && (viaX?x:z))segments.push([side,marks[1],axisColors[1]])
-    return {marks,segments,floor,side}
+    return {marks,segments,floor,footprint,level}
   }
   return {normalize,project,guides,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
 }
@@ -164,6 +164,14 @@ function line(ctx,[x,y],[u,v],color,width=1){
 }
 function dot(ctx,[x,y],r,color){
   ctx.beginPath();ctx.arc(x,y,r,0,turn);ctx.fillStyle=color;ctx.fill()
+}
+function face(ctx,corners,fill,stroke){
+  if(!corners.length)return
+  ctx.beginPath()
+  for(const [x,y] of corners)ctx.lineTo(x,y)
+  ctx.closePath()
+  ctx.fillStyle=fill;ctx.fill()
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}
 }
 const badgeFont='650 11px system-ui'
 function badge(ctx,x,y,text,color,width){
@@ -247,7 +255,7 @@ export function world(canvas,onSelect,change){
       p.top=p.r+4;p.bottom=p.r+(p.label?29+14*p.item.quote.lines.length:5)
     }
     // Place small value labels at intermediate ticks without covering the ends.
-    const corners=guides?[...guides.marks,guides.floor,guides.side]:[]
+    const corners=guides?[...guides.marks,guides.floor]:[]
     guides?.marks.forEach(([x,y],i)=>{
       if(scores[i]===1||x<left||x>right||y<top||y>bottom)return
       const text=focus.item.values[i].replace(' of ','/')
@@ -272,14 +280,23 @@ export function world(canvas,onSelect,change){
       const [ax,ay]=projection.clip(p.anchor)
       const gap=compact?3:6
       function place(radius){
+        let fallback
         const fits=(x,y)=>placed.every(b=>Math.abs(x-b.x)>=p.half+b.half+gap||
           y+p.bottom+gap<=b.y-b.top||y-p.top-gap>=b.y+b.bottom)
         for(let i=0;i<420;i++){
           const distance=radius*Math.sqrt(i/420)
           const x=clamp(ax+Math.cos(i*2.4)*distance,left+p.half,right-p.half)
           const y=clamp(ay+Math.sin(i*2.4)*distance,top+p.top,bottom-p.bottom)
-          if(fits(x,y)){p.x=x;p.y=y;return true}
+          if(!fits(x,y))continue
+          // Prefer the side or top for the leader. On a tight screen retain
+          // the full price label even if the line has to pass behind it.
+          if(p.focus && p.label && ay-y>p.r && Math.abs(ax-x)*p.r<(ay-y)*p.half){
+            fallback??={x,y}
+            continue
+          }
+          p.x=x;p.y=y;return true
         }
+        if(fallback){Object.assign(p,fallback);return true}
         return false
       }
       if(!place((p.focus?.52:.34)*Math.min(width,height))){
@@ -309,6 +326,17 @@ export function world(canvas,onSelect,change){
       line(ctx,project([0,0,n]),project([1,0,n]),'#c6dcff30')
     }
     const active=targets.find(p=>p.focus)
+    const guides=projection.guidesForSelection
+    if(guides){
+      const {footprint,level}=guides
+      face(ctx,footprint,'#78cff517')
+      if(level.length===4){
+        face(ctx,level,'#87afff1e','#a8baff86')
+        for(const i of [1,3])line(ctx,footprint[i],level[i],'#a8baff65')
+      }else if(level.length===2){
+        line(ctx,level[0],level[1],'#a8baff86',1.2)
+      }
+    }
     ends.forEach((end,i)=>{
       const color=axisColors[i],dx=end[0]-origin[0],dy=end[1]-origin[1]
       const len=Math.hypot(dx,dy)
@@ -329,15 +357,18 @@ export function world(canvas,onSelect,change){
     dot(ctx,origin,5,'#93a9c5')
     dot(ctx,origin,3,'#09162a')
     if(active){
-      const {marks,segments,floor,side}=projection.guidesForSelection
-      for(const [a,b] of segments)line(ctx,a,b,'#061021b8',3.5)
-      ctx.setLineDash([5,4])
-      for(const [a,b,color] of segments)line(ctx,a,b,color,1.6)
-      ctx.setLineDash([])
-      if(active.vector.every(n=>n>0)){
-        dot(ctx,floor,2.8,'#e1ebff')
-        dot(ctx,side,2.8,axisColors[1])
+      const {marks,segments,floor}=guides
+      for(const [a,b,color] of segments){
+        // At an edge-on angle the floor guides lie directly on the axes.
+        // Fade those duplicate strokes while keeping the true ticks visible.
+        if(color!==axisColors[1])ctx.globalAlpha=clamp(Math.abs(view.pitch)/6,0,1)
+        line(ctx,a,b,'#061021b8',3.5)
+        ctx.setLineDash([5,4])
+        line(ctx,a,b,color,1.6)
+        ctx.setLineDash([])
+        ctx.globalAlpha=1
       }
+      if(active.vector.every(n=>n>0))dot(ctx,floor,3,axisColors[1])
       marks.forEach((mark,i)=>{
         if(active.vector[i]===0)return
         dot(ctx,mark,5,'#09162a')
@@ -365,6 +396,15 @@ export function world(canvas,onSelect,change){
       }
     }
     ctx.globalAlpha=1
+    if(active){
+      const anchor=projection.clip(active.anchor)
+      const dx=active.x-anchor[0],dy=active.y-anchor[1],length=Math.hypot(dx,dy)
+      if(length>active.r){
+        const edge=[active.x-dx*active.r/length,active.y-dy*active.r/length]
+        line(ctx,anchor,edge,'#08112698',3)
+        line(ctx,anchor,edge,'#ffffffcd',1.3)
+      }
+    }
     ctx.textAlign='center';ctx.textBaseline='middle'
     for(const p of ordered.sort((a,b)=>Number(a.focus||a.id===hover)-Number(b.focus||b.id===hover))){
       const over=p.id===hover
@@ -381,27 +421,26 @@ export function world(canvas,onSelect,change){
         ctx.fillStyle='#061522ee';ctx.strokeStyle=color+'b0'
         ctx.beginPath();ctx.roundRect(tx-len/2,ty-12,len,25,8);ctx.fill();ctx.stroke()
       }
-      ctx.shadowColor='#030611';ctx.shadowBlur=5
+      // A dark outline separates small text from the guides behind it.
+      ctx.save()
+      ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#050e20d9'
+      ctx.strokeText(name,tx,ty+1)
       ctx.fillStyle=focus||over?'white':'#e0e7f6';ctx.fillText(name,tx,ty+1)
-      if(p.short)continue
+      if(p.short){ctx.restore();continue}
       const price=p.item.quote
       ctx.font='550 11px system-ui'
       ctx.fillStyle=p.item.over?'#ffb998':focus?'#84ffe3':'#c6def2'
       const limit=Math.max(100,p.half*2-4)
       price.lines.forEach((text,i)=>{
-        ctx.fillText((i===0&&p.item.over?'↑ ':'')+text,tx,ty+20+14*i,limit)
+        const label=(i===0&&p.item.over?'↑ ':'')+text
+        ctx.strokeText(label,tx,ty+20+14*i,limit)
+        ctx.fillText(label,tx,ty+20+14*i,limit)
       })
-      ctx.shadowBlur=0
+      ctx.restore()
     }
     drawTags()
     if(active){
       const anchor=projection.clip(active.anchor)
-      const dx=active.x-anchor[0],dy=active.y-anchor[1],length=Math.hypot(dx,dy)
-      if(length>active.r){
-        const edge=[active.x-dx*active.r/length,active.y-dy*active.r/length]
-        line(ctx,anchor,edge,'#08112698',3)
-        line(ctx,anchor,edge,'#ffffffcd',1.3)
-      }
       if(Math.hypot(anchor[0]-active.anchor[0],anchor[1]-active.anchor[1])<.01){
         dot(ctx,anchor,5.5,'#081126')
         dot(ctx,anchor,3.5,'#fff')
