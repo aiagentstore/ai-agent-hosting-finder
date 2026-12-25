@@ -10,7 +10,7 @@ export const priorities = [
   ['Business operations', ['workspace','tasks','approvals','business','billing']]
 ]
 // Coordinates stay fixed when the viewer changes personal priorities.
-export const axes = ['Launch & scaling time','Team orchestration','Control & flexibility']
+export const axes = ['Launch & scaling time','Team management','Control & flexibility']
 export const duties = [
   'Launch · Arrange your own server',
   'Launch · Connect a separate model account',
@@ -97,7 +97,7 @@ export function position(p,view=initial){
   const records=[dimension(p,teamChecks),dimension(p,controlChecks)]
   const counts=records.map(list=>list.filter(q=>q.status==='listed').length)
   // Log scale keeps both a short setup and a multi-hour build readable.
-  const x=Math.min(100,Math.log2(1+(low+high)/20)*20)
+  const x=Math.max(0,100-Math.log2(1+(low+high)/20)*20)
   const coordinates=[x,...records.map((list,i)=>Math.round(100*counts[i]/list.length))]
   const values=[minutes(low,high),...records.map((list,i)=>counts[i]+' of '+list.length)]
   return {coordinates,values,steps,records,timing}

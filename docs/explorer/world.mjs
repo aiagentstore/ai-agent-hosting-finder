@@ -113,8 +113,10 @@ export function chart(view,items,{left,right,top,bottom}){
   const times=items.map(d=>(d.timing.low+d.timing.high)/2)
   const low=Math.min(...times),high=Math.max(...times)
   const log=t=>Math.log2(1+t/10)
+  // Shorter estimates extend farther along X. Equal estimates share the origin.
+  const slowest=log(high),spanX=slowest-log(low)
   const normalize=d=>[
-    low===high?0:(log((d.timing.low+d.timing.high)/2)-log(low))/(log(high)-log(low)),
+    spanX===0?0:(slowest-log((d.timing.low+d.timing.high)/2))/spanX,
     ...d.records.map(list=>list.filter(r=>r.status==='listed').length/list.length)
   ]
   const vectors=basis.map(v=>camera(v,view.yaw,view.pitch))
@@ -145,8 +147,9 @@ function line(ctx,[x,y],[u,v],color,width=1){
 function dot(ctx,[x,y],r,color){
   ctx.beginPath();ctx.arc(x,y,r,0,turn);ctx.fillStyle=color;ctx.fill()
 }
+const badgeFont='650 11px system-ui'
 function badge(ctx,x,y,text,color,width){
-  ctx.font='650 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font=badgeFont;ctx.textAlign='center';ctx.textBaseline='middle'
   ctx.beginPath();ctx.roundRect(x-width/2,y-11,width,22,7)
   ctx.fillStyle='#061322f5';ctx.fill()
   ctx.strokeStyle=color+'ad';ctx.lineWidth=1;ctx.stroke()
@@ -191,16 +194,17 @@ export function world(canvas,onSelect,change){
     projection=chart(view,points.map(p=>p.item),{left:left+margin,right:right-margin,top:top+20,bottom:bottom-26})
     projection.bounds={left,right,top,bottom}
     const {origin,ends,normalize,project,high,low}=projection
-    const labels=[low===high?'Same time':'More time','Team tools','Control']
+    const labels=[low===high?'Same setup time':'Faster setup','More team tools','More control']
     // Reserve room for the arrowheads and captions, including edge-on views.
     const reserved=[]
+    ctx.font=badgeFont
     ends.forEach(([x,y],i)=>{
       const dx=x-origin[0],dy=y-origin[1],length=Math.hypot(dx,dy)
-      const half=phone?31:41
-      const tag={x:clamp(x,left+half,right-half),y:clamp(y,top+12,bottom-12),half,top:14,bottom:14,
-        text:phone?['X · Time','Y · Team','Z · Control'][i]:'XYZ'[i]+' · '+labels[i],i}
+      const text='XYZ'[i]+' · '+labels[i]
+      const half=Math.ceil(ctx.measureText(text).width/2)+8
+      const tag={x:clamp(x,left+half,right-half),y:clamp(y,top+12,bottom-12),half,top:14,bottom:14,text,i}
       if(length<36)tag.y=clamp(origin[1]+31,top+12,bottom-12)
-      for(let j=0;j<4&&reserved.some(q=>Math.abs(q.x-tag.x)<half*2+4&&Math.abs(q.y-tag.y)<28);j++){
+      for(let j=0;j<4&&reserved.some(q=>Math.abs(q.x-tag.x)<q.half+half+4&&Math.abs(q.y-tag.y)<28);j++){
         tag.y+=y<(top+bottom)/2?29:-29
       }
       reserved.push(tag)

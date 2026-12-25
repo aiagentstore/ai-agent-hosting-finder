@@ -54,11 +54,11 @@ Select a slider name to check the sources and calculation for that host.
 
 | Axis | How to read it |
 | --- | --- |
-| Launch & scaling time | Fast → time-consuming. The chart estimates the effort to launch, configure roles and connect them. Select the time estimate to change assumptions and include a capacity upgrade. |
-| Team orchestration | Nine checks cover delegation, manager coordination, agent communication, shared tasks, blockers, approvals, suggestions, independent oversight and daily conversation summaries. Launching more standalone agents earns no points. |
+| Launch & scaling time | The chart estimates how much time you spend launching agents, configuring roles and testing connections. Lower estimates mean less setup work. Agent runtime is excluded. Select the time estimate to change assumptions and include a capacity upgrade. |
+| Team management | Nine checks cover delegation, manager coordination, agent communication, shared tasks, blockers, approvals, suggestions, independent oversight and daily conversation summaries. Launching more standalone agents earns no points. |
 | Control & flexibility | Seven checks cover shell access, model keys, runtime choice, lifecycle controls, Docker, file management and local models. Optional control does not increase estimated effort. |
 
-Follow each colored arrow from the shared origin. X points toward longer setup, Y toward more ways to coordinate work and Z toward more server and model options. Select a heading above the map to inspect the calculation for the selected host. The setup axis spans the shortest to longest estimated midpoint on a logarithmic scale. Unknown capabilities may still be supported.
+Follow each colored arrow from the shared origin. X points toward faster setup, Y toward more team tools and Z toward more control over your server and models. Read each axis separately. Use Priority match to compare hosts against your preferences. Select a heading above the map to inspect the calculation for the selected host. The setup axis runs from the longest estimated midpoint at the origin to the shortest at the arrowhead on a logarithmic scale. Unknown capabilities may still be supported.
 
 Planet size reflects your weighted feature match. Selection enlarges one planet. Nearby planets move apart to keep labels legible. The white dot and dashed guides show the selected host’s actual position. Choose **Exact points** to remove spacing. A number counts hosts at the same coordinates. Select it repeatedly to cycle through them. Shared links preserve this view and load the latest catalog.
 

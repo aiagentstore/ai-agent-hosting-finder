@@ -182,11 +182,26 @@ test('guides and exact positions use the same camera across rotation',()=>{
     }
   }
 })
+test('faster setup, more team tools and more control all extend farther along their arrows',()=>{
+  const hostWith=(low,high,listed)=>({
+    timing:{low,high},
+    records:[teamChecks,controlChecks].map(checks=>checks.map((_,i)=>({status:i<listed?'listed':'unknown'})))
+  })
+  const data=[hostWith(60,90,0),hostWith(5,45,2),hostWith(10,10,9)]
+  const {normalize}=chart(initial,data,frame)
+  const [slow,mid,fast]=data.map(normalize)
+  assert.deepEqual(slow,[0,0,0])
+  assert.deepEqual(fast,[1,1,1])
+  assert(mid.every(n=>n>0&&n<1))
+  assert.deepEqual(normalize(hostWith(25,25,2)),mid)
+  const host=providers[0]
+  assert(position(host,{...initial,roles:1}).coordinates[0]>position(host,initial).coordinates[0])
+})
 test('equal setup time, ties and changes in priorities preserve exact positions',()=>{
   const data=providers.map(p=>measure(p,initial.weights))
   const {normalize}=chart(initial,data,frame)
   const point=id=>normalize(data.find(item=>item.p.id===id))
-  assert.deepEqual(point('ai-agent-teams'),[0,1,4/7])
+  assert.deepEqual(point('ai-agent-teams'),[1,1,4/7])
   assert.deepEqual(point('nova'),point('molted'))
   assert.deepEqual(point('nova'),normalize(measure(host('nova'),presets.Agency)))
   const tied=data.map(item=>({...item,timing:{low:0,high:0}}))

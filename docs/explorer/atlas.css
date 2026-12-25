@@ -276,7 +276,8 @@ dialog .trendLabels{max-width:390px;margin:auto;font-size:13px}
   #hint{font-size:11px;white-space:normal;max-width:210px}
 }
 @media(max-width:680px){
-  #axisKey button{font-size:11px;gap:1px}
+  #axisKey{grid-template-columns:34% 39% 27%}
+  #axisKey button{font-size:11px;gap:1px;grid-row:span 3;grid-template-rows:subgrid;align-items:center}
   #axisKey span{font-size:10px}
   #axisKey strong{font-size:11px}
   #hint{display:block;font-size:10px;max-width:none}

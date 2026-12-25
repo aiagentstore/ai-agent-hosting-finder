@@ -149,7 +149,7 @@ async function start(){
       axis.onclick=()=>terms(i)
       const btn=el('button','',$('#metrics'))
       btn.style.setProperty('--tone',accents[i])
-      el('span',i===0?'Est. launch + scale':name,btn)
+      el('span',i===0?'Est. setup time':name,btn)
       el('strong',values[i]+' ›',btn)
       btn.onclick=()=>terms(i)
     })
@@ -196,7 +196,7 @@ async function start(){
     dialog(i===3?'Monthly base price':axes[i])
     el('h3',i===3?p.name:p.name+' · '+(i===0?'Estimated ':'')+values[i],body)
     if(i===0){
-      el('p','Fast → time-consuming. This is a planning scenario, not a timed test. It assumes the selected workflow is possible. Check runtime, plan and connection support before purchasing.',body)
+      el('p','This estimates how much time you spend launching agents, configuring roles and testing connections. Lower estimates mean less work for you. These estimates assume the host supports your workflow and exclude agent runtime. Check runtime, plan and connection support before purchasing.',body)
       const team=el('div','',body);team.className='pairTeam'
       const size=el('select','',team);size.setAttribute('aria-label','Team size')
       for(let n=1;n<=12;n++){
@@ -379,10 +379,10 @@ async function start(){
   $('#details').onclick=()=>details()
   $('#guide').onclick=()=>{
     dialog('Reading the map')
-    el('p','Follow each arrow from the common origin. X points toward longer setup, Y toward more team tools and Z toward more control. The colored guides trace the selected host’s scores. Select an axis above the map for the calculation.',body)
+    el('p','Follow the colored guides along each arrow. Farther along X means faster setup, Y means more team tools and Z means more control. Use Priority match for an overall comparison based on your preferences. Select an axis above the map for the calculation.',body)
     const descriptions=[
-      'Fast → time-consuming. Compare the estimated time to launch and connect your team. Edit minutes and capacity assumptions in the time chart. The map runs from the shortest to the longest estimated midpoint on a logarithmic scale. If all estimates tie, every host starts at the same end. These are scenarios, not measurements.',
-      'Independent work → coordinated work. Nine checks include delegation, handoffs, human decisions and oversight. Agent counts are excluded.',
+      'X measures the work you put into launching and connecting agents. Fewer minutes put a host closer to the arrowhead. The map uses the midpoint of each estimated range on a logarithmic scale. If every midpoint is equal, all hosts start at zero on X. Select your setup time to adjust the estimates.',
+      'More team tools give you more ways to delegate work, review handoffs and approve actions. The score counts documented features across nine checks. Ease of use is untested. Agent counts are excluded.',
       'Fewer documented options → more options. Seven checks cover shell access, keys, runtimes, lifecycle controls, Docker, files and local models.'
     ]
     axes.forEach((axis,i)=>{
@@ -520,7 +520,7 @@ function download({p,coverage,values},state){
   ctx.fillText(priorityLabels.slice(0,4).join('   ·   '),55,h+125,1490)
   ctx.fillText(priorityLabels.slice(4).join('   ·   '),55,h+165,1490)
   ctx.fillStyle='#a1adc3';ctx.font='21px system-ui'
-  ctx.fillText(state.roles+' roles · '+(state.mesh?'All pairs':'One lead')+' · Estimated setup '+values[0]+' · Team orchestration '+values[1]+' · Control '+values[2],55,h+212,1490)
+  ctx.fillText(state.roles+' roles · '+(state.mesh?'All pairs':'One lead')+' · Estimated setup '+values[0]+' · Team management '+values[1]+' · Control '+values[2],55,h+212,1490)
   ctx.fillText(location.host+location.pathname+link(state),55,h+259,1490)
   const a=document.createElement('a')
   a.href=c.toDataURL();a.download='agent-atlas-'+p.id+'.png';a.click()
