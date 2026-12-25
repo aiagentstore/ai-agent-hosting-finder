@@ -1,8 +1,8 @@
 # AI Agent Hosting Finder
 
-**[Launch Agent Atlas in 3D →](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)** · [Developer view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=hostinger-managed-apps&w=7,1,10,8,0,3) · [Agency view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=xcloud-white-label&w=4,3,2,6,10,8) · [Voice-first team](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=4,10,0,1,0,1)
+**[Launch Agent Atlas in 3D →](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)** · [Developer view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=hostinger-managed-apps&w=7,1,10,8,0,3,2,1) · [Agency view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=xcloud-white-label&w=4,3,2,6,10,8,4,9) · [Voice-first team](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=4,10,0,1,0,1,7,4)
 
-[![Agent Atlas showing AI Agent Teams and other hosting platforms as planets, with six adjustable priorities](docs/explorer/preview.png)](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)
+[![Agent Atlas showing AI Agent Teams and other hosting platforms as planets, with eight adjustable priorities](docs/explorer/preview.png)](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)
 
 Drag to orbit the map. Move a slider to see which hosts document what matters to you. Select a planet to inspect its evidence and limits, or choose **List** for a keyboard-friendly comparison. On a phone, tap **Priorities** to bring the sliders up. **Share view** copies a link or embed code and lets you download a map image.
 
@@ -38,9 +38,15 @@ Choose your requirements and share the resulting shortlist. Each match shows the
 
 [AI Agent Store](https://aiagentstore.ai/) maintains this project and sells AI Agent Teams. Our own product has more detailed coverage in this catalog. We welcome evidence for every provider.
 
-**Agent Atlas** uses 30 questions grouped into six sliders. Each slider weights five questions from 0 to 10. A listed match earns that weight. A zero skips those questions. Documented coverage divides earned points by all active question weights. Unknown and conditional answers earn no points and appear separately. Cost control measures billing choices such as bringing your own key, not the price of a plan.
+**Agent Atlas** uses 40 questions grouped into eight sliders. Each slider weights five questions from 0 to 10. A listed match earns that weight. A zero skips those questions. Documented coverage divides earned points by all active question weights. Unknown, conditional and planned features earn no points and appear separately. Cost control measures billing choices such as bringing your own key, not the price of a plan.
 
-Each pair of sliders sets a coordinate for agent capabilities, infrastructure or business tools. Planet size reflects active listed matches, with perspective and enlargement for selection. Nearby planets are spaced apart to keep them selectable. **Explore evidence** shows the exact coordinates and the full provider profile. Shared views load the latest catalog, so coverage can change as new evidence arrives.
+Select a slider name to check the sources and calculation for that host.
+
+- **[Mobile access](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=0,0,0,0,0,0,10,0)** counts phone browser access, phone-specific web layout, Android, iOS and messaging integrations separately. For example, [ClawHosters](https://clawhosters.com/docs/web-widget) documents phone browser support and describes a desktop-oriented layout. App availability does not establish usability.
+- **[Business operations](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=0,0,0,0,0,0,0,10)** covers inviting collaborators, shared tasks, action approvals, customer flows and billing administration. Check compliance and purchasing requirements separately.
+- **Recovery & maintenance** covers backups, managed updates, diagnostics, persistent state and runtime rollback. These features cannot establish uptime or recovery speed.
+
+Each color groups sliders along one axis for agent capabilities, infrastructure or business tools. Coordinates show weighted points as a percentage of the maximum at full weight on each axis. Planet size reflects active listed matches, with perspective and enlargement for selection. Nearby planets are spaced apart to keep them selectable. **Explore evidence** shows the exact coordinates and the full provider profile. Shared views load the latest catalog, so coverage can change as new evidence arrives.
 
 **The text finder** includes the entire feature catalog. Each selected requirement counts once. Providers with more matches appear first. Ties favor results without conditional requirements, then alphabetical order. A conditional result needs an eligibility check. Roadmap items never count. An unknown means we have not confirmed support. A match across several features may involve different plans or separate purchases. For example, a host offering both runtime choices might require two subscriptions to operate them simultaneously.
 

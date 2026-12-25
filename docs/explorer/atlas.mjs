@@ -1,4 +1,4 @@
-import {priorities,axes,initial,presets,measure,link,readView} from './model.mjs'
+import {priorities,axes,axisOf,statusOf,initial,presets,measure,link,readView} from './model.mjs'
 import {world} from './world.mjs'
 
 const $=s=>document.querySelector(s)
@@ -31,7 +31,17 @@ function dialog(title){
   modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-const accents=['#62edd6','#62edd6','#97adff','#97adff','#ef9dcd','#ef9dcd']
+const accents=['#62edd6','#97adff','#ef9dcd']
+const explanations=[
+  'Hosted runtimes, recurring work and web automation. Check whether the selected tools can run together.',
+  'Spoken replies, voice conversations, briefings and coordination across agents.',
+  'Ways to inspect, customize or operate the server.',
+  'Recovery tools and maintenance features. These checks do not measure outages, uptime or recovery speed.',
+  'Tools for selling a branded service to clients.',
+  'Billing options and usage controls. This score does not compare subscription prices.',
+  'Phone browser support and a layout built for small screens count separately. Messaging apps count once, independently of the provider’s Android and iOS apps. These checks do not measure usability.',
+  'Tools for a team to assign work, review actions, track customers and administer billing. Check your own compliance and purchasing requirements separately.'
+]
 async function start(){
   const response=await fetch('../providers.json')
   if(!response.ok)throw Error('catalog unavailable')
@@ -43,14 +53,22 @@ async function start(){
     render()
   })
   const inputs=priorities.map(([name],i)=>{
-    const label=el('label','',$('#sliders'))
-    label.style.setProperty('--tone',accents[i])
-    el('span',name,label)
-    const value=el('output','',label),input=el('input','',label)
+    const row=el('div','',$('#sliders'))
+    row.style.setProperty('--tone',accents[axisOf[i]])
+    const info=el('button',name,row)
+    info.append($('#guide svg').cloneNode(true))
+    info.setAttribute('aria-label','How '+name+' is scored')
+    info.onclick=()=>explain(i)
+    const value=el('output','',row),input=el('input','',row)
+    input.id='weight-'+i;value.htmlFor.add(input.id)
     input.type='range';input.min=0;input.max=10;input.setAttribute('aria-label',name)
     input.oninput=()=>{state.weights[i]=Number(input.value);render()}
-    return {value,input}
+    return {value,input,row}
   })
+  // Keep keyboard focus order consistent with the visible axis groups.
+  axes.forEach((_,axis)=>inputs.forEach(({row},i)=>{
+    if(axisOf[i]===axis)$('#sliders').append(row)
+  }))
   const preset=$('#preset')
   for(const name of Object.keys(presets))el('option',name,preset)
   el('option','Custom',preset).disabled=true
@@ -73,7 +91,7 @@ async function start(){
   function render(snap=false){
     data=providers.map(p=>measure(p,state.weights))
     selected=data.find(d=>d.p.id===state.host)
-    const {p,coverage,matches,conditional,unknown}=selected
+    const {p,coverage,matches,conditional,unknown,planned}=selected
     document.title=p.name+' · Agent Atlas'
     if(location.hash!==link(state))history.replaceState(null,'',link(state))
     preset.value=Object.keys(presets).find(k=>String(presets[k])===String(state.weights))||'Custom'
@@ -96,7 +114,11 @@ async function start(){
     el('strong',coverage===null?'—':coverage+'%',heading)
     const track=el('div','',$('#coverage')); track.className='track'
     el('div','',track).style.width=(coverage||0)+'%'
-    el('small',coverage===null?'Choose a priority to compare':matches.length+' listed · '+conditional.length+' conditional · '+unknown.length+' unknown',$('#coverage'))
+    const counts=[matches.length+' listed']
+    if(conditional.length)counts.push(conditional.length+' conditional')
+    if(unknown.length)counts.push(unknown.length+' unknown')
+    if(planned.length)counts.push(planned.length+' planned')
+    el('small',coverage===null?'Choose a priority to compare':counts.join(' · '),$('#coverage'))
     $('#examples').replaceChildren()
     const samples=own?['daily-news','voice','brand']:matches.slice(0,3)
     for(const id of samples){
@@ -116,12 +138,37 @@ async function start(){
       }
     }else scene.update(state,data,snap)
   }
+  function explain(i){
+    const [name,ids]=priorities[i], {p}=selected
+    dialog(name)
+    el('p',explanations[i],body)
+    const w=state.weights[i],count=ids.filter(id=>statusOf(p,id)==='listed').length
+    el('h3',p.name+' · '+count+' of '+ids.length+' listed',body)
+    el('p',w?count+' × '+w+' weight = '+count*w+' of '+ids.length*w+' points. Only listed features earn points.':'This slider is off. These questions are excluded from coverage.',body)
+    for(const id of ids){
+      const status=statusOf(p,id)
+      const row=el('div','',body)
+      row.className='question'
+      el('strong',labels[id],row)
+      el('span',{listed:'Listed',conditional:'Conditional',planned:'Coming soon',unknown:'Unknown'}[status],row).className=status
+      if(p.features[id]){
+        const [ref,note]=p.features[id]
+        el('p',note,row)
+        const d=p.details[id]
+        el('p',d.limits,row)
+        const source=el('a',(d.evidence==='maintainer-review'?'UI review · related page':'Provider documentation')+' · '+d.reviewed+' ↗',row)
+        source.href=p.sources[ref];source.target='_blank';source.rel='noopener'
+      }else if(status==='planned')el('p',p.roadmap.find(r=>r.id===id).note,row)
+    }
+    el('p','Unknown means we have not verified support. AI Agent Store covers its own platform in greater detail.',body)
+  }
   function details(id){
     const {p,coordinates,unknown,conditional}=selected
     dialog(p.name)
     el('p',p.limit,body)
     el('h3','Your map coordinates',body)
     axes.forEach((name,i)=>el('p',name+' · '+coordinates[i]+' / 100',body))
+    if(selected.planned.length)el('p','Coming soon · '+selected.planned.map(k=>labels[k]).join(', '),body)
     if(conditional.length)el('p','Conditional · '+conditional.map(k=>labels[k]).join(', '),body)
     if(unknown.length)el('p','Unknown · '+unknown.map(k=>labels[k]).join(', '),body)
     el('h3','All documented features',body)
@@ -145,11 +192,11 @@ async function start(){
   $('#guide').onclick=()=>{
     dialog('Reading the map')
     el('p','Each slider weights five questions from 0 to 10. Zero skips them. Each listed match earns that weight. Coverage divides earned points by all active weights across the questions.',body)
-    el('p','Conditional and unknown features earn no points. Unknown means unverified. Plans and eligibility vary. Coverage measures documentation, not performance or price.',body)
-    el('p','Each pair of sliders forms one axis. Planets grow with active listed matches. Perspective, selection rings and spacing for overlapping labels also affect the view. Choose List to compare exact percentages.',body)
+    el('p','Conditional, planned and unknown features earn no points. Unknown means unverified. Plans and eligibility vary. Coverage measures documentation, not performance or price.',body)
+    el('p','Select a slider name to inspect its evidence. Each color groups an axis. Axis values are weighted points as a percentage of the maximum with all its sliders at 10. Planets grow with active listed matches. Perspective, selection rings and spacing for overlapping labels also affect the view. Choose List to compare exact percentages.',body)
     axes.forEach((axis,i)=>{
-      el('h3','XYZ'[i]+' · '+axis,body).style.color=accents[i*2]
-      for(const [name,ids] of priorities.slice(i*2,i*2+2)){
+      el('h3','XYZ'[i]+' · '+axis,body).style.color=accents[i]
+      for(const [name,ids] of priorities.filter((_,k)=>axisOf[k]===i)){
         el('strong',name,body);el('p',ids.map(id=>labels[id]).join(' · '),body)
       }
     })
@@ -200,16 +247,18 @@ function download({p,coverage},state){
   const c=document.createElement('canvas'),s=$('#space'),ctx=c.getContext('2d')
   c.width=1600
   const h=Math.round(c.width*s.height/s.width)
-  c.height=h+240
+  c.height=h+270
   ctx.fillStyle='#070e1e';ctx.fillRect(0,0,c.width,c.height)
   ctx.drawImage(s,0,0,c.width,h)
   ctx.fillStyle='#7bf4db';ctx.font='600 42px system-ui'
   ctx.fillText('Agent Atlas   /   '+p.name,55,h+66)
   ctx.fillStyle='white';ctx.font='26px system-ui'
   ctx.fillText(coverage===null?'No active priorities':coverage+'% documented coverage',1160,h+63)
-  ctx.fillText(priorities.map(([name],i)=>name+' '+state.weights[i]).join('   ·   '),55,h+130,1490)
+  const values=priorities.map(([name],i)=>name+' '+state.weights[i])
+  ctx.fillText(values.slice(0,4).join('   ·   '),55,h+125,1490)
+  ctx.fillText(values.slice(4).join('   ·   '),55,h+165,1490)
   ctx.fillStyle='#a1adc3';ctx.font='21px system-ui'
-  ctx.fillText(location.host+location.pathname+link(state),55,h+193,1490)
+  ctx.fillText(location.host+location.pathname+link(state),55,h+225,1490)
   const a=document.createElement('a')
   a.href=c.toDataURL();a.download='agent-atlas-'+p.id+'.png';a.click()
 }

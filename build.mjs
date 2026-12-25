@@ -56,7 +56,7 @@ ${Object.entries(groups).map(([group,items],i) =>
 <p class="hint">Unknown means we could not confirm support. Conditional features require extra checks. AI Agent Store maintains this comparison and covers its own product in more detail.</p>
 <noscript>All profiles are available below. Enable JavaScript to filter them.</noscript>
 <div id="cards">
-${providers.map(p => `<article><div class="row"><h3>${escape(p.name)}</h3><span class="score"></span></div>
+${providers.map(p => `<article data-planned="${p.roadmap.map(item=>item.id).join(',')}"><div class="row"><h3>${escape(p.name)}</h3><span class="score"></span></div>
 ${p.name!==p.vendor?`<small>BY ${escape(p.vendor.toUpperCase())}</small>`:''}
 <p>${escape(p.summary)}</p><p class="limit">${escape(p.limit)}</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -75,7 +75,7 @@ for (const [group, items] of Object.entries(groups)) {
   matrix.push('', '## ' + group, '', '| Capability | ' + providers.map(p => p.name).join(' | ') + ' |',
     '|---|' + '---|'.repeat(providers.length))
   for (const [key,label] of Object.entries(items)) {
-    const cells = providers.map(p => Object.hasOwn(p.features,key) ? `[${state(p.details[key])}](${p.sources[p.features[key][0]]})` : '—')
+    const cells = providers.map(p => Object.hasOwn(p.features,key) ? `[${state(p.details[key])}](${p.sources[p.features[key][0]]})` : p.roadmap.some(item=>item.id===key) ? 'Coming soon' : '—')
     matrix.push(`| ${label} | ${cells.join(' | ')} |`)
   }
 }

@@ -40,7 +40,10 @@ Reviewed 2026-12-25 by AI Agent Store, which makes AI Agent Teams. Each listing 
 
 | Capability | AI Agent Teams | ClawHosters | Hostinger Managed Apps | xCloud White Label | Cloudways | BearHost | OneClickClaw | WPMU DEV | hosting.com | Hermify | ZAP-Hosting | OpenHosst | Hostingsurge | CoreHost | Nova | GoClaw | GetClaw | DeployCloud | Molted | DeployClaw |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Phone browser access | [Listed](https://aiagentstore.ai/agent-teams/business/features) | [Listed](https://clawhosters.com/docs/web-widget) | — | — | — | — | — | — | — | — | — | — | — | [Listed](https://corehost.io/apps/openclaw) | — | — | — | — | — | — |
+| Phone-specific web layout | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Android app | [Listed](https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | [Listed](https://www.goclaw.app/openclaw-hosting) | — | — | — | — |
+| iOS app | Coming soon | — | — | — | — | — | — | — | — | — | — | — | — | — | — | [Listed](https://www.goclaw.app/openclaw-hosting) | — | — | — | — |
 | QR sign-in and workspace codes | [Listed](https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Android notification controls | [Listed](https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Manager calls with the screen locked | [Conditional](https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -69,9 +72,9 @@ Reviewed 2026-12-25 by AI Agent Store, which makes AI Agent Teams. Each listing 
 | Two-way authority settings | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Daily agent profiles and comparison | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Manager assessments and owner corrections | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Shared tasks and handoffs | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Shared tasks and handoffs | [Listed](https://aiagentstore.ai/agent-teams/business/features) | [Conditional](https://clawhosters.com/docs/team-collaboration) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Native coordination tools | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Invite human collaborators | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Invite human collaborators | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | [Listed](https://deployclaw.com/pricing) |
 | Invitation and membership history | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Private oversight reports | [Listed](https://aiagentstore.ai/agent-teams/business) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Separate Observer permissions and PIN | [Listed](https://aiagentstore.ai/white-label-agent-teams/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -149,7 +152,7 @@ Reviewed 2026-12-25 by AI Agent Store, which makes AI Agent Teams. Each listing 
 | Local Codex and Claude Code connectors | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Reporting instruction updates | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Scoped AI inspection and management | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Review and approve specific actions | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Review and approve specific actions | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | [Listed](https://openhosst.com/hermes-agent-hosting) | — | — | — | — | — | — | — | — |
 | Muse connector | [Conditional](https://aiagentstore.ai/agent-teams/muse) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | External usage trends | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
@@ -199,7 +202,7 @@ Reviewed 2026-12-25 by AI Agent Store, which makes AI Agent Teams. Each listing 
 | Weekly usage and pause controls | [Listed](https://aiagentstore.ai/agent-teams/model-access) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Usage reminders and reset countdown | [Listed](https://aiagentstore.ai/agent-teams/model-access) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Automatic top-ups and monthly caps | [Listed](https://aiagentstore.ai/white-label-agent-teams/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Invoices and renewal management | [Listed](https://aiagentstore.ai/agent-teams/business/features) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Invoices and renewal management | [Listed](https://aiagentstore.ai/agent-teams/business/features) | [Listed](https://clawhosters.com/docs/billing-overview) | [Listed](https://www.hostinger.com/support/4469042-how-to-use-the-billing-section-in-hostinger/) | — | [Listed](https://support.cloudways.com/en/articles/5116158-guide-to-billing-at-cloudways) | — | — | — | — | — | [Listed](https://zap-hosting.com/en/help/articles/overview-zap-hosting-web-interface) | — | — | — | — | — | — | — | — | — |
 
 ## Reselling
 

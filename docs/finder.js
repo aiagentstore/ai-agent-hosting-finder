@@ -36,7 +36,13 @@ function render() {
     score.textContent = total ? (total - missing.length) + ' / ' + total + (conditional.length ? ' · check eligibility' : ' covered') : ''
     score.classList.toggle('full',total > 0 && !missing.length && !conditional.length)
     element.querySelector('.matches').replaceChildren(...selected.filter(id => facts.has(id)).map(id => facts.get(id).cloneNode(true)))
-    element.querySelector('.unknown').textContent = missing.length ? 'Unknown · ' + missing.map(id => labels.get(id)).join(', ') : ''
+    const planned = new Set((element.dataset.planned || '').split(','))
+    const unverified = missing.filter(id => !planned.has(id))
+    const upcoming = missing.filter(id => planned.has(id))
+    element.querySelector('.unknown').textContent = [
+      unverified.length ? 'Unknown · ' + unverified.map(id => labels.get(id)).join(', ') : '',
+      upcoming.length ? 'Coming soon · ' + upcoming.map(id => labels.get(id)).join(', ') : ''
+    ].filter(Boolean).join(' / ')
     return {element, gaps:missing.length, conditional:conditional.length}
   }).sort((a,b) => a.gaps - b.gaps || Number(!!a.conditional) - Number(!!b.conditional) || a.element.querySelector('h3').textContent.localeCompare(b.element.querySelector('h3').textContent))
   const exact = ranked.filter(c => !c.gaps && !c.conditional).length

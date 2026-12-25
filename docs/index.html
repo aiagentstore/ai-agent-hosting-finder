@@ -14,7 +14,7 @@
 <div class="intro"><small>HOSTING DIRECTORY &nbsp; / &nbsp; 20 PROVIDERS</small>
 <h1>Where should your agents run?</h1>
 <a class="explorer" href="explorer/">Explore the 3D hosting map ↗</a>
-<p>Choose what you need from an OpenClaw, Hermes or Paperclip host. Search 153 capabilities and see how each one works, where to find it and what limits apply.</p></div>
+<p>Choose what you need from an OpenClaw, Hermes or Paperclip host. Search 156 capabilities and see how each one works, where to find it and what limits apply.</p></div>
 <div class="presets" hidden><button data-preset="hermes,openclaw,mixed" aria-pressed="false">Mixed agent team</button><button data-preset="daily-news,news-audio,voice" aria-pressed="false">Morning briefing</button><button data-preset="blockers,suggestions,suggestion-progress" aria-pressed="false">Review decisions</button><button data-preset="android,listen,mobile-alerts" aria-pressed="false">Android app</button><button data-preset="browser,takeover,sessions" aria-pressed="false">Browser work</button><button data-preset="brand,domain,stripe,pricing" aria-pressed="false">White-label sales</button><button data-preset="openclaw,ssh,keys" aria-pressed="false">Developer access</button><button data-preset="local" aria-pressed="false">Connect a local model</button></div>
 <div class="layout">
 <aside hidden><div class="row"><h2>Requirements</h2><button id="clear">Clear all</button></div>
@@ -23,7 +23,7 @@
 <details ><summary>Decisions and improvements <span></span></summary>
   <label><input type="checkbox" value="blockers">Owner blocker queue</label><label><input type="checkbox" value="blocker-discussion">Blocker comments and corrections</label><label><input type="checkbox" value="suggestions">Agent improvement suggestions</label><label><input type="checkbox" value="suggestion-decisions">Discuss, revise and decide proposals</label><label><input type="checkbox" value="suggestion-progress">Accepted work and delivery tracking</label><label><input type="checkbox" value="delegated-decisions">Delegated decisions on improvements</label><label><input type="checkbox" value="suggestion-limits">Per-agent proposal limits</label></details><details ><summary>Daily news and voice <span></span></summary>
   <label><input type="checkbox" value="daily-news">Daily agent conversation summaries</label><label><input type="checkbox" value="news-history">Team and agent briefing history</label><label><input type="checkbox" value="news-audio">Listen to one or all daily summaries</label><label><input type="checkbox" value="news-settings">Choose the briefing schedule and model</label><label><input type="checkbox" value="voice">Voice briefings</label><label><input type="checkbox" value="voice-actions">Account-wide voice commands</label><label><input type="checkbox" value="voice-analytics">Ask questions about dashboard data</label><label><input type="checkbox" value="team-voice">Live team voice consultation</label><label><input type="checkbox" value="agent-call">Talk directly to an AI employee</label><label><input type="checkbox" value="caller-test">Caller simulation and voice preview</label><label><input type="checkbox" value="phone-answering">Inbound calls and message taking</label><label><input type="checkbox" value="quick-voice">Dictate and edit a message</label><label><input type="checkbox" value="discuss">Voice Copilot for one agent</label><label><input type="checkbox" value="listen">Listen to individual agent replies</label><label><input type="checkbox" value="voice-controls">Interruptible voice and transcripts</label></details><details ><summary>Mobile access <span></span></summary>
-  <label><input type="checkbox" value="android">Android app</label><label><input type="checkbox" value="pairing">QR sign-in and workspace codes</label><label><input type="checkbox" value="mobile-alerts">Android notification controls</label><label><input type="checkbox" value="background-voice">Manager calls with the screen locked</label></details><details ><summary>Chat and attention <span></span></summary>
+  <label><input type="checkbox" value="mobile-web">Phone browser access</label><label><input type="checkbox" value="mobile-layout">Phone-specific web layout</label><label><input type="checkbox" value="android">Android app</label><label><input type="checkbox" value="ios">iOS app</label><label><input type="checkbox" value="pairing">QR sign-in and workspace codes</label><label><input type="checkbox" value="mobile-alerts">Android notification controls</label><label><input type="checkbox" value="background-voice">Manager calls with the screen locked</label></details><details ><summary>Chat and attention <span></span></summary>
   <label><input type="checkbox" value="chat">Monitor several chats at once</label><label><input type="checkbox" value="views">Personal Chat Wall layouts</label><label><input type="checkbox" value="steer">Queue, edit, cancel and steer messages</label><label><input type="checkbox" value="history">Cross-agent conversation search</label><label><input type="checkbox" value="importance">Message importance filtering</label><label><input type="checkbox" value="mark">Quote, react, pin and bookmark</label><label><input type="checkbox" value="images">Screenshots in chat</label></details><details ><summary>Teams and supervision <span></span></summary>
   <label><input type="checkbox" value="team-setup">Team templates and operating rules</label><label><input type="checkbox" value="manager">Delegate team coordination</label><label><input type="checkbox" value="account-manager">Delegate routine account operations</label><label><input type="checkbox" value="conversations">Agent-to-agent conversations</label><label><input type="checkbox" value="webhooks">External conversation webhooks</label><label><input type="checkbox" value="authority">Two-way authority settings</label><label><input type="checkbox" value="profiles">Daily agent profiles and comparison</label><label><input type="checkbox" value="assessments">Manager assessments and owner corrections</label><label><input type="checkbox" value="tasks">Shared tasks and handoffs</label><label><input type="checkbox" value="coordination">Native coordination tools</label><label><input type="checkbox" value="workspace">Invite human collaborators</label><label><input type="checkbox" value="membership">Invitation and membership history</label><label><input type="checkbox" value="observers">Private oversight reports</label><label><input type="checkbox" value="observer-access">Separate Observer permissions and PIN</label><label><input type="checkbox" value="observer-alerts">Private questions and Observer alerts</label></details><details ><summary>Company knowledge and files <span></span></summary>
   <label><input type="checkbox" value="dna">Company DNA and owner-approved guidance</label><label><input type="checkbox" value="learnings">Searchable Company Learnings</label><label><input type="checkbox" value="workspace-files">Individual agent file access</label><label><input type="checkbox" value="files">Shared files with permissions</label><label><input type="checkbox" value="documents">Document extraction and downloads</label><label><input type="checkbox" value="file-history">Version history, milestones and trash</label><label><input type="checkbox" value="file-conflicts">Concurrent edit protection</label><label><input type="checkbox" value="variables">Encrypted variables and protected input</label><label><input type="checkbox" value="secret-entry">Private credential entry from chat</label></details><details open><summary>Hosting <span></span></summary>
@@ -41,11 +41,11 @@
 <p class="hint">Unknown means we could not confirm support. Conditional features require extra checks. AI Agent Store maintains this comparison and covers its own product in more detail.</p>
 <noscript>All profiles are available below. Enable JavaScript to filter them.</noscript>
 <div id="cards">
-<article><div class="row"><h3>AI Agent Teams</h3><span class="score"></span></div>
+<article data-planned="ios"><div class="row"><h3>AI Agent Teams</h3><span class="score"></span></div>
 <small>BY AI AGENT STORE</small>
 <p>Coordinate specialists across Hermes and OpenClaw, take over a browser for sign-in or sell a branded service to clients.</p><p class="limit">Concurrent work depends on memory and browser load. Monthly plans share a weekly allowance across models, voice and proxies. Reselling requires separate paid setup.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (145)</summary>
+<details><summary>All documented features (147)</summary>
 <details class="topic"><summary>Decisions and improvements (7)</summary><section class="fact" data-id="blockers" data-state="listed">
       <h4>Owner blocker queue</h4>
       <p>An agent records the exact action it needs after checking alternatives. Review the evidence, mark items read and resolve them.</p>
@@ -156,7 +156,17 @@
       <p>Interrupt to clarify, follow the transcript and optionally change the tone with Fun mode.</p>
       <dl><dt>Problem</dt><dd>An incorrect assumption early in a spoken answer wastes the rest of the call.</dd><dt>Example</dt><dd>Stop a briefing midway and redirect it to urgent client issues.</dd><dt>Value</dt><dd>Correct course while keeping the thread of the discussion.</dd><dt>Where</dt><dd>Voice Manager</dd><dt>Limits</dt><dd>Voice availability and billing vary by workspace.</dd></dl>
       <div>Listed · <a href="https://aiagentstore.ai/what-is-ai-agent-teams">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Mobile access (4)</summary><section class="fact" data-id="android" data-state="listed">
+      </section></details><details class="topic"><summary>Mobile access (6)</summary><section class="fact" data-id="mobile-web" data-state="listed">
+      <h4>Phone browser access</h4>
+      <p>Open Chat Wall in a phone browser to read agent messages and send replies.</p>
+      <dl><dt>Problem</dt><dd>Installing an app is not always possible on a work phone.</dd><dt>Example</dt><dd>Sign in to an agent from a phone browser and check a conversation.</dd><dt>Value</dt><dd>Respond away from a laptop without installing a client.</dd><dt>Where</dt><dd>Agent Teams → Chat Wall</dd><dt>Limits</dt><dd>Requires a signed-in workspace. Android notification settings belong to the separate app.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="mobile-layout" data-state="listed">
+      <h4>Phone-specific web layout</h4>
+      <p>Select a conversation with the mobile switcher. Chat Wall adjusts its composer and visible area when the on-screen keyboard opens.</p>
+      <dl><dt>Problem</dt><dd>A desktop grid can crowd out messages when a phone keyboard opens.</dd><dt>Example</dt><dd>Switch conversations and type a reply on a narrow screen.</dd><dt>Value</dt><dd>Keep the active conversation and input area in reach.</dd><dt>Where</dt><dd>Chat Wall → Mobile conversation switcher</dd><dt>Limits</dt><dd>Applies to Chat Wall. The layout of a remote desktop or third-party site may differ.</dd></dl>
+      <div>Listed · <a href="https://aiagentstore.ai/agent-teams/business/features">Maintainer UI review · related page ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="android" data-state="listed">
       <h4>Android app</h4>
       <p>Open the mobile Chat Wall, send text, screenshots or voice instructions and listen to replies.</p>
       <dl><dt>Problem</dt><dd>Away from a laptop, even a small clarification can delay work.</dd><dt>Example</dt><dd>Review a screenshot and send a corrected instruction from a phone.</dd><dt>Value</dt><dd>Stay involved without returning to a desk.</dd><dt>Where</dt><dd>Google Play → AI Agent Teams</dd><dt>Limits</dt><dd>Requires a compatible Android device and workspace access.</dd></dl>
@@ -772,12 +782,22 @@
       <dl><dt>Problem</dt><dd>Client questions can get lost between the platform and the agency.</dd><dt>Example</dt><dd>Respond to a setup ticket under the agency’s identity.</dd><dt>Value</dt><dd>Keep support conversations connected to the customer relationship.</dd><dt>Where</dt><dd>Reseller → Customer inbox</dd><dt>Limits</dt><dd>Customer tickets and private reseller requests to platform support are separate.</dd></dl>
       <div>Listed · <a href="https://aiagentstore.ai/white-label-agent-teams/features">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-<p class="mobile"><a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Android on Google Play ↗</a> · iOS app coming soon</p></article><article><div class="row"><h3>ClawHosters</h3><span class="score"></span></div>
+<p class="mobile"><a href="https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams">Android on Google Play ↗</a> · iOS app coming soon</p></article><article data-planned=""><div class="row"><h3>ClawHosters</h3><span class="score"></span></div>
 
 <p>Run OpenClaw on a dedicated server and connect it to a model running on your own hardware through ZeroTier.</p><p class="limit">A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (11)</summary>
-<details class="topic"><summary>Company knowledge and files (1)</summary><section class="fact" data-id="workspace-files" data-state="listed">
+<details><summary>All documented features (14)</summary>
+<details class="topic"><summary>Mobile access (1)</summary><section class="fact" data-id="mobile-web" data-state="listed">
+      <h4>Phone browser access</h4>
+      <p>Use the web interface from a supported mobile browser.</p>
+      <dl><dt>Problem</dt><dd>Installing an app is not always possible on a work phone.</dd><dt>Example</dt><dd>Sign in to an agent from a phone browser and check a conversation.</dd><dt>Value</dt><dd>Respond away from a laptop without installing a client.</dd><dt>Where</dt><dd>Instance → Web UI</dd><dt>Limits</dt><dd>ClawHosters describes the interface as optimized for desktop. A WebSocket connection is required.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/docs/web-widget">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Teams and supervision (1)</summary><section class="fact" data-id="tasks" data-state="conditional">
+      <h4>Shared tasks and handoffs</h4>
+      <p>With Trello connected, colleagues can create cards in chat and track work together.</p>
+      <dl><dt>Problem</dt><dd>A handoff without a named owner can disappear.</dd><dt>Example</dt><dd>Give the editor a due date and follow the draft through review.</dd><dt>Value</dt><dd>See progress and the next responsible agent.</dd><dt>Where</dt><dd>Team collaboration → Project management via chat</dd><dt>Limits</dt><dd>Requires a connected Trello board and appropriate channel access.</dd></dl>
+      <div>Conditional · <a href="https://clawhosters.com/docs/team-collaboration">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Company knowledge and files (1)</summary><section class="fact" data-id="workspace-files" data-state="listed">
       <h4>Individual agent file access</h4>
       <p>Upload configurations and retrieve exports from the web file explorer.</p>
       <dl><dt>Problem</dt><dd>An agent needs the actual inputs behind a request.</dd><dt>Example</dt><dd>Upload a CSV and ask the analyst to return a cleaned copy.</dd><dt>Value</dt><dd>Work directly on a deliverable without pasting rows into chat.</dd><dt>Where</dt><dd>File Explorer</dd><dt>Limits</dt><dd>This documents instance file management, not shared team permissions.</dd></dl>
@@ -817,7 +837,7 @@
       <p>Connect the assistant to messaging channels such as Telegram.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>Connect the relevant channel credentials.</dd></dl>
       <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Recovery, plans and usage (3)</summary><section class="fact" data-id="diagnostics" data-state="listed">
+      </section></details><details class="topic"><summary>Recovery, plans and usage (4)</summary><section class="fact" data-id="diagnostics" data-state="listed">
       <h4>Logs and connection diagnostics</h4>
       <p>Dashboard logs help trace problems with a running instance.</p>
       <dl><dt>Problem</dt><dd>Silence in chat can have several unrelated causes.</dd><dt>Example</dt><dd>Check whether an instruction reached a disconnected agent.</dd><dt>Value</dt><dd>Choose the next repair step using recorded evidence.</dd><dt>Where</dt><dd>Dashboard</dd><dt>Limits</dt><dd>The level of detail depends on the available logs.</dd></dl>
@@ -832,12 +852,17 @@
       <p>Managed maintenance includes automatic OpenClaw updates.</p>
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Maintenance</dd><dt>Limits</dt><dd>Check the provider’s maintenance policy before relying on a version.</dd></dl>
       <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="billing" data-state="listed">
+      <h4>Invoices and renewal management</h4>
+      <p>Review invoices and choose monthly subscription billing or daily credits per instance.</p>
+      <dl><dt>Problem</dt><dd>Stopping a workload can be mistaken for canceling billing.</dd><dt>Example</dt><dd>Check the renewal date and retrieve an invoice for accounting.</dd><dt>Value</dt><dd>Make recurring commitments visible to the owner.</dd><dt>Where</dt><dd>Billing dashboard → Invoices</dd><dt>Limits</dt><dd>The cancellation period for monthly subscriptions differs from daily credit billing.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/docs/billing-overview">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Hostinger Managed Apps</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Hostinger Managed Apps</h3><span class="score"></span></div>
 <small>BY HOSTINGER</small>
 <p>Choose a managed application on a dedicated microVM and keep root access for custom administration.</p><p class="limit">The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (16)</summary>
+<details><summary>All documented features (17)</summary>
 <details class="topic"><summary>Hosting (9)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Install OpenClaw from the managed application catalog.</p>
@@ -900,10 +925,10 @@
       <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
       </section><section class="fact" data-id="channels" data-state="listed">
       <h4>Messaging integrations</h4>
-      <p>Configure messaging channels from the OpenClaw management panel.</p>
+      <p>Connect OpenClaw to Telegram or WhatsApp for messages on a phone.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>OpenClaw settings</dd><dt>Limits</dt><dd>Connect the relevant channel credentials.</dd></dl>
       <div>Listed · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Recovery, plans and usage (3)</summary><section class="fact" data-id="diagnostics" data-state="listed">
+      </section></details><details class="topic"><summary>Recovery, plans and usage (4)</summary><section class="fact" data-id="diagnostics" data-state="listed">
       <h4>Logs and connection diagnostics</h4>
       <p>Search and analyze application logs from the management panel.</p>
       <dl><dt>Problem</dt><dd>Silence in chat can have several unrelated causes.</dd><dt>Example</dt><dd>Check whether an instruction reached a disconnected agent.</dd><dt>Value</dt><dd>Choose the next repair step using recorded evidence.</dd><dt>Where</dt><dd>Logs</dd><dt>Limits</dt><dd>Check which application logs are available.</dd></dl>
@@ -918,8 +943,13 @@
       <p>Apply available app versions from the dashboard and preserve the designated data directory.</p>
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Overview</dd><dt>Limits</dt><dd>Some software installed outside the data folder can be removed.</dd></dl>
       <div>Listed · <a href="https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="billing" data-state="listed">
+      <h4>Invoices and renewal management</h4>
+      <p>Find invoices in payment history and manage service renewals from hPanel.</p>
+      <dl><dt>Problem</dt><dd>Stopping a workload can be mistaken for canceling billing.</dd><dt>Example</dt><dd>Check the renewal date and retrieve an invoice for accounting.</dd><dt>Value</dt><dd>Make recurring commitments visible to the owner.</dd><dt>Where</dt><dd>hPanel → Billing</dd><dt>Limits</dt><dd>Applies to Hostinger service charges. A model provider may invoice usage separately.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/support/4469042-how-to-use-the-billing-section-in-hostinger/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>xCloud White Label</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>xCloud White Label</h3><span class="score"></span></div>
 <small>BY XCLOUD</small>
 <p>Sell managed agent deployments through a branded hosting portal with custom packages and Stripe Connect.</p><p class="limit">Check the reseller plan’s server allowance and which server types support your selected agent deployment.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -970,11 +1000,11 @@
       <dl><dt>Problem</dt><dd>A reseller may have established infrastructure contracts.</dd><dt>Example</dt><dd>Use servers from an existing provider.</dd><dt>Value</dt><dd>Keep control of infrastructure sourcing.</dd><dt>Where</dt><dd>Reseller program</dd><dt>Limits</dt><dd>Check the reseller plan’s server allowance and which server types support your selected agent deployment.</dd></dl>
       <div>Listed · <a href="https://xcloud.host/reseller-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Cloudways</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Cloudways</h3><span class="score"></span></div>
 
 <p>Deploy OpenClaw with tested updates and a recovery path if a change goes wrong.</p><p class="limit">Model use is billed by the connected provider. Confirm retention before relying on a restore point.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (6)</summary>
+<details><summary>All documented features (7)</summary>
 <details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Launch a managed OpenClaw instance with its own server environment.</p>
@@ -995,7 +1025,7 @@
       <p>Route agent messages to Slack, Discord, Telegram or WhatsApp.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Managed AI Agents → OpenClaw</dd><dt>Limits</dt><dd>Model use is billed by the connected provider. Confirm retention before relying on a restore point.</dd></dl>
       <div>Listed · <a href="https://www.cloudways.com/en/managed-ai-agents/openclaw.php">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Recovery, plans and usage (2)</summary><section class="fact" data-id="restore" data-state="listed">
+      </section></details><details class="topic"><summary>Recovery, plans and usage (3)</summary><section class="fact" data-id="restore" data-state="listed">
       <h4>Backups</h4>
       <p>Recover a recent backup from the dashboard.</p>
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Managed AI Agents → OpenClaw</dd><dt>Limits</dt><dd>Model use is billed by the connected provider. Confirm retention before relying on a restore point.</dd></dl>
@@ -1005,8 +1035,13 @@
       <p>Cloudways tests OpenClaw updates before rollout.</p>
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Managed AI Agents → OpenClaw</dd><dt>Limits</dt><dd>Model use is billed by the connected provider. Confirm retention before relying on a restore point.</dd></dl>
       <div>Listed · <a href="https://www.cloudways.com/en/managed-ai-agents/openclaw.php">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="billing" data-state="listed">
+      <h4>Invoices and renewal management</h4>
+      <p>Review monthly invoices and manage recurring account payments from the billing area.</p>
+      <dl><dt>Problem</dt><dd>Stopping a workload can be mistaken for canceling billing.</dd><dt>Example</dt><dd>Check the renewal date and retrieve an invoice for accounting.</dd><dt>Value</dt><dd>Make recurring commitments visible to the owner.</dd><dt>Where</dt><dd>Cloudways account → Billing</dd><dt>Limits</dt><dd>The guide covers account billing. Confirm the charge schedule for your specific service.</dd></dl>
+      <div>Listed · <a href="https://support.cloudways.com/en/articles/5116158-guide-to-billing-at-cloudways">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>BearHost</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>BearHost</h3><span class="score"></span></div>
 
 <p>Schedule a browser task and receive the results in your team chat.</p><p class="limit">Bring model credentials and check resource needs for concurrent browser sessions.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1047,7 +1082,7 @@
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>OpenClaw hosting plans and use cases</dd><dt>Limits</dt><dd>Bring model credentials and check resource needs for concurrent browser sessions.</dd></dl>
       <div>Listed · <a href="https://bearhost.com/openclaw-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>OneClickClaw</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>OneClickClaw</h3><span class="score"></span></div>
 
 <p>Keep admin access available while a host handles routine OpenClaw maintenance.</p><p class="limit">Request administrative access if needed. Included recovery history is short.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1083,7 +1118,7 @@
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>OpenClaw plans and advanced controls</dd><dt>Limits</dt><dd>Request administrative access if needed. Included recovery history is short.</dd></dl>
       <div>Listed · <a href="https://oneclickclaw.io/openclaw">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>WPMU DEV</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>WPMU DEV</h3><span class="score"></span></div>
 
 <p>Manage an OpenClaw server from the Hub and drop into its CLI for custom work.</p><p class="limit">Check beta plan terms. Connecting client accounts and granting access are separate steps.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1109,7 +1144,7 @@
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>The Hub → OpenClaw hosting</dd><dt>Limits</dt><dd>Check beta plan terms. Connecting client accounts and granting access are separate steps.</dd></dl>
       <div>Listed · <a href="https://wpmudev.com/openclaw-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>hosting.com</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>hosting.com</h3><span class="score"></span></div>
 
 <p>Start with a preinstalled OpenClaw server and pair an existing messaging account.</p><p class="limit">Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1150,7 +1185,7 @@
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>OpenClaw VPS plans and FAQ</dd><dt>Limits</dt><dd>Confirm who applies runtime updates. The page describes a managed server and customer-controlled OpenClaw upgrades.</dd></dl>
       <div>Listed · <a href="https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Hermify</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Hermify</h3><span class="score"></span></div>
 
 <p>Keep a Hermes persona and memory across restarts, with a choice of model billing.</p><p class="limit">Starter needs an external model key. Managed inference is available on Pro and Dedicated.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1181,11 +1216,11 @@
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hermes Agent deployment settings</dd><dt>Limits</dt><dd>Starter needs an external model key. Managed inference is available on Pro and Dedicated.</dd></dl>
       <div>Listed · <a href="https://www.hermify.io/en/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>ZAP-Hosting</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>ZAP-Hosting</h3><span class="score"></span></div>
 
 <p>Run a recurring Hermes briefing with a monthly token budget.</p><p class="limit">Choose a package with enough tokens for scheduled work and interactive replies.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (5)</summary>
+<details><summary>All documented features (6)</summary>
 <details class="topic"><summary>Hosting (3)</summary><section class="fact" data-id="hermes" data-state="listed">
       <h4>Managed Hermes Agent</h4>
       <p>Start Hermes directly from the hosting panel.</p>
@@ -1211,12 +1246,17 @@
       <p>Pair a Telegram or Discord bot and select who may message it.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hermes Agent packages and panel</dd><dt>Limits</dt><dd>Choose a package with enough tokens for scheduled work and interactive replies.</dd></dl>
       <div>Listed · <a href="https://zap-hosting.com/en/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Recovery, plans and usage (1)</summary><section class="fact" data-id="billing" data-state="listed">
+      <h4>Invoices and renewal management</h4>
+      <p>Use the customer panel for subscriptions, orders, invoices and payment methods.</p>
+      <dl><dt>Problem</dt><dd>Stopping a workload can be mistaken for canceling billing.</dd><dt>Example</dt><dd>Check the renewal date and retrieve an invoice for accounting.</dd><dt>Value</dt><dd>Make recurring commitments visible to the owner.</dd><dt>Where</dt><dd>Customer panel → Billing</dd><dt>Limits</dt><dd>Check the service terms for renewal timing and payment options.</dd></dl>
+      <div>Listed · <a href="https://zap-hosting.com/en/help/articles/overview-zap-hosting-web-interface">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>OpenHosst</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>OpenHosst</h3><span class="score"></span></div>
 
 <p>Review proposed changes to a Hermes server before applying them.</p><p class="limit">Approvals and provider credentials remain with you. Size the server for any additional tools.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (6)</summary>
+<details><summary>All documented features (7)</summary>
 <details class="topic"><summary>Hosting (2)</summary><section class="fact" data-id="hermes" data-state="listed">
       <h4>Managed Hermes Agent</h4>
       <p>Use the server assistant to deploy Hermes as a service.</p>
@@ -1237,6 +1277,11 @@
       <p>Set up a Telegram bot with an allowlist.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hermes Agent hosting and maintenance</dd><dt>Limits</dt><dd>Approvals and provider credentials remain with you. Size the server for any additional tools.</dd></dl>
       <div>Listed · <a href="https://openhosst.com/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>External agents and developer tools (1)</summary><section class="fact" data-id="approvals" data-state="listed">
+      <h4>Review and approve specific actions</h4>
+      <p>Review planned server changes before they run. Hermes also prompts before certain dangerous commands.</p>
+      <dl><dt>Problem</dt><dd>An open-ended request to fix a problem can hide consequential changes.</dd><dt>Example</dt><dd>Check which restore point a repair client proposes before authorizing it.</dd><dt>Value</dt><dd>Keep high-impact decisions in human hands.</dd><dt>Where</dt><dd>Server assistant → Review proposed changes</dd><dt>Limits</dt><dd>This covers supported changes and command prompts. Routine agent actions may proceed without a prompt.</dd></dl>
+      <div>Listed · <a href="https://openhosst.com/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details><details class="topic"><summary>Recovery, plans and usage (2)</summary><section class="fact" data-id="restore" data-state="listed">
       <h4>Backups</h4>
       <p>Memory and skills are backed up nightly and before changes.</p>
@@ -1248,7 +1293,7 @@
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>Hermes Agent hosting and maintenance</dd><dt>Limits</dt><dd>Approvals and provider credentials remain with you. Size the server for any additional tools.</dd></dl>
       <div>Listed · <a href="https://openhosst.com/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Hostingsurge</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Hostingsurge</h3><span class="score"></span></div>
 
 <p>Keep a Hermes assistant in an isolated EU instance and pick up conversations days later.</p><p class="limit">Provide a model key and budget separately for inference. Confirm backup scope with the host.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1279,12 +1324,17 @@
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>Dashboard → Hermes Agent</dd><dt>Limits</dt><dd>Provide a model key and budget separately for inference. Confirm backup scope with the host.</dd></dl>
       <div>Listed · <a href="https://hostingsurge.com/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>CoreHost</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>CoreHost</h3><span class="score"></span></div>
 
 <p>Use a Chromium browser inside an OpenClaw container for recurring web research.</p><p class="limit">Model usage is billed separately. Browser actions are confined to the hosted environment.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (5)</summary>
-<details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
+<details><summary>All documented features (6)</summary>
+<details class="topic"><summary>Mobile access (1)</summary><section class="fact" data-id="mobile-web" data-state="listed">
+      <h4>Phone browser access</h4>
+      <p>Open the OpenClaw address on your phone and sign in with the app password.</p>
+      <dl><dt>Problem</dt><dd>Installing an app is not always possible on a work phone.</dd><dt>Example</dt><dd>Sign in to an agent from a phone browser and check a conversation.</dd><dt>Value</dt><dd>Respond away from a laptop without installing a client.</dd><dt>Where</dt><dd>OpenClaw Control UI → Device approval</dd><dt>Limits</dt><dd>After the first browser, a new phone requires one-time approval. Keep the approved device available during setup.</dd></dl>
+      <div>Listed · <a href="https://corehost.io/apps/openclaw">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Deploy the published OpenClaw release on a managed instance.</p>
       <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>OpenClaw application settings</dd><dt>Limits</dt><dd>Model usage is billed separately. Browser actions are confined to the hosted environment.</dd></dl>
@@ -1310,7 +1360,7 @@
       <dl><dt>Problem</dt><dd>An experiment may damage a working configuration.</dd><dt>Example</dt><dd>Save a restore point before changing tools.</dd><dt>Value</dt><dd>Recover earlier local state without rebuilding the setup.</dd><dt>Where</dt><dd>OpenClaw application settings</dd><dt>Limits</dt><dd>Model usage is billed separately. Browser actions are confined to the hosted environment.</dd></dl>
       <div>Listed · <a href="https://corehost.io/apps/openclaw">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Nova</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Nova</h3><span class="score"></span></div>
 
 <p>Monitor a managed OpenClaw container and inspect memory, storage and scheduler status.</p><p class="limit">Supply your own model key. Browser automation requires Pro and server administration stays with Nova.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1361,15 +1411,20 @@
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>OpenClaw dashboard and plan comparison</dd><dt>Limits</dt><dd>Supply your own model key. Browser automation requires Pro and server administration stays with Nova.</dd></dl>
       <div>Listed · <a href="https://www.nova.host/openclaw-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>GoClaw</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>GoClaw</h3><span class="score"></span></div>
 
 <p>Talk to a hosted OpenClaw assistant from a phone without managing model keys.</p><p class="limit">AI usage draws on plan credits. Check the allowance for frequent tasks.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (5)</summary>
-<details class="topic"><summary>Mobile access (1)</summary><section class="fact" data-id="android" data-state="listed">
+<details><summary>All documented features (6)</summary>
+<details class="topic"><summary>Mobile access (2)</summary><section class="fact" data-id="android" data-state="listed">
       <h4>Android app</h4>
       <p>Message the assistant from the GoClaw Android app.</p>
       <dl><dt>Problem</dt><dd>Away from a laptop, even a small clarification can delay work.</dd><dt>Example</dt><dd>Review a screenshot and send a corrected instruction from a phone.</dd><dt>Value</dt><dd>Stay involved without returning to a desk.</dd><dt>Where</dt><dd>GoClaw app and dashboard</dd><dt>Limits</dt><dd>AI usage draws on plan credits. Check the allowance for frequent tasks.</dd></dl>
+      <div>Listed · <a href="https://www.goclaw.app/openclaw-hosting">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="ios" data-state="listed">
+      <h4>iOS app</h4>
+      <p>Talk to a private OpenClaw bot in the GoClaw iOS app.</p>
+      <dl><dt>Problem</dt><dd>Mobile workers may use iPhones exclusively.</dd><dt>Example</dt><dd>Open a hosted assistant in the provider’s iPhone app between meetings.</dd><dt>Value</dt><dd>Keep access to the agent in a dedicated iOS client.</dd><dt>Where</dt><dd>GoClaw → iOS app</dd><dt>Limits</dt><dd>Requires an active plan. Check App Store availability for your device and region.</dd></dl>
       <div>Listed · <a href="https://www.goclaw.app/openclaw-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details><details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
@@ -1392,7 +1447,7 @@
       <dl><dt>Problem</dt><dd>Manual upgrades can interrupt an active workflow.</dd><dt>Example</dt><dd>Plan an update after saving a working setup.</dd><dt>Value</dt><dd>Reduce manual maintenance and check startup after a change.</dd><dt>Where</dt><dd>GoClaw app and dashboard</dd><dt>Limits</dt><dd>AI usage draws on plan credits. Check the allowance for frequent tasks.</dd></dl>
       <div>Listed · <a href="https://www.goclaw.app/openclaw-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>GetClaw</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>GetClaw</h3><span class="score"></span></div>
 
 <p>Try OpenClaw with your own keys before moving to dedicated compute.</p><p class="limit">The service is advertised as a public beta. Confirm the runtime and model limits of your tier.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1423,7 +1478,7 @@
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Hosted OpenClaw workspace and plans</dd><dt>Limits</dt><dd>The service is advertised as a public beta. Confirm the runtime and model limits of your tier.</dd></dl>
       <div>Listed · <a href="https://www.getclaw.me/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>DeployCloud</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>DeployCloud</h3><span class="score"></span></div>
 
 <p>Pair a Telegram bot with a hosted OpenClaw agent and choose who can message it.</p><p class="limit">Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1449,7 +1504,7 @@
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Dashboard → Settings</dd><dt>Limits</dt><dd>Requires a bot token and provider key. Set the intended Telegram user ID before sharing the bot.</dd></dl>
       <div>Listed · <a href="https://deploycloud.ai/index.html">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>Molted</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>Molted</h3><span class="score"></span></div>
 
 <p>Sell hosted agents to your community through a portal with your name and domain.</p><p class="limit">Model consumption and paid extras are separate. Check the instance costs before setting member rates.</p>
 <div class="matches"></div><p class="unknown"></p>
@@ -1485,12 +1540,17 @@
       <dl><dt>Problem</dt><dd>Different customers require different service packages.</dd><dt>Example</dt><dd>Publish several monthly tiers and reorder or hide offers as needs change.</dd><dt>Value</dt><dd>Manage a product range without rebuilding checkout.</dd><dt>Where</dt><dd>White label hosting → Reseller setup</dd><dt>Limits</dt><dd>Model consumption and paid extras are separate. Check the instance costs before setting member rates.</dd></dl>
       <div>Listed · <a href="https://www.molted.net/white-label-ai-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>
-</article><article><div class="row"><h3>DeployClaw</h3><span class="score"></span></div>
+</article><article data-planned=""><div class="row"><h3>DeployClaw</h3><span class="score"></span></div>
 
 <p>Have OpenClaw managed on a server you provision yourself.</p><p class="limit">You supply infrastructure access and model credentials. Server cost is separate from the management subscription.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (4)</summary>
-<details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
+<details><summary>All documented features (5)</summary>
+<details class="topic"><summary>Teams and supervision (1)</summary><section class="fact" data-id="workspace" data-state="listed">
+      <h4>Invite human collaborators</h4>
+      <p>The plans support teams with multiple members for shared administration.</p>
+      <dl><dt>Problem</dt><dd>A single owner cannot cover every shift.</dd><dt>Example</dt><dd>Let another operator supervise the same team during an absence.</dd><dt>Value</dt><dd>Avoid duplicating agent setups for each colleague.</dd><dt>Where</dt><dd>Plans → Team membership</dd><dt>Limits</dt><dd>Member limits vary by subscription. Confirm the permissions available to each role before inviting colleagues.</dd></dl>
+      <div>Listed · <a href="https://deployclaw.com/pricing">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (1)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Have the service install and manage OpenClaw on your own host.</p>
       <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>Deployment plans and FAQ</dd><dt>Limits</dt><dd>You supply infrastructure access and model credentials. Server cost is separate from the management subscription.</dd></dl>
@@ -1507,7 +1567,7 @@
       <div>Listed · <a href="https://deployclaw.com/pricing">Provider documentation ↗</a> · 2026-12-25</div>
       </section><section class="fact" data-id="channels" data-state="listed">
       <h4>Messaging integrations</h4>
-      <p>Connect team chat apps using their platform tokens.</p>
+      <p>Connect Telegram, WhatsApp, Discord or Slack with the required channel credentials.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>Deployment plans and FAQ</dd><dt>Limits</dt><dd>You supply infrastructure access and model credentials. Server cost is separate from the management subscription.</dd></dl>
       <div>Listed · <a href="https://deployclaw.com/pricing">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details></details>

@@ -30,7 +30,10 @@
       "voice-controls": "Interruptible voice and transcripts"
     },
     "Mobile access": {
+      "mobile-web": "Phone browser access",
+      "mobile-layout": "Phone-specific web layout",
       "android": "Android app",
+      "ios": "iOS app",
       "pairing": "QR sign-in and workspace codes",
       "mobile-alerts": "Android notification controls",
       "background-voice": "Manager calls with the screen locked"
@@ -785,6 +788,14 @@
         "inbox": [
           "reseller",
           "Verify a reply-to address for notices and handle customer questions through the reseller console."
+        ],
+        "mobile-web": [
+          "teams",
+          "Open Chat Wall in a phone browser to read agent messages and send replies."
+        ],
+        "mobile-layout": [
+          "teams",
+          "Select a conversation with the mobile switcher. Chat Wall adjusts its composer and visible area when the on-screen keyboard opens."
         ]
       },
       "id": "ai-agent-teams",
@@ -1803,6 +1814,20 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "mobile-web": {
+          "where": "Agent Teams → Chat Wall",
+          "limits": "Requires a signed-in workspace. Android notification settings belong to the separate app.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
+        },
+        "mobile-layout": {
+          "where": "Chat Wall → Mobile conversation switcher",
+          "limits": "Applies to Chat Wall. The layout of a remote desktop or third-party site may differ.",
+          "availability": "listed",
+          "evidence": "maintainer-review",
+          "reviewed": "2026-12-25"
         }
       },
       "roadmap": [
@@ -1823,7 +1848,10 @@
       "limit": "A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.",
       "sources": {
         "overview": "https://clawhosters.com/docs/what-is-clawhosters",
-        "options": "https://clawhosters.com/"
+        "options": "https://clawhosters.com/",
+        "web": "https://clawhosters.com/docs/web-widget",
+        "team": "https://clawhosters.com/docs/team-collaboration",
+        "billing": "https://clawhosters.com/docs/billing-overview"
       },
       "features": {
         "openclaw": [
@@ -1869,6 +1897,18 @@
         "workspace-files": [
           "options",
           "Upload configurations and retrieve exports from the web file explorer."
+        ],
+        "mobile-web": [
+          "web",
+          "Use the web interface from a supported mobile browser."
+        ],
+        "tasks": [
+          "team",
+          "With Trello connected, colleagues can create cards in chat and track work together."
+        ],
+        "billing": [
+          "billing",
+          "Review invoices and choose monthly subscription billing or daily credits per instance."
         ]
       },
       "id": "clawhosters",
@@ -1949,6 +1989,27 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "mobile-web": {
+          "where": "Instance → Web UI",
+          "limits": "ClawHosters describes the interface as optimized for desktop. A WebSocket connection is required.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "tasks": {
+          "where": "Team collaboration → Project management via chat",
+          "limits": "Requires a connected Trello board and appropriate channel access.",
+          "availability": "conditional",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "billing": {
+          "where": "Billing dashboard → Invoices",
+          "limits": "The cancellation period for monthly subscriptions differs from daily credit billing.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "roadmap": []
@@ -1960,7 +2021,8 @@
       "limit": "The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.",
       "sources": {
         "catalog": "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/",
-        "setup": "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/"
+        "setup": "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/",
+        "account": "https://www.hostinger.com/support/4469042-how-to-use-the-billing-section-in-hostinger/"
       },
       "features": {
         "openclaw": [
@@ -1997,7 +2059,7 @@
         ],
         "channels": [
           "setup",
-          "Configure messaging channels from the OpenClaw management panel."
+          "Connect OpenClaw to Telegram or WhatsApp for messages on a phone."
         ],
         "capacity": [
           "catalog",
@@ -2026,6 +2088,10 @@
         "region": [
           "catalog",
           "The dashboard provides a server-location change workflow."
+        ],
+        "billing": [
+          "account",
+          "Find invoices in payment history and manage service renewals from hPanel."
         ]
       },
       "id": "hostinger-managed-apps",
@@ -2138,6 +2204,13 @@
         "region": {
           "where": "Overview",
           "limits": "Check destination availability and downtime before moving.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
+        },
+        "billing": {
+          "where": "hPanel → Billing",
+          "limits": "Applies to Hostinger service charges. A model provider may invoice usage separately.",
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
@@ -2266,7 +2339,8 @@
       "summary": "Deploy OpenClaw with tested updates and a recovery path if a change goes wrong.",
       "limit": "Model use is billed by the connected provider. Confirm retention before relying on a restore point.",
       "sources": {
-        "product": "https://www.cloudways.com/en/managed-ai-agents/openclaw.php"
+        "product": "https://www.cloudways.com/en/managed-ai-agents/openclaw.php",
+        "account": "https://support.cloudways.com/en/articles/5116158-guide-to-billing-at-cloudways"
       },
       "features": {
         "openclaw": [
@@ -2292,6 +2366,10 @@
         "terminal": [
           "product",
           "Use terminal access for hands-on troubleshooting."
+        ],
+        "billing": [
+          "account",
+          "Review monthly invoices and manage recurring account payments from the billing area."
         ]
       },
       "details": {
@@ -2336,6 +2414,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "billing": {
+          "where": "Cloudways account → Billing",
+          "limits": "The guide covers account billing. Confirm the charge schedule for your specific service.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "cloudways",
@@ -2741,7 +2826,8 @@
       "summary": "Run a recurring Hermes briefing with a monthly token budget.",
       "limit": "Choose a package with enough tokens for scheduled work and interactive replies.",
       "sources": {
-        "product": "https://zap-hosting.com/en/hermes-agent-hosting"
+        "product": "https://zap-hosting.com/en/hermes-agent-hosting",
+        "account": "https://zap-hosting.com/en/help/articles/overview-zap-hosting-web-interface"
       },
       "features": {
         "hermes": [
@@ -2763,6 +2849,10 @@
         "persistence": [
           "product",
           "Hermes retains conversational memory for later requests."
+        ],
+        "billing": [
+          "account",
+          "Use the customer panel for subscriptions, orders, invoices and payment methods."
         ]
       },
       "details": {
@@ -2800,6 +2890,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "billing": {
+          "where": "Customer panel → Billing",
+          "limits": "Check the service terms for renewal timing and payment options.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "zap-hosting",
@@ -2837,6 +2934,10 @@
         "updates": [
           "product",
           "Inspect a proposed Hermes update and approve it after backup."
+        ],
+        "approvals": [
+          "product",
+          "Review planned server changes before they run. Hermes also prompts before certain dangerous commands."
         ]
       },
       "details": {
@@ -2881,6 +2982,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "approvals": {
+          "where": "Server assistant → Review proposed changes",
+          "limits": "This covers supported changes and command prompts. Routine agent actions may proceed without a prompt.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "openhosst",
@@ -2984,6 +3092,10 @@
         "restore": [
           "product",
           "Restore a daily backup from the hosting controls."
+        ],
+        "mobile-web": [
+          "product",
+          "Open the OpenClaw address on your phone and sign in with the app password."
         ]
       },
       "details": {
@@ -3021,6 +3133,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "mobile-web": {
+          "where": "OpenClaw Control UI → Device approval",
+          "limits": "After the first browser, a new phone requires one-time approval. Keep the approved device available during setup.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "corehost",
@@ -3168,6 +3287,10 @@
         "updates": [
           "product",
           "The service handles updates for the hosted assistant."
+        ],
+        "ios": [
+          "product",
+          "Talk to a private OpenClaw bot in the GoClaw iOS app."
         ]
       },
       "details": {
@@ -3205,6 +3328,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "ios": {
+          "where": "GoClaw → iOS app",
+          "limits": "Requires an active plan. Check App Store availability for your device and region.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "goclaw",
@@ -3439,11 +3569,15 @@
         ],
         "channels": [
           "product",
-          "Connect team chat apps using their platform tokens."
+          "Connect Telegram, WhatsApp, Discord or Slack with the required channel credentials."
         ],
         "browser": [
           "product",
           "Give a gateway access to browser controls for web workflows."
+        ],
+        "workspace": [
+          "product",
+          "The plans support teams with multiple members for shared administration."
         ]
       },
       "details": {
@@ -3474,6 +3608,13 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "workspace": {
+          "where": "Plans → Team membership",
+          "limits": "Member limits vary by subscription. Confirm the permissions available to each role before inviting colleagues.",
+          "availability": "listed",
+          "evidence": "public-documentation",
+          "reviewed": "2026-12-25"
         }
       },
       "id": "deployclaw",
@@ -4246,6 +4387,21 @@
       "problem": "A distant server can add latency.",
       "useCase": "Move an app closer to the team that uses it.",
       "value": "Bring compute closer to users."
+    },
+    "mobile-web": {
+      "problem": "Installing an app is not always possible on a work phone.",
+      "useCase": "Sign in to an agent from a phone browser and check a conversation.",
+      "value": "Respond away from a laptop without installing a client."
+    },
+    "mobile-layout": {
+      "problem": "A desktop grid can crowd out messages when a phone keyboard opens.",
+      "useCase": "Switch conversations and type a reply on a narrow screen.",
+      "value": "Keep the active conversation and input area in reach."
+    },
+    "ios": {
+      "problem": "Mobile workers may use iPhones exclusively.",
+      "useCase": "Open a hosted assistant in the provider’s iPhone app between meetings.",
+      "value": "Keep access to the agent in a dedicated iOS client."
     }
   }
 }

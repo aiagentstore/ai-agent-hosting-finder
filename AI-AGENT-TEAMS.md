@@ -276,6 +276,30 @@ An incorrect assumption early in a spoken answer wastes the rest of the call. In
 
 ## Mobile access
 
+### Phone browser access
+
+Installing an app is not always possible on a work phone. Open Chat Wall in a phone browser to read agent messages and send replies.
+
+**Example** — Sign in to an agent from a phone browser and check a conversation. Respond away from a laptop without installing a client.
+
+**Where** — Agent Teams → Chat Wall
+
+**Limits** — Requires a signed-in workspace. Android notification settings belong to the separate app.
+
+[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#mobile-web)
+
+### Phone-specific web layout
+
+A desktop grid can crowd out messages when a phone keyboard opens. Select a conversation with the mobile switcher. Chat Wall adjusts its composer and visible area when the on-screen keyboard opens.
+
+**Example** — Switch conversations and type a reply on a narrow screen. Keep the active conversation and input area in reach.
+
+**Where** — Chat Wall → Mobile conversation switcher
+
+**Limits** — Applies to Chat Wall. The layout of a remote desktop or third-party site may differ.
+
+[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#mobile-layout)
+
 ### Android app
 
 Away from a laptop, even a small clarification can delay work. Open the mobile Chat Wall, send text, screenshots or voice instructions and listen to replies.

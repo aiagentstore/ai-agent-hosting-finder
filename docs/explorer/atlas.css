@@ -52,8 +52,8 @@ h2 svg{color:var(--mint)}
 .preset span{position:absolute;left:12px;top:11px;color:var(--muted);font-size:12px;pointer-events:none}
 select{appearance:none;display:block;width:100%;border:1px solid var(--line);background:#1b273c;border-radius:10px;height:40px;padding:0 28px 0 60px;font-size:13px;font-weight:550;text-overflow:ellipsis}
 .preset:after{position:absolute;content:'';right:14px;top:15px;width:6px;height:6px;transform:rotate(45deg);border-bottom:1.5px solid white;border-right:1.5px solid white;pointer-events:none}
-#sliders{display:grid;gap:clamp(11px,1.9vh,23px)}
-#sliders label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;gap:6px;font-weight:500;min-width:0}
+#sliders{display:grid;gap:clamp(6px,calc(10vh - 68px),18px)}
+#sliders>div{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:13px;gap:3px 4px;font-weight:500;min-width:0}
 output{color:var(--tone);font:600 13px ui-monospace,monospace}
 input[type=range]{appearance:none;grid-column:span 2;width:100%;height:16px;background:transparent;margin:0;padding:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:8px;background:linear-gradient(to right,var(--tone) var(--amount),#34405a var(--amount))}
@@ -106,7 +106,7 @@ dialog #content button{margin-top:10px}
   #controls{top:55px;padding:16px}
   #key{top:16px}
   .maptools,#credit{bottom:12px}
-  #sliders{gap:10px}
+  #sliders{gap:6px}
 }
 @media(max-width:949px){
   header{height:62px;padding:0 14px}
@@ -134,7 +134,7 @@ dialog #content button{margin-top:10px}
   #card{order:1}
   #controls{order:2}
   #credit{order:3}
-  #sliders{grid-template-columns:1fr 1fr;gap:13px 22px}
+  #sliders{grid-template-columns:1fr 1fr;gap:10px 16px}
   #hint{font-size:11px}
   #results{flex-shrink:0}
   #coverage{margin:13px 0;padding-top:12px}
@@ -165,8 +165,37 @@ dialog #content button{margin-top:10px}
   canvas{touch-action:pan-y}
   .preset{margin:10px 0 14px}
   #guide{margin-top:12px;padding-top:10px}
-  #sliders label{gap:4px}
+  #sliders>div{gap:4px}
   #key{font-size:11px}
   #sliders input{height:22px}
 }
 @media(max-width:360px){#key span{display:none}.brand img{display:none}}
+#sliders button{justify-self:start;justify-content:flex-start;gap:5px;font-weight:500;text-align:left;line-height:1.35;min-height:20px}
+#sliders button svg{width:13px;height:13px;color:var(--muted)}
+#sliders button:hover,#sliders button:hover svg{color:var(--tone)}
+.question{border-top:1px solid var(--line);padding:14px 0}
+.question span{font-size:12px;float:right;color:var(--muted)}
+.question .listed{color:var(--mint)}
+.question .planned,.question .conditional{color:#ffd496}
+.question p{margin:6px 0;font-size:13px}
+.question a{font-size:12px}
+@media(min-width:950px){
+  #controls{max-height:calc(100% - 130px);overflow:auto}
+}
+@media(min-width:950px) and (max-width:1180px){
+  #sliders button{font-size:12px}
+}
+@media(min-width:950px) and (max-height:780px){
+  #controls{top:52px;padding:14px;max-height:calc(100% - 107px)}
+  #controls .preset{margin:10px 0 12px}
+  #guide{margin-top:12px;padding-top:10px}
+  #sliders{gap:5px}
+}
+@media(max-width:680px){
+  #sliders>div{align-content:end}
+  #sliders button{font-size:12px}
+  #sliders input{height:20px}
+}
+@media(max-width:480px){
+  .question span{display:block;float:none;margin-top:3px}
+}

@@ -44,3 +44,9 @@ for (const provider of data.providers) {
 ```
 
 Run `node --test` and `node build.mjs` before submitting. Include the generated files. Use the public URLs and original descriptions only. Never include private workspace data.
+
+## Atlas view compatibility
+
+Each priority has five distinct capability IDs. Keep the first six URL weights in their original order. Mobile access and business operations occupy slots seven and eight. Older six-weight links open with both new sliders off. Android and messaging integrations moved from voice and teamwork to mobile access. Spoken replies and team voice now fill those two places, so a saved view can show different coverage. Android and iOS mean the provider’s own app. A third-party messaging integration earns only the messaging point. Phone browser access needs evidence of using the service on a phone. A phone-specific web layout needs separate evidence of adapted controls.
+
+The atlas exposes roadmap announcements separately as planned, including when another provider already lists the capability. No announcement counts as an available feature.
