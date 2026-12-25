@@ -121,3 +121,16 @@ test('budget handles euros and inclusive cutoffs without hiding unpriced offers'
   assert.equal(parsed.budget,0)
   assert.deepEqual(parsed.times,initial.times)
 })
+
+test('every advertised rate identifies AI billing and distinguishes capacity examples',()=>{
+  const plans=new Map(providers.filter(p=>p.comparison).map(p=>[p.id,p.comparison]))
+  for(const c of plans.values()){
+    assert.match(c.usage,/AI/)
+    assert.ok(c.agents && c.capacity)
+    if(c.billing==='separate')assert.match(c.usage,/separate/)
+    if(c.billing==='unknown')assert.match(c.usage,/Check/)
+  }
+  assert.match(plans.get('ai-agent-teams').agents,/light-duty.*example/)
+  assert.equal(plans.get('cloudways').agents,'1 agent')
+  assert.equal(plans.get('hostinger-managed-apps').billing,'credits')
+})

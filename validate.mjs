@@ -33,7 +33,8 @@ export function validate(data) {
     if(p.comparison){
       const c=p.comparison
       date(c.reviewed)
-      checkText(c.plan,c.term,c.pricing,c.growth)
+      checkText(c.plan,c.term,c.pricing,c.growth,c.usage,c.agents,c.capacity)
+      assert(['included','credits','separate','unknown'].includes(c.billing))
       assert(['USD','EUR'].includes(c.currency))
       assert(c.monthly===null||(Number.isFinite(c.monthly)&&c.monthly>=0))
       assert(Array.isArray(c.steps)&&c.steps.length===4)

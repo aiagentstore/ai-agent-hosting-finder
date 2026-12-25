@@ -151,9 +151,9 @@ export function world(canvas,onSelect,change){
       p.z=z;p.r=r;p.focus=p.id===view.host
       if(p.focus)p.r=Math.max(r*1.45,Math.min(width,height)*.082)
       p.r=Math.min(p.r,Math.min(width,height)*(p.focus?.128:.055))
-      p.label=p.focus||(!phone&&(width*height>265000||p.i%4!==2))||(phone&&p.i%3===1&&height>290)
-      p.half=Math.max(p.r*(p.focus?1.77:1)+3,p.label?p.name.length*(p.focus?4:3.25)+6:0)
-      p.top=p.r+4;p.bottom=p.r+(p.label?41:5)
+      p.label=p.focus||(!phone&&(width*height>265000||p.i%4!==2))||(phone&&p.i%4===1&&height>290)
+      p.half=Math.max(p.r*(p.focus?1.77:1)+3,p.label?Math.max(phone?56:52,p.name.length*(p.focus?4:3.25)+6):0)
+      p.top=p.r+4;p.bottom=p.r+(p.label?56:5)
     }
     // Screen-space collision pass keeps coincident evidence vectors separately selectable.
     for(let step=0;step<55;step++){
@@ -264,7 +264,11 @@ export function world(canvas,onSelect,change){
       const price=p.item.quote
       ctx.font='550 11px system-ui'
       ctx.fillStyle=p.item.over?'#ffb998':focus?'#84ffe3':'#c6def2'
-      ctx.fillText((p.item.over?'↑ ':'')+price.label+price.term,tx,ty+21)
+      const c=p.item.p.comparison
+      const usage={included:'AI incl.',credits:'AI credits',separate:'AI extra',unknown:'AI ?'}[c?.billing]??'AI ?'
+      const limit=Math.max(100,p.half*2-4)
+      ctx.fillText((p.item.over?'↑ ':'')+price.label+price.term+' · '+usage,tx,ty+20,limit)
+      ctx.fillText((c?.agents??'Agent count unknown').replace('10+ light-duty agents (example)','e.g. 10+ light agents').replace('1 personal agent example','e.g. 1 personal agent').replace('Agent count unknown','Agents unverified'),tx,ty+34,limit)
       ctx.shadowBlur=0
     }
   }

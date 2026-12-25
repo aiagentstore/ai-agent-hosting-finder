@@ -126,7 +126,9 @@ async function start(){
     drawTrend($('#timeline'),p,state)
     el('small','Compare time estimates ›',$('#timeline'))
     const rate=$('#rate')
-    rate.textContent=quote.label+quote.term+(over?' · Over budget':' · Price details')+'  ›'
+    rate.replaceChildren()
+    el('strong',quote.label+quote.term+' · '+(p.comparison?.usage??'Check AI fees')+'  ›',rate)
+    el('span',(p.comparison?.agents??'Agent count unknown')+(over?' · Over budget':''),rate)
     rate.classList.toggle('over',over)
     rate.onclick=()=>terms(3)
     $('#metrics').replaceChildren()
@@ -158,6 +160,8 @@ async function start(){
         btn.setAttribute('aria-pressed',row===selected)
         el('span',row.p.name,btn)
         const price=el('small',row.quote.label+row.quote.term+(row.over?' · Over':''),btn)
+        el('span',row.p.comparison?.usage??'Check AI fees',price)
+        el('span',row.p.comparison?.agents??'Agent count unknown',price)
         price.classList.toggle('over',row.over)
         el('small','~'+row.values[0],btn)
         el('strong',row.coverage===null?'—':row.coverage+'%',btn)
@@ -275,8 +279,10 @@ async function start(){
     }
     if(i===3){
       if(!c){el('p','No offer verified yet.',body);return}
+      el('h3',quote.label+quote.term+' · '+c.plan+' · '+c.usage,body)
+      el('strong',c.agents,body)
+      el('p',c.capacity,body)
       el('p',c.growth,body)
-      el('h3',quote.label+quote.term+' · '+c.plan,body)
       el('p',c.term+' · '+c.pricing,body)
       el('p','Budget compares published base rates for these example plans. Other tools, setup, taxes and usage can cost extra. Capabilities may require another tier or runtime.',body)
       if(c.currency==='EUR'){
@@ -366,7 +372,7 @@ async function start(){
       el('p',descriptions[i],body)
     })
     el('h3','Monthly budget',body)
-    el('p','The cap dims plans above your budget. Unknown prices remain visible. Rates are monthly examples, including prepaid (*) and 30-day offers. Open Price details for terms. Model use, servers and taxes may add cost.',body)
+    el('p','The cap dims plans above your budget. Unknown prices remain visible. Rates are monthly examples, including prepaid (*) and 30-day offers. Select the rate for terms. AI separate means you supply model access. Starter credits may run out. Agent examples depend on workload. Model use, servers and taxes may add cost.',body)
     el('p','Euro offers use the ECB rate on '+fx.date+' of $'+fx.eurUsd+' per euro.',body)
     el('h3','Priority match',body)
     el('p','Each slider weights five questions from 0 to 10. Zero skips them. Only listed answers earn points. Divide earned points by all active weights across the questions. Select any slider title to inspect its evidence. Unknown means unverified.',body)

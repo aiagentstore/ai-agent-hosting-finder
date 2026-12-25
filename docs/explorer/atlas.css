@@ -281,3 +281,7 @@ dialog .trendLabels{max-width:390px;margin:auto;font-size:13px}
 #content .pairTeam{display:flex;gap:6px;margin-bottom:8px;align-items:center}
 #content .pairTeam button,#content .pairTeam select{flex:1;min-width:0;margin:0;padding:0 6px;font-size:13px;border:1px solid var(--line);border-radius:10px;height:36px}
 #content .pairTeam [aria-pressed=true]{color:var(--mint);background:#193840}
+#rate{display:block;text-align:left;line-height:1.55}
+#rate span,#rows small span{display:block;font-weight:450;color:#d0def0;font-size:12px}
+#rows button{grid-template-columns:1.3fr 1.65fr 1fr 44px}
+@media(max-width:600px){#rows button{grid-template-columns:1.1fr 1.4fr .75fr 34px}#rows small span{font-size:11px}}

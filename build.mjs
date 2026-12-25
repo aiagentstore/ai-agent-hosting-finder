@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
+import {price} from './docs/explorer/model.mjs'
 import {validate} from './validate.mjs'
 import {escape,profile,guide,state} from './sections.mjs'
 
@@ -59,6 +60,7 @@ ${Object.entries(groups).map(([group,items],i) =>
 ${providers.map(p => `<article data-planned="${p.roadmap.map(item=>item.id).join(',')}"><div class="row"><h3>${escape(p.name)}</h3><span class="score"></span></div>
 ${p.name!==p.vendor?`<small>BY ${escape(p.vendor.toUpperCase())}</small>`:''}
 <p>${escape(p.summary)}</p><p class="limit">${escape(p.limit)}</p>
+${p.comparison?`<p><b>${escape(price(p).label+price(p).term)} · ${escape(p.comparison.usage)}</b><br>${escape(p.comparison.agents)} · ${escape(p.comparison.term)}<br><small>${escape(p.comparison.pricing)} ${escape(p.comparison.capacity)}</small></p>`:''}
 <div class="matches"></div><p class="unknown"></p>
 <details><summary>All documented features (${Object.keys(p.features).length})</summary>
 ${profile(data,p)}</details>
@@ -71,6 +73,11 @@ writeFileSync('docs/index.html',html)
 const matrix = ['# AI agent hosting comparison', '',
   `Reviewed ${reviewed} by AI Agent Store, which makes AI Agent Teams. Each listing links to provider documentation or a related page for maintainer-reviewed features. Conditional entries depend on eligibility. See the [feature guide](AI-AGENT-TEAMS.md) for evidence and limits. A dash means unknown. Coverage varies by provider. Confirm the combination and plan with the vendor before buying.`, '',
   '[Find a host](https://aiagentstore.github.io/ai-agent-hosting-finder/) · [Read the evidence notes](docs/providers.json)']
+matrix.push('', '## What the starting price covers', '', 'Examples vary by workload. A server or an app may support several roles. Check concurrency and renewals. Separate AI requires your own model access. An asterisk marks prepaid offers.', '', '| Plan | Base rate | AI usage | Agent capacity | Terms |', '|---|---|---|---|---|')
+for(const p of providers.filter(p=>p.comparison)){
+  const c=p.comparison,q=price(p)
+  matrix.push(`| [${p.name} · ${c.plan}](${c.sources[0]}) | ${q.label}${q.term} | ${c.usage} | ${c.agents}. ${c.capacity} | ${c.term}. ${c.pricing} |`)
+}
 for (const [group, items] of Object.entries(groups)) {
   matrix.push('', '## ' + group, '', '| Capability | ' + providers.map(p => p.name).join(' | ') + ' |',
     '|---|' + '---|'.repeat(providers.length))

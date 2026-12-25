@@ -1858,7 +1858,11 @@
           "https://aiagentstore.ai/agent-teams/business",
           "https://aiagentstore.ai/agent-teams/business/features",
           "https://aiagentstore.ai/white-label-agent-teams/features"
-        ]
+        ],
+        "billing": "included",
+        "usage": "Weekly AI included",
+        "agents": "10+ light-duty agents (example)",
+        "capacity": "One computer shares a weekly allowance across agents. Browser work and heavier tasks reduce how many can work at once."
       }
     },
     {
@@ -2061,8 +2065,14 @@
         ],
         "sources": [
           "https://clawhosters.com/docs/billing-overview",
-          "https://clawhosters.com/docs/scaling"
-        ]
+          "https://clawhosters.com/docs/scaling",
+          "https://clawhosters.com/blog/posts/openclaw-multi-agent-workflow",
+          "https://clawhosters.com/"
+        ],
+        "billing": "included",
+        "usage": "AI included",
+        "agents": "Multiple possible",
+        "capacity": "OpenClaw supports separate roles on one instance. Confirm the workload that fits Budget."
       }
     },
     {
@@ -2320,7 +2330,11 @@
           "https://www.hostinger.com/managed-openclaw",
           "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/",
           "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/"
-        ]
+        ],
+        "billing": "credits",
+        "usage": "AI starter credits",
+        "agents": "Multiple possible",
+        "capacity": "One app per VM. OpenClaw supports several agents within that app. Check the starting balance, renewal and memory before sizing a team."
       }
     },
     {
@@ -2488,7 +2502,11 @@
         "sources": [
           "https://xcloud.host/reseller-hosting/",
           "https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/"
-        ]
+        ],
+        "billing": "unknown",
+        "usage": "Check AI fees",
+        "agents": "Agent count unknown",
+        "capacity": "This panel covers sales of up to 25 servers. Compute is extra. Verify agent density and model billing for each deployment."
       }
     },
     {
@@ -2600,7 +2618,11 @@
         "sources": [
           "https://www.cloudways.com/en/managed-ai-agents/openclaw.php",
           "https://support.cloudways.com/en/articles/15799891-how-to-choose-the-right-instance-size-for-your-managed-ai-agent-on-cloudways"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "1 agent",
+        "capacity": "One active agent per plan. Budget for another instance for each additional agent."
       }
     },
     {
@@ -2710,7 +2732,11 @@
         ],
         "sources": [
           "https://bearhost.com/openclaw-hosting"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "One dedicated instance. Check how many roles can share it."
       }
     },
     {
@@ -2821,7 +2847,11 @@
         ],
         "sources": [
           "https://oneclickclaw.io/openclaw"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "One dedicated server. Confirm the memory needed for additional agents."
       }
     },
     {
@@ -2898,7 +2928,11 @@
         ],
         "sources": [
           "https://wpmudev.com/openclaw-hosting/"
-        ]
+        ],
+        "billing": "unknown",
+        "usage": "Check AI fees",
+        "agents": "Resource-based",
+        "capacity": "Multiple agents share the server. No fixed count is advertised. Confirm model charges."
       }
     },
     {
@@ -3008,7 +3042,11 @@
         ],
         "sources": [
           "https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Multiple possible",
+        "capacity": "Multi-agent routing is documented. Confirm capacity for the VPS size and region."
       }
     },
     {
@@ -3096,7 +3134,11 @@
         ],
         "sources": [
           "https://www.hermify.io/en/hermes-agent-hosting"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "Check the Starter allowance for persistent agents before adding a second role."
       }
     },
     {
@@ -3196,7 +3238,11 @@
         ],
         "sources": [
           "https://zap-hosting.com/en/hermes-agent-hosting"
-        ]
+        ],
+        "billing": "included",
+        "usage": "500k AI tokens/mo",
+        "agents": "Agent count unknown",
+        "capacity": "The token budget limits model usage. Verify concurrent agent capacity separately."
       }
     },
     {
@@ -3318,7 +3364,11 @@
         ],
         "sources": [
           "https://openhosst.com/hermes-agent-hosting"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "1 personal agent example",
+        "capacity": "The server guide describes a personal agent with several chat channels. Confirm capacity for more."
       }
     },
     {
@@ -3406,7 +3456,11 @@
         ],
         "sources": [
           "https://hostingsurge.com/hermes-agent-hosting"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "One isolated instance. Check whether more agents require additional instances."
       }
     },
     {
@@ -3505,7 +3559,11 @@
         ],
         "sources": [
           "https://corehost.io/apps/openclaw"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "Confirm how many OpenClaw roles can run on the selected server size."
       }
     },
     {
@@ -3637,7 +3695,11 @@
         ],
         "sources": [
           "https://www.nova.host/openclaw-hosting"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "1 isolated agent",
+        "capacity": "The tiers describe one agent. Confirm costs for additional agents."
       }
     },
     {
@@ -3736,7 +3798,11 @@
         ],
         "sources": [
           "https://www.goclaw.app/openclaw-hosting"
-        ]
+        ],
+        "billing": "included",
+        "usage": "7,000 AI credits/mo",
+        "agents": "1 bot per instance",
+        "capacity": "Each bot runs in isolation. Check whether additional bots need another subscription."
       }
     },
     {
@@ -3825,7 +3891,11 @@
         "sources": [
           "https://www.getclaw.me/pricing",
           "https://www.getclaw.me/"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "Confirm how many independent agents Lite supports."
       }
     },
     {
@@ -3902,7 +3972,11 @@
         ],
         "sources": [
           "https://deploycloud.ai/index.html"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Agent count unknown",
+        "capacity": "One managed instance per account. Verify how many bots can share it."
       }
     },
     {
@@ -4002,7 +4076,11 @@
         "sources": [
           "https://www.molted.net/white-label-ai-agent-hosting",
           "https://www.molted.net/pricing"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "1 small agent",
+        "capacity": "The rate is per agent. Multiply by the number of small agents before adding usage."
       }
     },
     {
@@ -4090,7 +4168,11 @@
         ],
         "sources": [
           "https://deployclaw.com/pricing"
-        ]
+        ],
+        "billing": "separate",
+        "usage": "AI separate",
+        "agents": "Depends on server",
+        "capacity": "Management covers one server. Confirm agent capacity on the hardware you supply."
       }
     }
   ],

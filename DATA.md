@@ -68,3 +68,5 @@ These adjustable defaults are illustrative minutes chosen for planning. No stopw
 - The time coordinate uses the estimate midpoint, scaled as 20 × log₂(1 + minutes / 10) and capped at 100. The other coordinates use listed checks divided by total checks. The metric definitions are in [model.mjs](docs/explorer/model.mjs). A platform-level check can depend on a specific runtime such as Paperclip. Runtime availability and pricing for the selected setup need separate confirmation.
 
 The URL fragment stores the role count, layout, optional capacity change, eight minute assumptions, budget, priorities, camera and optional comparison host. Changing a scenario never modifies catalog data.
+
+Each comparison includes `billing` (included allowance, starter credits, separate model access or unknown, encoded as included/credits/separate/unknown), a short `usage` label, `agents` for the plan example or limit, and `capacity` explaining concurrency and other constraints. Source both model and capacity claims in `sources`. Keep examples distinct from limits. Use “Agent count unknown” when only an instance count is documented.
