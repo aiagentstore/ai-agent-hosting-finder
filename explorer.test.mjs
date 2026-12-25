@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {isDeepStrictEqual} from 'node:util'
 import {readFileSync} from 'node:fs'
 import {initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
-import {camera,chart} from './docs/explorer/world.mjs'
+import {axisColors,camera,chart} from './docs/explorer/world.mjs'
 const {providers,capabilities}=JSON.parse(readFileSync('docs/providers.json'))
 
 test('map questions have published evidence and equal weight capacity',()=>{
@@ -188,10 +189,29 @@ test('each dashed guide ends on the matching axis at the selected score',()=>{
     const plot=chart({...initial,yaw,pitch,zoom},data,frame)
     for(const vector of [[0,0,0],[1,1,1],[.25,.7,.5],...data.map(plot.normalize)]){
       const [x,y,z]=vector
-      assert.deepEqual(plot.guidePoints(vector),[
+      assert.deepEqual(plot.guides(vector).marks,[
         plot.project([x,0,0]),plot.project([0,y,0]),plot.project([0,0,z])
       ])
     }
+  }
+})
+test('guide paths change one 3D coordinate at a time through rotation and zoom',()=>{
+  const data=providers.map(p=>measure(p,initial.weights))
+  for(const [yaw,pitch,zoom] of [[34,29,100],[-45,20,100],[93,-30,180],[0,0,65],[180,70,100]]){
+    const {guides,project}=chart({...initial,yaw,pitch,zoom},data,frame)
+    for(const [x,y,z] of [[1,1,1],[.25,.7,.5],[1,1,4/7]]){
+      const {segments,marks,floor,side}=guides([x,y,z])
+      const point=project([x,y,z])
+      assert.deepEqual(floor,project([x,0,z]))
+      // Either face can carry the Y guide. The bend must preserve height.
+      assert(isDeepStrictEqual(side,project([x,y,0]))||isDeepStrictEqual(side,project([0,y,z])))
+      assert.deepEqual(segments.map(([a,b])=>[a,b]),[
+        [point,floor],[floor,marks[0]],[floor,marks[2]],[point,side],[side,marks[1]]
+      ])
+      assert.deepEqual(segments.slice(1).map(s=>s[2]),[axisColors[0],axisColors[2],axisColors[1],axisColors[1]])
+    }
+    for(const vector of [[0,0,0],[1,0,0],[0,1,0],[0,0,1]])assert.deepEqual(guides(vector).segments,[])
+    for(const vector of [[1,0,1],[0,1,1],[1,1,0]])assert.equal(guides(vector).segments.length,2)
   }
 })
 test('faster setup, more team tools and more control all extend farther along their arrows',()=>{

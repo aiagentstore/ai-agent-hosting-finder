@@ -138,9 +138,25 @@ export function chart(view,items,{left,right,top,bottom}){
     const f=Math.min(1,dx?((dx>0?right:left)-ox)/dx:1,dy?((dy>0?bottom:top)-oy)/dy:1)
     return [ox+dx*f,oy+dy*f]
   }
-  // Project each score on its own axis before applying the camera and clipping.
-  const guidePoints=vector=>basis.map((axis,i)=>project(axis.map(n=>n*vector[i])))
-  return {normalize,project,guidePoints,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
+  // Build right angles in model space. Projecting a screen-space perpendicular
+  // would shift the reading when the viewer rotates the camera.
+  function guides([x,y,z]){
+    const point=project([x,y,z]),floor=project([x,0,z])
+    const marks=[project([x,0,0]),project([0,y,0]),project([0,0,z])]
+    const segments=[]
+    // X and Z share the drop to the floor. Skip legs that retrace an axis.
+    if(y && (x||z))segments.push([point,floor,'#e1ebff'])
+    if(x && z){
+      segments.push([floor,marks[0],axisColors[0]],[floor,marks[2],axisColors[2]])
+    }
+    // Keep the bend on the same side of the Y axis as the selected point.
+    const viaX=Math.abs(x*vectors[0][0])>=Math.abs(z*vectors[2][0])
+    const side=project(viaX?[x,y,0]:[0,y,z])
+    if(y && (viaX?z:x))segments.push([point,side,axisColors[1]])
+    if(y && (viaX?x:z))segments.push([side,marks[1],axisColors[1]])
+    return {marks,segments,floor,side}
+  }
+  return {normalize,project,guides,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
 }
 function line(ctx,[x,y],[u,v],color,width=1){
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v)
@@ -196,13 +212,18 @@ export function world(canvas,onSelect,change){
     projection=chart(view,points.map(p=>p.item),{left:left+margin,right:right-margin,top:top+20,bottom:bottom-26})
     projection.bounds={left,right,top,bottom}
     const {origin,ends,normalize,project,high,low}=projection
+    const focus=points.find(p=>p.id===view.host)
+    const scores=focus && normalize(focus.item)
+    const guides=scores&&projection.guides(scores)
+    projection.guidesForSelection=guides
     const labels=[low===high?'Same setup time':'Faster setup','More team tools','More control']
     // Reserve room for the arrowheads and captions, including edge-on views.
     const reserved=[]
     ctx.font=badgeFont
     ends.forEach(([x,y],i)=>{
       const dx=x-origin[0],dy=y-origin[1],length=Math.hypot(dx,dy)
-      const text='XYZ'[i]+' · '+labels[i]
+      const value=scores?.[i]===1&&Math.hypot(guides.marks[i][0]-x,guides.marks[i][1]-y)<1?' · '+focus.item.values[i].replace(' of ','/') : ''
+      const text='XYZ'[i]+' · '+labels[i]+value
       const half=Math.ceil(ctx.measureText(text).width/2)+8
       const tag={x:clamp(x,left+half,right-half),y:clamp(y,top+12,bottom-12),half,top:14,bottom:14,text,i}
       if(length<36)tag.y=clamp(origin[1]+31,top+12,bottom-12)
@@ -225,8 +246,25 @@ export function world(canvas,onSelect,change){
       p.half=Math.max(p.r*(p.focus?1.77:1)+3,p.label?Math.max(phone?56:52,p.name.length*(p.focus?4:3.25)+6):0)
       p.top=p.r+4;p.bottom=p.r+(p.label?29+14*p.item.quote.lines.length:5)
     }
-    const blocked=[...reserved,{x:origin[0],y:origin[1],half:13,top:13,bottom:13}]
+    // Place small value labels at intermediate ticks without covering the ends.
+    const corners=guides?[...guides.marks,guides.floor,guides.side]:[]
+    guides?.marks.forEach(([x,y],i)=>{
+      if(scores[i]===1||x<left||x>right||y<top||y>bottom)return
+      const text=focus.item.values[i].replace(' of ','/')
+      const half=Math.ceil(ctx.measureText(text).width/2)+7
+      const offsets=i===1?[[-half-9,0],[half+9,0]]:[[0,20],[0,-20]]
+      for(const [dx,dy] of offsets){
+        const tx=x+dx,ty=y+dy
+        if(tx-half<left||tx+half>right||ty-12<top||ty+12>bottom)continue
+        if([focus.anchor,...corners].some(([u,v])=>Math.abs(u-tx)<half+7&&Math.abs(v-ty)<18))continue
+        if(reserved.some(q=>Math.abs(q.x-tx)<q.half+half+4&&Math.abs(q.y-ty)<28))continue
+        reserved.push({x:tx,y:ty,half,top:14,bottom:14,text,i})
+        break
+      }
+    })
     if(view.exact)return
+    const blocked=[...reserved,{x:origin[0],y:origin[1],half:13,top:13,bottom:13}]
+    for(const [x,y] of corners)blocked.push({x,y,half:6,top:6,bottom:6})
     // Prioritize nearby placements. When hosts tie, shorten or hide a
     // secondary label before moving its planet far from the plotted point.
     const placed=blocked
@@ -270,6 +308,7 @@ export function world(canvas,onSelect,change){
       line(ctx,project([n,0,0]),project([n,0,1]),'#c6dcff30')
       line(ctx,project([0,0,n]),project([1,0,n]),'#c6dcff30')
     }
+    const active=targets.find(p=>p.focus)
     ends.forEach((end,i)=>{
       const color=axisColors[i],dx=end[0]-origin[0],dy=end[1]-origin[1]
       const len=Math.hypot(dx,dy)
@@ -277,8 +316,10 @@ export function world(canvas,onSelect,change){
       const u=dx/len,v=dy/len
       line(ctx,origin,end,color+'30',6)
       line(ctx,origin,end,color+'e6',1.8)
-      for(let j=1;j<5;j++){
-        const x=origin[0]+dx*j/5,y=origin[1]+dy*j/5
+      const ticks=active?.item.records[i-1]?.length||5
+      for(let j=1;j<ticks;j++){
+        const [x,y]=project(basis[i].map(n=>n*j/ticks))
+        if(Math.hypot(x-origin[0],y-origin[1])>=len)break
         line(ctx,[x-v*3,y+u*3],[x+v*3,y-u*3],color,1.3)
       }
       const offset=Math.min(len*.5,Math.min(tags[i].half/Math.abs(u),12/Math.abs(v))+6)
@@ -287,13 +328,16 @@ export function world(canvas,onSelect,change){
     })
     dot(ctx,origin,5,'#93a9c5')
     dot(ctx,origin,3,'#09162a')
-    const active=targets.find(p=>p.focus)
     if(active){
-      const marks=projection.guidePoints(active.vector)
-      marks.forEach(mark=>line(ctx,mark,active.anchor,'#061021b8',3.5))
+      const {marks,segments,floor,side}=projection.guidesForSelection
+      for(const [a,b] of segments)line(ctx,a,b,'#061021b8',3.5)
       ctx.setLineDash([5,4])
-      marks.forEach((mark,i)=>line(ctx,mark,active.anchor,axisColors[i],1.6))
+      for(const [a,b,color] of segments)line(ctx,a,b,color,1.6)
       ctx.setLineDash([])
+      if(active.vector.every(n=>n>0)){
+        dot(ctx,floor,2.8,'#e1ebff')
+        dot(ctx,side,2.8,axisColors[1])
+      }
       marks.forEach((mark,i)=>{
         if(active.vector[i]===0)return
         dot(ctx,mark,5,'#09162a')
