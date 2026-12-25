@@ -9,10 +9,87 @@ export const priorities = [
   ['Mobile access', ['mobile-web','mobile-layout','android','ios','channels']],
   ['Business operations', ['workspace','tasks','approvals','business','billing']]
 ]
-export const axes = ['Agent capabilities','Infrastructure','Business tools']
-// Stable URL order. Visually group sliders by their axis in the UI.
-export const axisOf = [0,0,1,1,2,2,0,2]
-const maximum = axes.map((_,axis)=>priorities.reduce((n,[,ids],i)=>n+(axisOf[i]===axis?10*ids.length:0),0))
+// Coordinates stay fixed when the viewer changes personal priorities.
+export const axes = ['Launch & scaling time','Team orchestration','Control & flexibility']
+export const duties = [
+  'Launch · Arrange your own server',
+  'Launch · Connect a separate model account',
+  'Scale · Source extra capacity outside the host',
+  'Scale · Move existing agent data yourself'
+]
+export const teamChecks=[
+  ['Delegate to helper agents','native-tools'],
+  ['Manager-led coordination','manager'],
+  ['Agent-to-agent conversations','conversations'],
+  ['Shared tasks and handoffs','tasks'],
+  ['Owner blocker queue','blockers'],
+  ['Human approval of actions','approvals'],
+  ['Agent suggestions','suggestions'],
+  ['Independent oversight','observers'],
+  ['Daily team conversation summaries','daily-news']
+]
+export const controlChecks=[
+  ['Shell access','ssh','terminal'],
+  ['Bring a model key','keys'],
+  ['Choose between runtimes','openclaw','hermes','paperclip'],
+  ['Start and stop the instance','lifecycle'],
+  ['Run a Docker application','docker'],
+  ['Manage workspace files','workspace-files'],
+  ['Connect a local model','local']
+]
+export const fx={eurUsd:1.0695,date:'2026-12-24',source:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'}
+export const noLimit=255
+export function price(p){
+  const c=p.comparison
+  if(c?.monthly==null)return {usd:null,label:'Check price',term:''}
+  const eur=c.currency==='EUR'
+  const usd=Math.round(c.monthly*(eur?fx.eurUsd:1)*100)/100
+  const label=(eur?'€':'$')+c.monthly.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(c.monthly)?0:2})
+  const term=c.term==='Per 30 days'?'/30d':c.term.startsWith('Per agent')?'/agent':c.term.includes('prepa')?'/mo*':'/mo'
+  return {usd,label,term}
+}
+export function dimension(p,checks){
+  return checks.map(([name,...ids])=>{
+    const candidates=ids.filter(id=>statusOf(p,id)==='listed')
+    const needed=ids.includes('paperclip')?2:1
+    const met=candidates.length>=needed
+    const conditional=!met&&ids.some(id=>statusOf(p,id)==='conditional')
+    return {name,ids:met?candidates:ids,status:met?'listed':conditional?'conditional':'unknown'}
+  })
+}
+// Scenario assumptions in minutes. No provider-specific speed bonuses.
+export const timeInputs=['First role','Arrange a server','Connect model account','Each extra role','Test each connection','Wire each manual connection','Source extra capacity','Move data manually']
+export const defaults=[5,15,5,3,1,4,15,20]
+export function estimate(p,view=initial,n=view.roles){
+  const [base,server,model,role,test,wire,expand,move]=view.times
+  const steps=p.comparison?.steps??duties.map(()=>'unknown')
+  const shared=['manager','tasks'].every(k=>statusOf(p,k)==='listed')
+  const links=view.mesh?n*(n-1)/2:n-1
+  const costs=[server,model,expand,move]
+  const add=(start,end,high)=>steps.reduce((sum,key,i)=>
+    sum+(i>=start&&i<end&&(key==='customer'||(high&&key==='unknown'))?costs[i]:0),0)
+  const launch=[false,true].map(high=>base+add(0,2,high))
+  const scale=[false,true].map(high=>n>1&&view.grow?add(2,4,high):0)
+  const configure=(n-1)*role
+  const sharedTime=links*test
+  const manualTime=links*(test+wire)
+  const low=launch[0]+configure+sharedTime+scale[0]
+  const high=launch[1]+configure+(shared?sharedTime:manualTime)+scale[1]
+  return {low,high,launch,scale,links,shared,configure,sharedTime,manualTime}
+}
+export const minutes=(low,high=low)=>low+(high===low?'':'–'+high)+' min'
+export function position(p,view=initial){
+  const steps=p.comparison?.steps??duties.map(()=>'unknown')
+  const timing=estimate(p,view)
+  const {low,high}=timing
+  const records=[dimension(p,teamChecks),dimension(p,controlChecks)]
+  const counts=records.map(list=>list.filter(q=>q.status==='listed').length)
+  // Log scale keeps both a short setup and a multi-hour build readable.
+  const x=Math.min(100,Math.log2(1+(low+high)/20)*20)
+  const coordinates=[x,...records.map((list,i)=>Math.round(100*counts[i]/list.length))]
+  const values=[minutes(low,high),...records.map((list,i)=>counts[i]+' of '+list.length)]
+  return {coordinates,values,steps,records,timing}
+}
 export const presets = {
   'Balanced':[6,6,6,6,6,6,6,6],
   'Personal assistant':[9,10,1,6,0,7,9,1],
@@ -23,9 +100,10 @@ export const presets = {
   'Mobile only':[0,0,0,0,0,0,10,0],
   'Business only':[0,0,0,0,0,0,0,10]
 }
-export const initial = {weights:presets.Balanced, host:'ai-agent-teams',yaw:24,pitch:-23,zoom:100,list:false}
+export const initial = {weights:presets.Balanced, host:'ai-agent-teams',yaw:-34,pitch:-25,budget:noLimit,roles:5,mesh:true,grow:false,times:defaults,zoom:100,list:false}
 export function readView(hash,providers){
   const params=new URLSearchParams(hash.replace(/^#/,''))
+  const times=params.get('times')?.split(',')||[]
   const weights=params.get('w')?.split(',') || []
   if(weights.length===6)weights.push('0','0')
   const number=(key,min,max)=>/^(-?\d+)$/.test(params.get(key)) ?
@@ -33,12 +111,19 @@ export function readView(hash,providers){
   return {
     weights:weights.length===priorities.length && weights.every(w=>/^(\d|10)$/.test(w)) ? weights.map(Number) : [...initial.weights],
     host:providers.find(p=>p.id===params.get('host'))?.id || initial.host,
-    yaw:number('yaw',-180,180),pitch:number('pitch',-70,70),zoom:number('zoom',65,180),list:params.get('view')==='list'
+    roles:number('roles',1,12),mesh:params.get('layout')!=='lead',grow:params.get('grow')==='1',
+    times:times.length===defaults.length&&times.every(t=>/^\d{1,2}$/.test(t))?times.map(Number):[...defaults],
+    budget:number('budget',0,noLimit),yaw:number('yaw',-180,180),pitch:number('pitch',-70,70),zoom:number('zoom',65,180),list:params.get('view')==='list'
   }
 }
 export function link(view){
   const parts=['host='+view.host,'w='+view.weights.join(',')]
   for(const key of ['yaw','pitch','zoom']) if(view[key]!==initial[key]) parts.push(key+'='+Math.round(view[key]))
+  if(view.budget!=null&&view.budget!==noLimit)parts.push('budget='+view.budget)
+  if(view.roles!==initial.roles)parts.push('roles='+view.roles)
+  if(!view.mesh)parts.push('layout=lead')
+  if(view.grow)parts.push('grow=1')
+  if(String(view.times)!==String(defaults))parts.push('times='+view.times.join(','))
   if(view.list) parts.push('view=list')
   return '#'+parts.join('&')
 }
@@ -46,8 +131,8 @@ export function statusOf(p,id){
   if(Object.hasOwn(p.features,id))return p.details[id].availability
   return p.roadmap?.some(item=>item.id===id)?'planned':'unknown'
 }
-export function measure(p,weights){
-  const coordinates=[0,0,0], matches=[],unknown=[],conditional=[],planned=[]
+export function measure(p,weights,view=initial){
+  const matches=[],unknown=[],conditional=[],planned=[]
   let total=0,earned=0
   priorities.forEach(([,ids],i)=>{
     const w=weights[i]
@@ -60,10 +145,9 @@ export function measure(p,weights){
       if(status==='conditional'){ conditional.push(id); continue }
       matches.push(id)
       earned+=w
-      coordinates[axisOf[i]]+=w
     }
   })
-  // Normalize axes to a common 0–100 scale without changing coverage weights.
-  maximum.forEach((max,i)=>coordinates[i]=Math.round(100*coordinates[i]/max))
-  return {p,coordinates,matches,conditional,unknown,planned,coverage:total?Math.round(100*earned/total):null}
+  const quote=price(p)
+  const over=view.budget<noLimit&&quote.usd!==null&&quote.usd>view.budget
+  return {p,...position(p,view),quote,over,matches,conditional,unknown,planned,coverage:total?Math.round(100*earned/total):null}
 }

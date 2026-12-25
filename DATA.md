@@ -50,3 +50,21 @@ Run `node --test` and `node build.mjs` before submitting. Include the generated 
 Each priority has five distinct capability IDs. Keep the first six URL weights in their original order. Mobile access and business operations occupy slots seven and eight. Older six-weight links open with both new sliders off. Android and messaging integrations moved from voice and teamwork to mobile access. Spoken replies and team voice now fill those two places, so a saved view can show different coverage. Android and iOS mean the provider’s own app. A third-party messaging integration earns only the messaging point. Phone browser access needs evidence of using the service on a phone. A phone-specific web layout needs separate evidence of adapted controls.
 
 The atlas exposes roadmap announcements separately as planned, including when another provider already lists the capability. No announcement counts as an available feature.
+
+## Launch and scaling model
+
+The optional `provider.comparison` entry describes one example plan. Record its plan name, monthly base amount (`monthly` or null if unverified), currency, term, pricing caveats, growth path, original sources and review date. The first source covers pricing. The four `steps` values describe arranging a server, connecting an external model account, sourcing expansion capacity outside the host and migrating data manually, in that order. Use `customer` for work the customer must do, `host` when the path avoids that extra task, and `unknown` when the evidence is insufficient. Verify pricing, terms and expansion separately. Never infer automatic migration from a list of plans.
+
+The budget compares published examples, including prepaid monthly equivalents and rates per 30 days or per agent. It does not compute total spend. Unpriced offers stay visible. The table stores native currency. The USD filter uses the dated [ECB reference rate](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) in [model.mjs](docs/explorer/model.mjs), rounding to cents.
+
+### Estimated time
+
+These adjustable defaults are illustrative minutes chosen for planning. No stopwatch trials or provider-specific speed measurements informed them.
+
+- Start with 5 minutes for the first role. Add 15 to arrange an external server and 5 for an external model account where required.
+- Add 3 minutes per additional role. With N roles, a lead requires N − 1 connections and all pairs require N × (N − 1) / 2. Each connection is tested once for 1 minute.
+- Where both manager coordination and shared tasks are documented, assume the shared workflow routes handoffs after role setup. Otherwise show a range from shared routing to 4 extra minutes of manual configuration per connection. A range describes alternative scenarios. Unknown routing support does not establish a limitation. Review runtime compatibility and permissions before relying on either path.
+- If the user includes a capacity increase with two or more roles, add 15 minutes for external capacity and 20 for manual data transfer where required. For each unresolved duty, include its time only at the high end. No increase is assumed by default.
+- The time coordinate uses the estimate midpoint, scaled as 20 × log₂(1 + minutes / 10) and capped at 100. The other coordinates use listed checks divided by total checks. The metric definitions are in [model.mjs](docs/explorer/model.mjs). A platform-level check can depend on a specific runtime such as Paperclip. Runtime availability and pricing for the selected setup need separate confirmation.
+
+The URL fragment stores the role count, layout, optional capacity change, eight minute assumptions, budget, priorities, camera and optional comparison host. Changing a scenario never modifies catalog data.

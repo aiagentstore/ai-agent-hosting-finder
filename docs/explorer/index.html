@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Atlas · Explore AI agent hosting in 3D</title>
-<meta name="description" content="Map OpenClaw, Hermes and Paperclip hosts in 3D. Set priorities, compare documented capabilities and share your own view.">
+<meta name="description" content="Map OpenClaw, Hermes and Paperclip hosts in 3D. Compare launch and scaling effort, team orchestration, control and monthly prices.">
 <meta name="theme-color" content="#070b16">
 <meta property="og:title" content="Agent Atlas · A 3D map of AI agent hosting">
 <meta property="og:description" content="Pick your priorities. Explore the planets. Share your own comparison.">
@@ -25,6 +25,7 @@
 <section id="sky" aria-label="Map of hosting providers">
 <canvas id="space" tabindex="0" aria-label="Hosting planets. Use arrows to rotate, plus and minus to zoom. Select a host from List for keyboard navigation."></canvas>
 <div id="status" role="status">Mapping hosts…</div>
+<button id="axisKey" aria-label="How to read the map axes"><span>Fast → Time-consuming</span><span>Team orchestration</span><span>Control</span></button>
 <div class="maptools">
 <span id="hint">Drag to orbit · Select a planet</span>
 <div class="toolbar glass">
@@ -34,23 +35,36 @@
 <button data-icon="center" id="home" aria-label="Reset camera" title="Reset camera"></button>
 </div></div>
 </section>
-<section id="results" class="glass" hidden><h2>Documented coverage</h2><p>Weighted by your priorities. Unknowns may still be supported.</p><div id="rows"></div></section>
+<section id="results" class="glass" hidden><h2>Compare hosts</h2><p>Base price · Estimated setup time · Priority match. Select a host for assumptions and sources.</p><div id="rows"></div></section>
 <aside class="glass" id="controls">
-<div class="row"><h2 data-icon="sliders">Priorities</h2><button id="reset">Reset</button></div>
+<div class="row"><h2 data-icon="sliders">Your setup</h2><button id="reset">Reset</button></div>
+<div class="scenario">
+<div class="row"><label for="roles">Connected roles</label><output id="rolesValue" for="roles"></output></div>
+<input id="roles" type="range" min="1" max="12" value="5">
+<div class="patterns"><button id="lead">One lead</button><button id="mesh">All pairs</button></div>
+<button id="network" aria-label="See time model and edit estimates"></button>
+</div>
 <label class="preset"><span>Preset</span><select id="preset" aria-label="Choose priorities"></select></label>
-<div id="sliders"></div>
+<div id="budgetBox">
+<div class="row"><label for="budget">Monthly budget</label><output id="cap" for="budget">Any</output></div>
+<input type="range" min="0" max="255" step="1" value="255" id="budget">
+<small id="countBudget"></small>
+</div>
+<details id="preferences"><summary>Feature priorities</summary><div id="sliders"></div></details>
 <button id="guide" data-icon="info">How to read the map</button>
 </aside>
 <section class="glass" id="card" hidden>
 <div class="row"><span id="tag"></span><div class="steps"><button id="prev" data-icon="left" aria-label="Previous host"></button><button id="next" data-icon="right" aria-label="Next host"></button></div></div>
 <div aria-live="polite"><h1 id="name"></h1><p id="description"></p></div>
+<button id="rate"></button>
+<div id="metrics"></div><button id="timeline" aria-label="Compare estimated setup time"></button>
 <div id="coverage"></div>
-<div id="examples"></div>
+
 <button class="more" id="details" data-icon="right">Explore evidence</button>
 <a id="visit" class="primary" data-icon="external" target="_blank" rel="noopener">Visit</a>
 </section>
-<div id="key"><strong id="count"></strong><span>AI agent hosting</span></div>
-<button id="tune" aria-pressed="false" data-icon="sliders">Priorities</button>
+<div id="key"><strong id="count"></strong><span>Base prices · * prepaid</span></div>
+<button id="tune" aria-pressed="false" data-icon="sliders">Your setup</button>
 <div id="credit">By <a href="https://aiagentstore.ai/">AI Agent Store</a> · More detail on our own product<a href="../"> · Finder</a></div>
 </main>
 <dialog id="modal"><form method="dialog"><button data-icon="close" aria-label="Close"></button></form><div id="content"></div></dialog>

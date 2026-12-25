@@ -4,7 +4,11 @@
 
 [![Agent Atlas showing AI Agent Teams and other hosting platforms as planets, with eight adjustable priorities](docs/explorer/preview.png)](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)
 
-Drag to orbit the map. Move a slider to see which hosts document what matters to you. Select a planet to inspect its evidence and limits, or choose **List** for a keyboard-friendly comparison. On a phone, tap **Priorities** to bring the sliders up. **Share view** copies a link or embed code and lets you download a map image.
+**[Compare launch and scaling time](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&roles=10&compare=nova)** · [One lead and nine specialists](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&roles=10&layout=lead&compare=nova)
+
+A ten-role team needs nine connections when everyone works through a lead, or 45 if every pair exchanges work directly. Select **Compare time estimates** to see how that affects setup across two hosts. Edit the minutes to reflect your own workflow. The chart models hands-on work using assumptions, without measuring actual deployment times.
+
+Drag to orbit the map. On a phone, tap **Your setup**. Choose a monthly budget, open **Feature priorities** and select a planet for sources and limits. **List** gives you a keyboard-friendly comparison. **Share view** copies a link or embed code and lets you download a map image.
 
 AI Agent Store publishes the atlas. Our own [AI Agent Teams](https://aiagentstore.ai/agent-teams/business) opens selected and has more detailed coverage. Every selected planet gets rings. Every host uses the [same scoring formula](docs/explorer/model.mjs).
 
@@ -46,7 +50,17 @@ Select a slider name to check the sources and calculation for that host.
 - **[Business operations](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=0,0,0,0,0,0,0,10)** covers inviting collaborators, shared tasks, action approvals, customer flows and billing administration. Check compliance and purchasing requirements separately.
 - **Recovery & maintenance** covers backups, managed updates, diagnostics, persistent state and runtime rollback. These features cannot establish uptime or recovery speed.
 
-Each color groups sliders along one axis for agent capabilities, infrastructure or business tools. Coordinates show weighted points as a percentage of the maximum at full weight on each axis. Planet size reflects active listed matches, with perspective and enlargement for selection. Nearby planets are spaced apart to keep them selectable. **Explore evidence** shows the exact coordinates and the full provider profile. Shared views load the latest catalog, so coverage can change as new evidence arrives.
+### Reading the three axes
+
+| Axis | How to read it |
+| --- | --- |
+| Launch & scaling time | Fast → time-consuming. The chart estimates the effort to launch, configure roles and connect them. Select the time estimate to change assumptions and include a capacity upgrade. |
+| Team orchestration | Nine checks cover delegation, manager coordination, agent communication, shared tasks, blockers, approvals, suggestions, independent oversight and daily conversation summaries. Launching more standalone agents earns no points. |
+| Control & flexibility | Seven checks cover shell access, model keys, runtime choice, lifecycle controls, Docker, file management and local models. Optional control does not increase estimated effort. |
+
+Open any axis on a host card to inspect the calculation. The map plots the midpoint of a time range on a logarithmic scale. Unknown capabilities may still be supported. Planet size reflects your weighted feature match, with perspective and enlargement for selection. Nearby labels are spaced apart. Shared links load the latest catalog.
+
+The budget dims example plans above your USD cap. Check price details for billing commitments, currency, extra costs and sources. A plan with a low base rate may require a separate server or model subscription. A platform's capabilities can span several offers. The selected role count does not imply the example plan has enough resources for your workload.
 
 **The text finder** includes the entire feature catalog. Each selected requirement counts once. Providers with more matches appear first. Ties favor results without conditional requirements, then alphabetical order. A conditional result needs an eligibility check. Roadmap items never count. An unknown means we have not confirmed support. A match across several features may involve different plans or separate purchases. For example, a host offering both runtime choices might require two subscriptions to operate them simultaneously.
 

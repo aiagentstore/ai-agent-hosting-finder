@@ -786,7 +786,7 @@
 
 <p>Run OpenClaw on a dedicated server and connect it to a model running on your own hardware through ZeroTier.</p><p class="limit">A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (14)</summary>
+<details><summary>All documented features (15)</summary>
 <details class="topic"><summary>Mobile access (1)</summary><section class="fact" data-id="mobile-web" data-state="listed">
       <h4>Phone browser access</h4>
       <p>Use the web interface from a supported mobile browser.</p>
@@ -812,7 +812,12 @@
       <p>Install tools or inspect the server directly over SSH.</p>
       <dl><dt>Problem</dt><dd>A browser panel may not expose all diagnostic tools.</dd><dt>Example</dt><dd>Inspect the server with an SSH client.</dd><dt>Value</dt><dd>Use standard administration tools when needed.</dd><dt>Where</dt><dd>Hosting options</dd><dt>Limits</dt><dd>Administrator access can change server configuration.</dd></dl>
       <div>Listed · <a href="https://clawhosters.com/">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Launch and configuration (3)</summary><section class="fact" data-id="models" data-state="listed">
+      </section></details><details class="topic"><summary>Launch and configuration (4)</summary><section class="fact" data-id="native-tools" data-state="listed">
+      <h4>Native skills, tools and subagents</h4>
+      <p>Let a coordinator pass parts of a job to runtime subagents and collect their results.</p>
+      <dl><dt>Problem</dt><dd>A single chat cannot execute a complex multi-step job alone.</dd><dt>Example</dt><dd>Have a specialist divide research across supported subagents.</dd><dt>Value</dt><dd>Use runtime-specific capabilities without rebuilding the workflow.</dd><dt>Where</dt><dd>Runtime → Subagents</dd><dt>Limits</dt><dd>Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.</dd></dl>
+      <div>Listed · <a href="https://clawhosters.com/blog/posts/openclaw-multi-agent-workflow">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="models" data-state="listed">
       <h4>Model access through the host</h4>
       <p>Start with the included model option without setting up a separate key.</p>
       <dl><dt>Problem</dt><dd>Managing separate model accounts adds setup work.</dd><dt>Example</dt><dd>Start a new specialist with a managed model.</dd><dt>Value</dt><dd>Give a first assignment without provisioning individual model keys.</dd><dt>Where</dt><dd>OpenClaw instance</dd><dt>Limits</dt><dd>Included usage or credits depend on provider terms.</dd></dl>
@@ -862,8 +867,18 @@
 <small>BY HOSTINGER</small>
 <p>Choose a managed application on a dedicated microVM and keep root access for custom administration.</p><p class="limit">The catalog installs one application per Managed Apps plan. A Debian server with Docker is a separate setup choice.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (17)</summary>
-<details class="topic"><summary>Hosting (9)</summary><section class="fact" data-id="openclaw" data-state="listed">
+<details><summary>All documented features (20)</summary>
+<details class="topic"><summary>Teams and supervision (2)</summary><section class="fact" data-id="manager" data-state="listed">
+      <h4>Delegate team coordination</h4>
+      <p>Use the Paperclip organization chart to assign execution to agents with distinct roles and reporting relationships.</p>
+      <dl><dt>Problem</dt><dd>Coordinating every handoff takes attention away from decisions.</dd><dt>Example</dt><dd>Have a lead review the analyst’s evidence before assigning a writer.</dd><dt>Value</dt><dd>Keep routine checks moving under one accountable lead.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/tutorials/what-is-paperclip-ai/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="tasks" data-state="listed">
+      <h4>Shared tasks and handoffs</h4>
+      <p>Track work against goals and assign tickets to the agents responsible for completing them.</p>
+      <dl><dt>Problem</dt><dd>A handoff without a named owner can disappear.</dd><dt>Example</dt><dd>Give the editor a due date and follow the draft through review.</dd><dt>Value</dt><dd>See progress and the next responsible agent.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/tutorials/what-is-paperclip-ai/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (9)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Install OpenClaw from the managed application catalog.</p>
       <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>Managed Apps</dd><dt>Limits</dt><dd>Check the selected app and plan before provisioning.</dd></dl>
@@ -928,6 +943,11 @@
       <p>Connect OpenClaw to Telegram or WhatsApp for messages on a phone.</p>
       <dl><dt>Problem</dt><dd>People already work in messaging apps.</dd><dt>Example</dt><dd>Receive updates in a team’s existing Slack channel.</dd><dt>Value</dt><dd>Bring the agent to a familiar conversation.</dd><dt>Where</dt><dd>OpenClaw settings</dd><dt>Limits</dt><dd>Connect the relevant channel credentials.</dd></dl>
       <div>Listed · <a href="https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>External agents and developer tools (1)</summary><section class="fact" data-id="approvals" data-state="listed">
+      <h4>Review and approve specific actions</h4>
+      <p>Keep people in the loop by requiring approval for supported governance decisions.</p>
+      <dl><dt>Problem</dt><dd>An open-ended request to fix a problem can hide consequential changes.</dd><dt>Example</dt><dd>Check which restore point a repair client proposes before authorizing it.</dd><dt>Value</dt><dd>Keep high-impact decisions in human hands.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://www.hostinger.com/tutorials/what-is-paperclip-ai/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details><details class="topic"><summary>Recovery, plans and usage (4)</summary><section class="fact" data-id="diagnostics" data-state="listed">
       <h4>Logs and connection diagnostics</h4>
       <p>Search and analyze application logs from the management panel.</p>
@@ -953,8 +973,18 @@
 <small>BY XCLOUD</small>
 <p>Sell managed agent deployments through a branded hosting portal with custom packages and Stripe Connect.</p><p class="limit">Check the reseller plan’s server allowance and which server types support your selected agent deployment.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (9)</summary>
-<details class="topic"><summary>Hosting (3)</summary><section class="fact" data-id="openclaw" data-state="listed">
+<details><summary>All documented features (12)</summary>
+<details class="topic"><summary>Teams and supervision (2)</summary><section class="fact" data-id="manager" data-state="listed">
+      <h4>Delegate team coordination</h4>
+      <p>Use the Paperclip organization chart to assign execution to agents with distinct roles and reporting relationships.</p>
+      <dl><dt>Problem</dt><dd>Coordinating every handoff takes attention away from decisions.</dd><dt>Example</dt><dd>Have a lead review the analyst’s evidence before assigning a writer.</dd><dt>Value</dt><dd>Keep routine checks moving under one accountable lead.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/paperclip-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="tasks" data-state="listed">
+      <h4>Shared tasks and handoffs</h4>
+      <p>Track work against goals and assign tickets to the agents responsible for completing them.</p>
+      <dl><dt>Problem</dt><dd>A handoff without a named owner can disappear.</dd><dt>Example</dt><dd>Give the editor a due date and follow the draft through review.</dd><dt>Value</dt><dd>See progress and the next responsible agent.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/paperclip-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>Hosting (3)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Clients can provision a managed OpenClaw instance from the reseller panel.</p>
       <dl><dt>Problem</dt><dd>Installing and maintaining a runtime adds server work.</dd><dt>Example</dt><dd>Run an OpenClaw operator for recurring research.</dd><dt>Value</dt><dd>Keep familiar tools available after the laptop closes.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check the selected app and plan before provisioning.</dd></dl>
@@ -969,6 +999,11 @@
       <p>Include Paperclip among available client applications.</p>
       <dl><dt>Problem</dt><dd>Teams using Paperclip may prefer to avoid a manual install.</dd><dt>Example</dt><dd>Provision a managed Paperclip deployment.</dd><dt>Value</dt><dd>Start with a supported catalog application.</dd><dt>Where</dt><dd>Agent deployments</dd><dt>Limits</dt><dd>Check the reseller plan’s server allowance and which server types support your selected agent deployment.</dd></dl>
       <div>Listed · <a href="https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/">Provider documentation ↗</a> · 2026-12-25</div>
+      </section></details><details class="topic"><summary>External agents and developer tools (1)</summary><section class="fact" data-id="approvals" data-state="listed">
+      <h4>Review and approve specific actions</h4>
+      <p>Keep people in the loop by requiring approval for supported governance decisions.</p>
+      <dl><dt>Problem</dt><dd>An open-ended request to fix a problem can hide consequential changes.</dd><dt>Example</dt><dd>Check which restore point a repair client proposes before authorizing it.</dd><dt>Value</dt><dd>Keep high-impact decisions in human hands.</dd><dt>Where</dt><dd>Paperclip → Organization and work queues</dd><dt>Limits</dt><dd>Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.</dd></dl>
+      <div>Listed · <a href="https://xcloud.host/paperclip-hosting/">Provider documentation ↗</a> · 2026-12-25</div>
       </section></details><details class="topic"><summary>Recovery, plans and usage (1)</summary><section class="fact" data-id="restore" data-state="listed">
       <h4>Backups</h4>
       <p>Enable automated backups when configuring a deployment.</p>
@@ -1086,7 +1121,7 @@
 
 <p>Keep admin access available while a host handles routine OpenClaw maintenance.</p><p class="limit">Request administrative access if needed. Included recovery history is short.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (6)</summary>
+<details><summary>All documented features (7)</summary>
 <details class="topic"><summary>Hosting (2)</summary><section class="fact" data-id="openclaw" data-state="listed">
       <h4>Managed OpenClaw</h4>
       <p>Launch an OpenClaw assistant on a dedicated server.</p>
@@ -1097,7 +1132,12 @@
       <p>Request SSH access with administrator privileges.</p>
       <dl><dt>Problem</dt><dd>A browser panel may not expose all diagnostic tools.</dd><dt>Example</dt><dd>Inspect the server with an SSH client.</dd><dt>Value</dt><dd>Use standard administration tools when needed.</dd><dt>Where</dt><dd>OpenClaw plans and advanced controls</dd><dt>Limits</dt><dd>Request administrative access if needed. Included recovery history is short.</dd></dl>
       <div>Conditional · <a href="https://oneclickclaw.io/openclaw">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Launch and configuration (1)</summary><section class="fact" data-id="keys" data-state="listed">
+      </section></details><details class="topic"><summary>Launch and configuration (2)</summary><section class="fact" data-id="native-tools" data-state="listed">
+      <h4>Native skills, tools and subagents</h4>
+      <p>Let a coordinator pass parts of a job to runtime subagents and collect their results.</p>
+      <dl><dt>Problem</dt><dd>A single chat cannot execute a complex multi-step job alone.</dd><dt>Example</dt><dd>Have a specialist divide research across supported subagents.</dd><dt>Value</dt><dd>Use runtime-specific capabilities without rebuilding the workflow.</dd><dt>Where</dt><dd>Runtime → Subagents</dd><dt>Limits</dt><dd>Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.</dd></dl>
+      <div>Listed · <a href="https://oneclickclaw.io/news/openclaw-2026-12-12-one-answer-from-many-agents">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="keys" data-state="listed">
       <h4>Bring your own model API key</h4>
       <p>Use your own provider credentials for inference.</p>
       <dl><dt>Problem</dt><dd>A team may already pay a model provider directly.</dd><dt>Example</dt><dd>Use an existing provider key for OpenClaw.</dd><dt>Value</dt><dd>Reuse an established provider account.</dd><dt>Where</dt><dd>OpenClaw plans and advanced controls</dd><dt>Limits</dt><dd>Request administrative access if needed. Included recovery history is short.</dd></dl>
@@ -1256,7 +1296,7 @@
 
 <p>Review proposed changes to a Hermes server before applying them.</p><p class="limit">Approvals and provider credentials remain with you. Size the server for any additional tools.</p>
 <div class="matches"></div><p class="unknown"></p>
-<details><summary>All documented features (7)</summary>
+<details><summary>All documented features (8)</summary>
 <details class="topic"><summary>Hosting (2)</summary><section class="fact" data-id="hermes" data-state="listed">
       <h4>Managed Hermes Agent</h4>
       <p>Use the server assistant to deploy Hermes as a service.</p>
@@ -1267,7 +1307,12 @@
       <p>Connect directly to administer the Linux host.</p>
       <dl><dt>Problem</dt><dd>A browser panel may not expose all diagnostic tools.</dd><dt>Example</dt><dd>Inspect the server with an SSH client.</dd><dt>Value</dt><dd>Use standard administration tools when needed.</dd><dt>Where</dt><dd>Hermes Agent hosting and maintenance</dd><dt>Limits</dt><dd>Approvals and provider credentials remain with you. Size the server for any additional tools.</dd></dl>
       <div>Listed · <a href="https://openhosst.com/hermes-agent-hosting">Provider documentation ↗</a> · 2026-12-25</div>
-      </section></details><details class="topic"><summary>Launch and configuration (1)</summary><section class="fact" data-id="keys" data-state="listed">
+      </section></details><details class="topic"><summary>Launch and configuration (2)</summary><section class="fact" data-id="native-tools" data-state="listed">
+      <h4>Native skills, tools and subagents</h4>
+      <p>Let a coordinator pass parts of a job to runtime subagents and collect their results.</p>
+      <dl><dt>Problem</dt><dd>A single chat cannot execute a complex multi-step job alone.</dd><dt>Example</dt><dd>Have a specialist divide research across supported subagents.</dd><dt>Value</dt><dd>Use runtime-specific capabilities without rebuilding the workflow.</dd><dt>Where</dt><dd>Runtime → Subagents</dd><dt>Limits</dt><dd>Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.</dd></dl>
+      <div>Listed · <a href="https://openhosst.com/blog/hermes-agent">Provider documentation ↗</a> · 2026-12-25</div>
+      </section><section class="fact" data-id="keys" data-state="listed">
       <h4>Bring your own model API key</h4>
       <p>Configure a provider key for a compatible model endpoint.</p>
       <dl><dt>Problem</dt><dd>A team may already pay a model provider directly.</dd><dt>Example</dt><dd>Use an existing provider key for OpenClaw.</dd><dt>Value</dt><dd>Reuse an established provider account.</dd><dt>Where</dt><dd>Hermes Agent hosting and maintenance</dd><dt>Limits</dt><dd>Approvals and provider credentials remain with you. Size the server for any additional tools.</dd></dl>

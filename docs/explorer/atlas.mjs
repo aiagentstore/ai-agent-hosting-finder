@@ -1,4 +1,4 @@
-import {priorities,axes,axisOf,statusOf,initial,presets,measure,link,readView} from './model.mjs'
+import {priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
 import {world} from './world.mjs'
 
 const $=s=>document.querySelector(s)
@@ -47,14 +47,20 @@ async function start(){
   if(!response.ok)throw Error('catalog unavailable')
   const {providers,groups,capabilities}=await response.json()
   const labels=Object.assign({},...Object.values(groups))
-  let state=readView(location.hash,providers),data,selected,spinning=false
+  let state=readView(location.hash,providers),data,selected,spinning=false,otherId
   const scene=world($('#space'),select,()=>{
     state.yaw=Math.round(state.yaw);state.pitch=Math.round(state.pitch)
     render()
   })
+  const budget=$('#budget')
+  budget.oninput=()=>{state.budget=Number(budget.value);render()}
+  $('#roles').oninput=e=>{state.roles=Number(e.target.value);render()}
+  $('#mesh').onclick=()=>{state.mesh=true;render()}
+  $('#lead').onclick=()=>{state.mesh=false;render()}
+  $('#network').onclick=$('#timeline').onclick=()=>terms(0)
   const inputs=priorities.map(([name],i)=>{
     const row=el('div','',$('#sliders'))
-    row.style.setProperty('--tone',accents[axisOf[i]])
+    row.style.setProperty('--tone','#81b7eb')
     const info=el('button',name,row)
     info.append($('#guide svg').cloneNode(true))
     info.setAttribute('aria-label','How '+name+' is scored')
@@ -65,15 +71,11 @@ async function start(){
     input.oninput=()=>{state.weights[i]=Number(input.value);render()}
     return {value,input,row}
   })
-  // Keep keyboard focus order consistent with the visible axis groups.
-  axes.forEach((_,axis)=>inputs.forEach(({row},i)=>{
-    if(axisOf[i]===axis)$('#sliders').append(row)
-  }))
   const preset=$('#preset')
   for(const name of Object.keys(presets))el('option',name,preset)
   el('option','Custom',preset).disabled=true
   preset.onchange=()=>{state.weights=[...presets[preset.value]];render()}
-  $('#reset').onclick=()=>{state.weights=[...initial.weights];render()}
+  $('#reset').onclick=()=>{Object.assign(state,{budget:noLimit,roles:initial.roles,mesh:true,grow:false,times:[...defaults],weights:[...initial.weights]});render()}
   function tune(open){
     $('#tune').setAttribute('aria-pressed',open)
     $('main').classList.toggle('tuning',open)
@@ -89,7 +91,18 @@ async function start(){
   }
   $('#count').textContent=providers.length+' platforms'
   function render(snap=false){
-    data=providers.map(p=>measure(p,state.weights))
+    data=providers.map(p=>measure(p,state.weights,state))
+    $('#rolesValue').value=state.roles
+    $('#roles').value=state.roles
+    $('#roles').style.setProperty('--amount',(state.roles-1)/11*100+'%')
+    $('#mesh').setAttribute('aria-pressed',state.mesh)
+    $('#lead').setAttribute('aria-pressed',!state.mesh)
+    const priced=data.filter(x=>x.quote.usd!==null)
+    budget.value=state.budget
+    budget.style.setProperty('--amount',state.budget/noLimit*100+'%')
+    $('#cap').value=state.budget===noLimit?'Any':'$'+state.budget
+    budget.setAttribute('aria-valuetext',state.budget===noLimit?'Any budget':state.budget+' US dollars')
+    $('#countBudget').textContent=(state.budget===noLimit?priced.length+' rates':priced.filter(x=>!x.over).length+' within budget')+' · '+(data.length-priced.length)+' unpriced'
     selected=data.find(d=>d.p.id===state.host)
     const {p,coverage,matches,conditional,unknown,planned}=selected
     document.title=p.name+' · Agent Atlas'
@@ -108,9 +121,25 @@ async function start(){
     $('#tag').textContent=own?'Publisher’s platform':'Selected platform'
     $('#name').textContent=p.name
     $('#description').textContent=own?'Listen to daily agent briefings, ask Voice Manager about blockers and run Hermes alongside OpenClaw.':p.summary
+    const {quote,values,over,timing}=selected
+    drawNetwork($('#network'),state,timing)
+    drawTrend($('#timeline'),p,state)
+    el('small','Compare time estimates ›',$('#timeline'))
+    const rate=$('#rate')
+    rate.textContent=quote.label+quote.term+(over?' · Over budget':' · Price details')+'  ›'
+    rate.classList.toggle('over',over)
+    rate.onclick=()=>terms(3)
+    $('#metrics').replaceChildren()
+    axes.forEach((name,i)=>{
+      const btn=el('button','',$('#metrics'))
+      btn.style.setProperty('--tone',accents[i])
+      el('span',i===0?'Est. launch + scale':name,btn)
+      el('strong',values[i]+' ›',btn)
+      btn.onclick=()=>terms(i)
+    })
     $('#coverage').replaceChildren()
     const heading=el('div','',$('#coverage'));heading.className='row'
-    el('span','Documented coverage',heading)
+    el('span','Priority match',heading)
     el('strong',coverage===null?'—':coverage+'%',heading)
     const track=el('div','',$('#coverage')); track.className='track'
     el('div','',track).style.width=(coverage||0)+'%'
@@ -119,24 +148,159 @@ async function start(){
     if(unknown.length)counts.push(unknown.length+' unknown')
     if(planned.length)counts.push(planned.length+' planned')
     el('small',coverage===null?'Choose a priority to compare':counts.join(' · '),$('#coverage'))
-    $('#examples').replaceChildren()
-    const samples=own?['daily-news','voice','brand']:matches.slice(0,3)
-    for(const id of samples){
-      const btn=el('button',labels[id],$('#examples'))
-      btn.onclick=()=>details(id)
-    }
     $('#visit').lastChild.textContent=own?'Visit AI Agent Teams':'Visit '+p.name
     $('#visit').href=own?p.sources.roles:p.sources[Object.values(p.features)[0][0]]
     if(state.list){
       const rows=$('#rows')
       rows.replaceChildren()
-      for(const row of [...data].sort((a,b)=>b.coverage-a.coverage||a.p.name.localeCompare(b.p.name))){
+      for(const row of [...data].sort((a,b)=>Number(a.over)-Number(b.over)||b.coverage-a.coverage||a.p.name.localeCompare(b.p.name))){
         const btn=el('button','',rows)
         btn.setAttribute('aria-pressed',row===selected)
-        el('span',row.p.name,btn);el('strong',row.coverage===null?'—':row.coverage+'%',btn)
+        el('span',row.p.name,btn)
+        const price=el('small',row.quote.label+row.quote.term+(row.over?' · Over':''),btn)
+        price.classList.toggle('over',row.over)
+        el('small','~'+row.values[0],btn)
+        el('strong',row.coverage===null?'—':row.coverage+'%',btn)
         btn.onclick=()=>{select(row.p.id);if(innerWidth>=950)$('#rows [aria-pressed=true]').focus()}
       }
     }else scene.update(state,data,snap)
+  }
+  function source(url,title,parent){
+    const ref=el('a',title+' ↗',parent)
+    ref.href=url;ref.target='_blank';ref.rel='noopener'
+  }
+  function terms(i){
+    if(spinning)spin(false)
+    const {p,quote,steps,records,values,timing}=selected
+    const c=p.comparison
+    dialog(i===3?'Monthly base price':axes[i])
+    el('h3',i===3?p.name:p.name+' · '+(i===0?'Estimated ':'')+values[i],body)
+    if(i===0){
+      el('p','Fast → time-consuming. This is a planning scenario, not a timed test. It assumes the selected workflow is possible. Check runtime, plan and connection support before purchasing.',body)
+      const team=el('div','',body);team.className='pairTeam'
+      const size=el('select','',team);size.setAttribute('aria-label','Team size')
+      for(let n=1;n<=12;n++){
+        const option=el('option',n+' role'+(n>1?'s':''),size)
+        option.value=n;option.selected=state.roles===n
+      }
+      size.onchange=()=>{state.roles=Number(size.value);render();terms(0)}
+      for(const [title,mesh] of [['One lead',false],['All pairs',true]]){
+        const btn=el('button',title,team)
+        btn.setAttribute('aria-pressed',mesh===state.mesh)
+        btn.onclick=()=>{state.mesh=mesh;render();terms(0)}
+      }
+      const compare=el('select','',body)
+      compare.setAttribute('aria-label','Compare setup time with')
+      for(const alt of providers.filter(a=>a.id!==p.id).sort((a,b)=>a.name.localeCompare(b.name))){
+        const option=el('option','Compare with '+alt.name,compare)
+        option.value=alt.id;option.selected=otherId===alt.id
+      }
+      const comparison=el('div','',body)
+      function compareTimes(){
+        const alt=providers.find(a=>a.id===compare.value)
+        otherId=alt.id
+        history.replaceState(null,'',link(state)+'&compare='+otherId)
+        comparison.replaceChildren()
+        drawTrend(comparison,p,state,true,alt)
+        const table=el('table','',comparison)
+        const head=el('tr','',table)
+        for(const label of ['Roles',p.name,alt.name])el('th',label,head)
+        for(const n of new Set([1,state.roles,12])){
+          const row=el('tr','',table)
+          if(n===state.roles)row.className='current'
+          el('th',n,row)
+          for(const host of [p,alt]){
+            const {low,high}=estimate(host,state,n)
+            el('td',minutes(low,high),row)
+          }
+        }
+        el('small','Shading spans uncertain setup work. Lines can overlap. Dots mark your team size.',comparison)
+        const scenario=estimate(alt,state)
+        el('p',alt.name+' · '+(scenario.shared?'Assumes a shared workflow using documented management and task tools.':'Shared routing is unverified. Estimates allow for both shared and manually wired connections.'),comparison)
+        const buttons=el('div','',comparison);buttons.className='pairButtons'
+        el('button','Swap hosts',buttons).onclick=()=>{
+          otherId=p.id
+          state.host=alt.id
+          render(true);terms(0)
+        }
+        const share=el('button','Copy comparison link',buttons)
+        share.onclick=async()=>{
+          const address=location.href.split('#')[0]+link(state)+'&compare='+alt.id
+          try{await navigator.clipboard.writeText(address);share.textContent='Copied!'}
+          catch{window.prompt('Copy comparison link',address)}
+        }
+      }
+      compare.onchange=compareTimes
+      compareTimes()
+      el('h3',p.name+' · calculation',body)
+      el('p','The model allows '+minutes(...timing.launch)+' for launch. Each extra role needs configuration. One lead connects to each specialist. All pairs connects every pair once.',body)
+      const entries=[
+        ['First launch',minutes(...timing.launch)],
+        ['Configure '+(state.roles-1)+' more roles',minutes(timing.configure)],
+        [timing.links+' connections · test each',minutes(timing.sharedTime)],
+        ['Extra manual wiring',minutes(0,timing.shared?0:timing.manualTime-timing.sharedTime)],
+        ['Capacity change',minutes(...timing.scale)]
+      ]
+      for(const [name,value] of entries){
+        const row=el('div','',body);row.className='row estimate'
+        el('span',name,row);el('strong',value,row)
+      }
+      el('p',timing.shared?'Manager coordination and shared tasks are documented. We assume a common workflow can route handoffs after role setup. Direct pairwise permissions may still take extra work.':'Shared routing is unverified. The range spans common routing through manual wiring of every pair. It does not imply the host lacks team tools.',body)
+      el('p','Unverified launch and expansion tasks add time only to the upper estimate. Waiting, testing task quality, training and ongoing supervision are excluded.',body)
+      el('h3','Your assumptions · minutes',body)
+      const form=el('form','',body);form.className='assumptions'
+      const fields=timeInputs.map((title,k)=>{
+        const label=el('label',title,form)
+        const box=el('input','',label);box.type='number';box.min=0;box.max=99;box.required=true;box.value=state.times[k]
+        return box
+      })
+      const label=el('label','Include a capacity upgrade for teams',form)
+      const grow=el('input','',label);grow.type='checkbox';grow.checked=state.grow
+      el('button','Update estimates',form).className='primary'
+      form.onsubmit=e=>{
+        e.preventDefault();state.times=fields.map(f=>Number(f.value));state.grow=grow.checked
+        render();terms(0)
+      }
+      el('h3','Launch and expansion checks',body)
+      steps.forEach((step,k)=>{
+        const row=el('div','',body);row.className='question'
+        el('strong',duties[k],row)
+        el('span',{customer:'You',host:'No extra step',unknown:'Check'}[step],row).className=step==='host'?'listed':step
+      })
+      if(c){
+        el('p',c.growth,body)
+        c.sources.forEach((url,k)=>source(url,k?'Supporting source '+k:'Provider plan',el('p','',body)))
+      }
+      return
+    }
+    if(i===3){
+      if(!c){el('p','No offer verified yet.',body);return}
+      el('p',c.growth,body)
+      el('h3',quote.label+quote.term+' · '+c.plan,body)
+      el('p',c.term+' · '+c.pricing,body)
+      el('p','Budget compares published base rates for these example plans. Other tools, setup, taxes and usage can cost extra. Capabilities may require another tier or runtime.',body)
+      if(c.currency==='EUR'){
+        el('p','About $'+quote.usd.toFixed(2)+' at $'+fx.eurUsd+' per euro on '+fx.date+'.',body)
+        source(fx.source,'ECB reference rate',body)
+      }
+      el('h3','Checked '+c.reviewed,body)
+      c.sources.forEach((url,k)=>source(url,k?'Supporting source '+k:'Provider plan',el('p','',body)))
+      return
+    }
+    el('p',i===1?'Each documented coordination tool counts once. Running more independent agents earns no points.':'Each documented way to customize the service counts once. Shell access can use SSH or a terminal. Runtime choice requires two documented options.',body)
+    el('p','These checks cover the platform across plans. Unknown means unverified. Only listed features count.',body)
+    for(const check of records[i-1]){
+      const row=el('div','',body);row.className='question'
+      el('strong',check.name,row)
+      el('span',{listed:'Listed',unknown:'Unknown',conditional:'Conditional'}[check.status],row).className=check.status
+      for(const id of check.ids.filter(id=>p.features[id])){
+        const [ref,note]=p.features[id]
+        el('p',note,row)
+        const d=p.details[id]
+        el('p',d.limits,row)
+        source(p.sources[ref],(d.evidence==='maintainer-review'?'UI review · related page':'Provider documentation')+' · '+d.reviewed,row)
+      }
+    }
   }
   function explain(i){
     const [name,ids]=priorities[i], {p}=selected
@@ -163,11 +327,11 @@ async function start(){
     el('p','Unknown means we have not verified support. AI Agent Store covers its own platform in greater detail.',body)
   }
   function details(id){
-    const {p,coordinates,unknown,conditional}=selected
+    const {p,values,unknown,conditional}=selected
     dialog(p.name)
     el('p',p.limit,body)
     el('h3','Your map coordinates',body)
-    axes.forEach((name,i)=>el('p',name+' · '+coordinates[i]+' / 100',body))
+    axes.forEach((name,i)=>{el('button',name+' · '+values[i]+' ›',body).onclick=()=>terms(i)})
     if(selected.planned.length)el('p','Coming soon · '+selected.planned.map(k=>labels[k]).join(', '),body)
     if(conditional.length)el('p','Conditional · '+conditional.map(k=>labels[k]).join(', '),body)
     if(unknown.length)el('p','Unknown · '+unknown.map(k=>labels[k]).join(', '),body)
@@ -191,18 +355,26 @@ async function start(){
   $('#details').onclick=()=>details()
   $('#guide').onclick=()=>{
     dialog('Reading the map')
-    el('p','Each slider weights five questions from 0 to 10. Zero skips them. Each listed match earns that weight. Coverage divides earned points by all active weights across the questions.',body)
-    el('p','Conditional, planned and unknown features earn no points. Unknown means unverified. Plans and eligibility vary. Coverage measures documentation, not performance or price.',body)
-    el('p','Select a slider name to inspect its evidence. Each color groups an axis. Axis values are weighted points as a percentage of the maximum with all its sliders at 10. Planets grow with active listed matches. Perspective, selection rings and spacing for overlapping labels also affect the view. Choose List to compare exact percentages.',body)
+    el('p','Position compares platforms. Planet size shows how well the documented features match your priorities. Select a planet and open any axis on its card for the underlying checks.',body)
+    const descriptions=[
+      'Fast → time-consuming. Compare the estimated time to launch and connect your team. Edit minutes and capacity assumptions in the time chart. The map uses the midpoint of each range on a logarithmic scale. These are scenarios, not measurements.',
+      'Independent work → coordinated work. Nine checks include delegation, handoffs, human decisions and oversight. Agent counts are excluded.',
+      'Fewer documented options → more options. Seven checks cover shell access, keys, runtimes, lifecycle controls, Docker, files and local models.'
+    ]
     axes.forEach((axis,i)=>{
       el('h3','XYZ'[i]+' · '+axis,body).style.color=accents[i]
-      for(const [name,ids] of priorities.filter((_,k)=>axisOf[k]===i)){
-        el('strong',name,body);el('p',ids.map(id=>labels[id]).join(' · '),body)
-      }
+      el('p',descriptions[i],body)
     })
+    el('h3','Monthly budget',body)
+    el('p','The cap dims plans above your budget. Unknown prices remain visible. Rates are monthly examples, including prepaid (*) and 30-day offers. Open Price details for terms. Model use, servers and taxes may add cost.',body)
+    el('p','Euro offers use the ECB rate on '+fx.date+' of $'+fx.eurUsd+' per euro.',body)
+    el('h3','Priority match',body)
+    el('p','Each slider weights five questions from 0 to 10. Zero skips them. Only listed answers earn points. Divide earned points by all active weights across the questions. Select any slider title to inspect its evidence. Unknown means unverified.',body)
+    el('p','Camera angle, selection and space for labels also affect the view. Choose List to compare exact percentages.',body)
     el('p','AI Agent Store publishes this comparison. AI Agent Teams opens selected and has deeper coverage. All hosts use the same formula. The cost controls measure billing flexibility, not dollar amounts.',body)
     el('a','Inspect the dataset ↗',body).href='../providers.json'
   }
+  $('#axisKey').onclick=$('#guide').onclick
   const spin=value=>{
     spinning=value
     $('#spin').setAttribute('aria-pressed',value)
@@ -220,7 +392,7 @@ async function start(){
     render(true)
     const url=location.href
     dialog('Share this view')
-    el('p',selected.p.name+' · Your priorities, view and camera are saved in the link. Results reflect the latest catalog.',body)
+    el('p',selected.p.name+' · Your team, time assumptions, priorities, budget and camera are saved in the link. Results reflect the latest catalog.',body)
     const field=el('input','',body);field.value=url;field.readOnly=true;field.setAttribute('aria-label','View URL')
     field.onclick=()=>field.select()
     function action(text,fn){
@@ -239,26 +411,89 @@ async function start(){
     action('Copy embed code',btn=>copy('<iframe src="'+url.replaceAll('&','&amp;')+'" title="Agent Atlas" width="100%" height="780" loading="lazy"></iframe>',btn))
     if(!state.list)action('Download map image',()=>requestAnimationFrame(()=>download(selected,state)))
   }
-  window.onhashchange=()=>{state=readView(location.hash,providers);spin(false);render(true)}
+  function restore(){
+    const hash=location.hash
+    const comparison=new URLSearchParams(hash.slice(1)).get('compare')
+    state=readView(hash,providers)
+    if(modal.open)modal.close()
+    spin(false)
+    render(true)
+    if(comparison!==state.host&&providers.some(p=>p.id===comparison)){
+      otherId=comparison
+      terms(0)
+    }
+  }
+  modal.addEventListener('close',()=>{
+    if(!modal.open&&location.hash.includes('&compare='))history.replaceState(null,'',link(state))
+  })
+  window.onhashchange=restore
   $('#status').hidden=true
-  render(true)
+  restore()
 }
-function download({p,coverage},state){
+function graphic(parent,w,h,markup){
+  parent.innerHTML='<svg class="graphic" viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+markup+'</svg>'
+}
+function drawNetwork(parent,state,timing){
+  const count=state.roles
+  const pts=Array.from({length:count},(_,i)=>{
+    const a=2*Math.PI*(i-(state.mesh?0:1))/Math.max(1,count-(state.mesh?0:1))
+    return !i&&(!state.mesh||count===1)?[32,32]:[32+24*Math.sin(a),32-24*Math.cos(a)]
+  })
+  let lines='',dots=''
+  pts.forEach(([x,y],i)=>{
+    for(let j=0;j<i;j++)if(!j||state.mesh)lines+='<line x1="'+x+'" y1="'+y+'" x2="'+pts[j][0]+'" y2="'+pts[j][1]+'"/>'
+    dots+='<circle cx="'+x+'" cy="'+y+'" r="3.3"/>'
+  })
+  graphic(parent,64,64,'<g stroke="#6b9fac" opacity=".6">'+lines+'</g><g fill="#88ffe4" stroke="#142338">'+dots+'</g>')
+  const desc=el('span',timing.links+' connection'+(timing.links===1?'':'s'),parent)
+  el('small','Edit time estimates ›',desc)
+}
+function drawTrend(parent,p,state,large=false,alt){
+  const rows=Array.from({length:12},(_,i)=>estimate(p,state,i+1))
+  const other=alt?Array.from({length:12},(_,i)=>estimate(alt,state,i+1)):[]
+  const max=Math.max(1,rows.at(-1).high,other.at(-1)?.high||0), h=large?94:43
+  const x=i=>6+228*i/11,y=v=>h+4-v/max*h
+  const points=(key)=>rows.map((r,i)=>x(i)+','+y(r[key]))
+  const low=points('low'),high=points('high')
+  let markup=[0,.5,1].map(k=>'<path stroke="#b3d6fd33" d="M6 '+y(max*k)+'H234"/>').join('')
+  markup+='<polygon points="'+low.concat(high.slice().reverse()).join(' ')+'" fill="#78ffde33" stroke="none"/>'
+  const idx=state.roles-1
+  markup+='<path stroke="#fff9" stroke-dasharray="2 2" d="M'+x(idx)+' 3V'+(h+5)+'"/>'
+  for(const key of ['low','high']){
+    markup+='<polyline stroke="#73f3d9" stroke-width="1.6" points="'+points(key).join(' ')+'"/>'
+    markup+='<circle cx="'+x(idx)+'" cy="'+y(rows[idx][key])+'" r="3" fill="#bafff2" stroke="#113e47"/>'
+  }
+  if(alt){
+    const curve=key=>other.map((r,i)=>x(i)+','+y(r[key]))
+    markup+='<polygon points="'+curve('low').concat(curve('high').reverse()).join(' ')+'" fill="#ffb57d21"/>'
+    for(const key of ['low','high']){
+      markup+='<polyline stroke="#ffb57d" stroke-dasharray="3 2" stroke-width="1.25" points="'+curve(key).join(' ')+'"/>'
+      markup+='<circle cx="'+x(idx)+'" cy="'+y(other[idx][key])+'" r="2" fill="#ffb57d"/>'
+    }
+  }
+  graphic(parent,240,h+10,markup)
+  if(large)return
+  const label=el('span','',parent);label.className='trendLabels'
+  el('span','1 role · '+minutes(...rows[0].launch),label)
+  el('span','12 roles · '+minutes(rows[11].low,rows[11].high),label)
+}
+function download({p,coverage,values},state){
   const c=document.createElement('canvas'),s=$('#space'),ctx=c.getContext('2d')
   c.width=1600
   const h=Math.round(c.width*s.height/s.width)
-  c.height=h+270
+  c.height=h+300
   ctx.fillStyle='#070e1e';ctx.fillRect(0,0,c.width,c.height)
   ctx.drawImage(s,0,0,c.width,h)
   ctx.fillStyle='#7bf4db';ctx.font='600 42px system-ui'
-  ctx.fillText('Agent Atlas   /   '+p.name,55,h+66)
+  ctx.fillText('Agent Atlas   /   '+p.name,55,h+66,950)
   ctx.fillStyle='white';ctx.font='26px system-ui'
-  ctx.fillText(coverage===null?'No active priorities':coverage+'% documented coverage',1160,h+63)
-  const values=priorities.map(([name],i)=>name+' '+state.weights[i])
-  ctx.fillText(values.slice(0,4).join('   ·   '),55,h+125,1490)
-  ctx.fillText(values.slice(4).join('   ·   '),55,h+165,1490)
+  ctx.fillText(coverage===null?'No active priorities':coverage+'% match · '+(state.budget===noLimit?'Any budget':'$'+state.budget+' cap'),1110,h+63,435)
+  const priorityLabels=priorities.map(([name],i)=>name+' '+state.weights[i])
+  ctx.fillText(priorityLabels.slice(0,4).join('   ·   '),55,h+125,1490)
+  ctx.fillText(priorityLabels.slice(4).join('   ·   '),55,h+165,1490)
   ctx.fillStyle='#a1adc3';ctx.font='21px system-ui'
-  ctx.fillText(location.host+location.pathname+link(state),55,h+225,1490)
+  ctx.fillText(state.roles+' roles · '+(state.mesh?'All pairs':'One lead')+' · Estimated setup '+values[0]+' · Team orchestration '+values[1]+' · Control '+values[2],55,h+212,1490)
+  ctx.fillText(location.host+location.pathname+link(state),55,h+259,1490)
   const a=document.createElement('a')
   a.href=c.toDataURL();a.download='agent-atlas-'+p.id+'.png';a.click()
 }

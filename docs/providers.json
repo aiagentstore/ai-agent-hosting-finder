@@ -1839,7 +1839,27 @@
           "reviewed": "2026-12-25",
           "note": "An iOS app is planned. No release date has been announced here."
         }
-      ]
+      ],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Starter",
+        "monthly": 199,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "One hosted computer with a shared weekly model, voice and proxy allowance. Extra usage is optional.",
+        "growth": "Upgrade under Computers to add slots. Existing agents can stay on their computers. This expands the team without resizing the original machine.",
+        "steps": [
+          "host",
+          "host",
+          "host",
+          "host"
+        ],
+        "sources": [
+          "https://aiagentstore.ai/agent-teams/business",
+          "https://aiagentstore.ai/agent-teams/business/features",
+          "https://aiagentstore.ai/white-label-agent-teams/features"
+        ]
+      }
     },
     {
       "name": "ClawHosters",
@@ -1851,7 +1871,8 @@
         "options": "https://clawhosters.com/",
         "web": "https://clawhosters.com/docs/web-widget",
         "team": "https://clawhosters.com/docs/team-collaboration",
-        "billing": "https://clawhosters.com/docs/billing-overview"
+        "billing": "https://clawhosters.com/docs/billing-overview",
+        "orchestration": "https://clawhosters.com/blog/posts/openclaw-multi-agent-workflow"
       },
       "features": {
         "openclaw": [
@@ -1909,6 +1930,10 @@
         "billing": [
           "billing",
           "Review invoices and choose monthly subscription billing or daily credits per instance."
+        ],
+        "native-tools": [
+          "orchestration",
+          "Let a coordinator pass parts of a job to runtime subagents and collect their results."
         ]
       },
       "id": "clawhosters",
@@ -2010,9 +2035,35 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "native-tools": {
+          "where": "Runtime → Subagents",
+          "limits": "Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
         }
       },
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Budget",
+        "monthly": 19,
+        "currency": "EUR",
+        "term": "Monthly",
+        "pricing": "A managed model allowance is included. Check optional add-ons and usage limits.",
+        "growth": "Choose a higher tier in the dashboard. The instance restarts and retains configuration and data.",
+        "steps": [
+          "host",
+          "host",
+          "host",
+          "host"
+        ],
+        "sources": [
+          "https://clawhosters.com/docs/billing-overview",
+          "https://clawhosters.com/docs/scaling"
+        ]
+      }
     },
     {
       "name": "Hostinger Managed Apps",
@@ -2022,7 +2073,8 @@
       "sources": {
         "catalog": "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/",
         "setup": "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/",
-        "account": "https://www.hostinger.com/support/4469042-how-to-use-the-billing-section-in-hostinger/"
+        "account": "https://www.hostinger.com/support/4469042-how-to-use-the-billing-section-in-hostinger/",
+        "orchestration": "https://www.hostinger.com/tutorials/what-is-paperclip-ai/"
       },
       "features": {
         "openclaw": [
@@ -2092,6 +2144,18 @@
         "billing": [
           "account",
           "Find invoices in payment history and manage service renewals from hPanel."
+        ],
+        "manager": [
+          "orchestration",
+          "Use the Paperclip organization chart to assign execution to agents with distinct roles and reporting relationships."
+        ],
+        "tasks": [
+          "orchestration",
+          "Track work against goals and assign tickets to the agents responsible for completing them."
+        ],
+        "approvals": [
+          "orchestration",
+          "Keep people in the loop by requiring approval for supported governance decisions."
         ]
       },
       "id": "hostinger-managed-apps",
@@ -2214,9 +2278,50 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "manager": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "tasks": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "approvals": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
         }
       },
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "VM 1",
+        "monthly": 4.99,
+        "currency": "USD",
+        "term": "24 months prepaid",
+        "pricing": "Pay $119.76 upfront. Renewal is $9.99 a month for 24 months. OpenClaw supports Hostinger credits. Budget for top-ups.",
+        "growth": "Upgrade from Overview to keep the app address, settings and data. A second simultaneous application needs a separate plan.",
+        "steps": [
+          "host",
+          "host",
+          "host",
+          "host"
+        ],
+        "sources": [
+          "https://www.hostinger.com/managed-openclaw",
+          "https://www.hostinger.com/support/how-to-set-up-and-manage-openclaw-in-hostinger-managed-apps/",
+          "https://www.hostinger.com/support/hostinger-managed-apps-what-it-is-and-how-to-get-started/"
+        ]
+      }
     },
     {
       "name": "xCloud White Label",
@@ -2225,7 +2330,8 @@
       "limit": "Check the reseller plan’s server allowance and which server types support your selected agent deployment.",
       "sources": {
         "agents": "https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/",
-        "reseller": "https://xcloud.host/reseller-hosting/"
+        "reseller": "https://xcloud.host/reseller-hosting/",
+        "orchestration": "https://xcloud.host/paperclip-hosting/"
       },
       "features": {
         "openclaw": [
@@ -2263,6 +2369,18 @@
         "infrastructure": [
           "reseller",
           "The wider reseller program supports servers from your own provider. Confirm eligibility for specific agent apps."
+        ],
+        "manager": [
+          "orchestration",
+          "Use the Paperclip organization chart to assign execution to agents with distinct roles and reporting relationships."
+        ],
+        "tasks": [
+          "orchestration",
+          "Track work against goals and assign tickets to the agents responsible for completing them."
+        ],
+        "approvals": [
+          "orchestration",
+          "Keep people in the loop by requiring approval for supported governance decisions."
         ]
       },
       "id": "xcloud-white-label",
@@ -2329,9 +2447,49 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "manager": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "tasks": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
+        },
+        "approvals": {
+          "where": "Paperclip → Organization and work queues",
+          "limits": "Applies to a Paperclip deployment. Check the installed version, agent connections and approval rules. Other hosted applications may differ.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
         }
       },
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Startup",
+        "monthly": 25,
+        "currency": "USD",
+        "term": "Monthly offer",
+        "pricing": "Advertised reseller panel fee, discounted from $50. Server charges and any applicable sales fees are additional. Confirm the renewal rate.",
+        "growth": "This example uses xCloud managed servers. The alternative self-managed option changes the responsibilities. Confirm app migration and model setup before selling a plan.",
+        "steps": [
+          "host",
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://xcloud.host/reseller-hosting/",
+          "https://xcloud.host/docs/deploy-ai-agents-platforms-with-xcloud-reseller-hosting-program/"
+        ]
+      }
     },
     {
       "name": "Cloudways",
@@ -2424,7 +2582,26 @@
         }
       },
       "id": "cloudways",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Scout",
+        "monthly": 9.99,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Bring a model key or compatible external subscription. Model charges are separate.",
+        "growth": "Larger instance sizes are listed. Check how to change the size of an existing deployment and preserve state.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://www.cloudways.com/en/managed-ai-agents/openclaw.php",
+          "https://support.cloudways.com/en/articles/15799891-how-to-choose-the-right-instance-size-for-your-managed-ai-agent-on-cloudways"
+        ]
+      }
     },
     {
       "name": "BearHost",
@@ -2516,7 +2693,25 @@
         }
       },
       "id": "bearhost",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "OpenClaw hosting",
+        "monthly": 18.99,
+        "currency": "USD",
+        "term": "Monthly rate",
+        "pricing": "Advertised hosting rate. Supply your own model credentials and check billing term at checkout.",
+        "growth": "Provisioning is automated. Confirm the upgrade process and data transfer before changing tiers.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://bearhost.com/openclaw-hosting"
+        ]
+      }
     },
     {
       "name": "OneClickClaw",
@@ -2524,7 +2719,8 @@
       "summary": "Keep admin access available while a host handles routine OpenClaw maintenance.",
       "limit": "Request administrative access if needed. Included recovery history is short.",
       "sources": {
-        "product": "https://oneclickclaw.io/openclaw"
+        "product": "https://oneclickclaw.io/openclaw",
+        "orchestration": "https://oneclickclaw.io/news/openclaw-2026-12-12-one-answer-from-many-agents"
       },
       "features": {
         "openclaw": [
@@ -2550,6 +2746,10 @@
         "updates": [
           "product",
           "Configuration is backed up before managed updates."
+        ],
+        "native-tools": [
+          "orchestration",
+          "Let a coordinator pass parts of a job to runtime subagents and collect their results."
         ]
       },
       "details": {
@@ -2594,10 +2794,35 @@
           "reviewed": "2026-12-25",
           "availability": "listed",
           "evidence": "public-documentation"
+        },
+        "native-tools": {
+          "where": "Runtime → Subagents",
+          "limits": "Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
         }
       },
       "id": "oneclickclaw",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Starter",
+        "monthly": 14.99,
+        "currency": "EUR",
+        "term": "Monthly",
+        "pricing": "Monthly rate after the trial. A separate annual option is advertised. Connect your own model account.",
+        "growth": "Larger plans are available with prorated upgrades. Confirm how existing files carry over.",
+        "steps": [
+          "host",
+          "customer",
+          "host",
+          "unknown"
+        ],
+        "sources": [
+          "https://oneclickclaw.io/openclaw"
+        ]
+      }
     },
     {
       "name": "WPMU DEV",
@@ -2656,7 +2881,25 @@
         }
       },
       "id": "wpmu-dev",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Alpha MU",
+        "monthly": 30,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Standard server rate. A lower Premium Pro member rate is listed. Confirm model charges separately.",
+        "growth": "The host offers plan upgrades and lets agents share resources. Check the migration path for a larger server.",
+        "steps": [
+          "host",
+          "unknown",
+          "host",
+          "unknown"
+        ],
+        "sources": [
+          "https://wpmudev.com/openclaw-hosting/"
+        ]
+      }
     },
     {
       "name": "hosting.com",
@@ -2748,7 +2991,25 @@
         }
       },
       "id": "hosting-com",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "OpenClaw VPS",
+        "monthly": null,
+        "currency": "USD",
+        "term": "Check provider",
+        "pricing": "No verified base price for this region. Bring model access separately.",
+        "growth": "The host advertises on-demand CPU, RAM and storage expansion without downtime.",
+        "steps": [
+          "host",
+          "customer",
+          "host",
+          "host"
+        ],
+        "sources": [
+          "https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/"
+        ]
+      }
     },
     {
       "name": "Hermify",
@@ -2818,7 +3079,25 @@
         }
       },
       "id": "hermify",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Starter",
+        "monthly": 24,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Starter uses your own provider key. Managed model access starts on Pro.",
+        "growth": "The host provisions the runtime. Check whether switching tiers keeps existing memory and settings.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://www.hermify.io/en/hermes-agent-hosting"
+        ]
+      }
     },
     {
       "name": "ZAP-Hosting",
@@ -2900,7 +3179,25 @@
         }
       },
       "id": "zap-hosting",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Starter",
+        "monthly": 7.64,
+        "currency": "USD",
+        "term": "Per 30 days",
+        "pricing": "Includes 500,000 monthly tokens. The budget comparison uses one 30-day package.",
+        "growth": "Plus includes more memory and tokens. Confirm whether an existing agent can move in place.",
+        "steps": [
+          "host",
+          "host",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://zap-hosting.com/en/hermes-agent-hosting"
+        ]
+      }
     },
     {
       "name": "OpenHosst",
@@ -2908,7 +3205,8 @@
       "summary": "Review proposed changes to a Hermes server before applying them.",
       "limit": "Approvals and provider credentials remain with you. Size the server for any additional tools.",
       "sources": {
-        "product": "https://openhosst.com/hermes-agent-hosting"
+        "product": "https://openhosst.com/hermes-agent-hosting",
+        "orchestration": "https://openhosst.com/blog/hermes-agent"
       },
       "features": {
         "hermes": [
@@ -2938,6 +3236,10 @@
         "approvals": [
           "product",
           "Review planned server changes before they run. Hermes also prompts before certain dangerous commands."
+        ],
+        "native-tools": [
+          "orchestration",
+          "Let a coordinator pass parts of a job to runtime subagents and collect their results."
         ]
       },
       "details": {
@@ -2989,10 +3291,35 @@
           "availability": "listed",
           "evidence": "public-documentation",
           "reviewed": "2026-12-25"
+        },
+        "native-tools": {
+          "where": "Runtime → Subagents",
+          "limits": "Depends on the installed runtime version, enabled tools and available model budget. This alone does not establish a persistent management hierarchy.",
+          "reviewed": "2026-12-25",
+          "availability": "listed",
+          "evidence": "public-documentation"
         }
       },
       "id": "openhosst",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Hermes server",
+        "monthly": 10.66,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Server price for the advertised 2 GB configuration. Model access is separate.",
+        "growth": "The assistant proposes a new server size for approval. Verify how existing agent data is retained.",
+        "steps": [
+          "host",
+          "customer",
+          "host",
+          "unknown"
+        ],
+        "sources": [
+          "https://openhosst.com/hermes-agent-hosting"
+        ]
+      }
     },
     {
       "name": "Hostingsurge",
@@ -3062,7 +3389,25 @@
         }
       },
       "id": "hostingsurge",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Hermes Agent",
+        "monthly": 14.29,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Month-to-month rate. Longer prepaid terms cost less per month. Supply a model key.",
+        "growth": "Initial setup is automatic. Check whether changing the size of a running instance requires a move.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://hostingsurge.com/hermes-agent-hosting"
+        ]
+      }
     },
     {
       "name": "CoreHost",
@@ -3143,7 +3488,25 @@
         }
       },
       "id": "corehost",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Power · Poland",
+        "monthly": 2.9,
+        "currency": "USD",
+        "term": "Hourly billing",
+        "pricing": "Monthly equivalent for Poland. Australia and the US start at $3.90. Usage draws from prepaid credit. Model calls are separate.",
+        "growth": "Change tiers in the panel. Check which data survives a resize.",
+        "steps": [
+          "host",
+          "customer",
+          "host",
+          "unknown"
+        ],
+        "sources": [
+          "https://corehost.io/apps/openclaw"
+        ]
+      }
     },
     {
       "name": "Nova",
@@ -3257,7 +3620,25 @@
         }
       },
       "id": "nova",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Starter",
+        "monthly": 10,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Connect an external model account. Browser automation requires Pro.",
+        "growth": "Upgrade the existing instance in the dashboard. Storage expands in place after a brief stop.",
+        "steps": [
+          "host",
+          "customer",
+          "host",
+          "host"
+        ],
+        "sources": [
+          "https://www.nova.host/openclaw-hosting"
+        ]
+      }
     },
     {
       "name": "GoClaw",
@@ -3338,7 +3719,25 @@
         }
       },
       "id": "goclaw",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Basic",
+        "monthly": 39,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Regular rate after the introductory week. Includes 7,000 monthly credits.",
+        "growth": "Upgrade the subscription for more credits. Confirm how bot settings carry over.",
+        "steps": [
+          "host",
+          "host",
+          "host",
+          "unknown"
+        ],
+        "sources": [
+          "https://www.goclaw.app/openclaw-hosting"
+        ]
+      }
     },
     {
       "name": "GetClaw",
@@ -3408,7 +3807,26 @@
         }
       },
       "id": "getclaw",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Lite",
+        "monthly": 3.99,
+        "currency": "USD",
+        "term": "Annual prepayment",
+        "pricing": "Billed $47.88 annually. Lite uses your own key. Pro adds dedicated compute and credits.",
+        "growth": "Confirm whether switching from Lite to a dedicated machine requires manual data transfer.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://www.getclaw.me/pricing",
+          "https://www.getclaw.me/"
+        ]
+      }
     },
     {
       "name": "DeployCloud",
@@ -3467,7 +3885,25 @@
         }
       },
       "id": "deploycloud",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Pro",
+        "monthly": 29,
+        "currency": "USD",
+        "term": "Monthly",
+        "pricing": "Rate after the trial. Telegram and external model credentials are required.",
+        "growth": "Business has the same capacity as Pro. No in-place expansion path was verified. Check limits before committing.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://deploycloud.ai/index.html"
+        ]
+      }
     },
     {
       "name": "Molted",
@@ -3548,7 +3984,26 @@
         }
       },
       "id": "molted",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Small",
+        "monthly": 2.88,
+        "currency": "USD",
+        "term": "Per agent, billed daily",
+        "pricing": "Hosting per small agent. Model charges and paid extras are separate. Confirm branded platform terms.",
+        "growth": "Larger sizes and volume pricing are offered. Check how existing agent storage moves.",
+        "steps": [
+          "host",
+          "customer",
+          "unknown",
+          "unknown"
+        ],
+        "sources": [
+          "https://www.molted.net/white-label-ai-agent-hosting",
+          "https://www.molted.net/pricing"
+        ]
+      }
     },
     {
       "name": "DeployClaw",
@@ -3618,7 +4073,25 @@
         }
       },
       "id": "deployclaw",
-      "roadmap": []
+      "roadmap": [],
+      "comparison": {
+        "reviewed": "2026-12-25",
+        "plan": "Base",
+        "monthly": 29,
+        "currency": "USD",
+        "term": "Monthly management fee",
+        "pricing": "Management for one server. You supply hardware or cloud hosting and model credentials.",
+        "growth": "Arrange more compute on your own infrastructure. The management subscription alone does not increase server capacity.",
+        "steps": [
+          "customer",
+          "customer",
+          "customer",
+          "unknown"
+        ],
+        "sources": [
+          "https://deployclaw.com/pricing"
+        ]
+      }
     }
   ],
   "schemaVersion": "1.1",

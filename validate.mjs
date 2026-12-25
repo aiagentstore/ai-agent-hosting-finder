@@ -30,6 +30,20 @@ export function validate(data) {
   for(const p of providers) {
     assert.match(p.id,slug)
     checkText(p.name,p.vendor,p.summary,p.limit)
+    if(p.comparison){
+      const c=p.comparison
+      date(c.reviewed)
+      checkText(c.plan,c.term,c.pricing,c.growth)
+      assert(['USD','EUR'].includes(c.currency))
+      assert(c.monthly===null||(Number.isFinite(c.monthly)&&c.monthly>=0))
+      assert(Array.isArray(c.steps)&&c.steps.length===4)
+      assert(c.steps.every(x=>['host','customer','unknown'].includes(x)))
+      assert(Array.isArray(c.sources)&&c.sources.length>0)
+      for(const src of c.sources){
+        const url=new URL(src)
+        assert(url.protocol==='https:' && !url.username && !url.password)
+      }
+    }
     assert.deepEqual(Object.keys(p.features).sort(),Object.keys(p.details).sort())
     for(const [key,pair] of Object.entries(p.features)) {
       assert(ids.includes(key),key)

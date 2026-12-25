@@ -140,20 +140,20 @@ export function world(canvas,onSelect,change){
     const scale=Math.min(width,height*1.2)/650*view.zoom/100
     const vector=v=>camera(v,view.yaw,view.pitch)
     for(const p of points){
-      const v=p.item.coordinates.map((value,i)=>Math.sqrt(value/100)*2-[.82,.82,.59][i])
+      const v=p.item.coordinates.map((value,i)=>Math.sqrt(value/100)*2-[1.28,.4,.91][i])
       // Tiny deterministic displacement rotates with neighboring hosts.
       const offset=p.i*2.39996
-      const [x,y,z]=vector(v.map((n,k)=>n+.13*Math.cos(offset+k*2)))
+      const [x,y,z]=vector(v.map((n,k)=>n+.16*Math.cos(offset+k*2)))
       const perspective=1/(1-z*.13)
-      const r=clamp((14+Math.sqrt(p.item.matches.length)*4.7)*perspective*scale,phone?7:10,60)
-      p.x=cx+x*width*.59*perspective*view.zoom/100
-      p.y=cy+y*height*.37*perspective*view.zoom/100
+      const r=clamp((14+Math.sqrt(p.item.coverage??0)*2.65)*perspective*scale,phone?7:10,60)
+      p.x=cx+x*width*.49*perspective*view.zoom/100
+      p.y=cy+y*height*.34*perspective*view.zoom/100
       p.z=z;p.r=r;p.focus=p.id===view.host
       if(p.focus)p.r=Math.max(r*1.45,Math.min(width,height)*.082)
       p.r=Math.min(p.r,Math.min(width,height)*(p.focus?.128:.055))
-      p.label=p.focus||(!phone&&(width*height>305000||p.i%4!==2))||(phone&&p.i%3===1&&height>290)
+      p.label=p.focus||(!phone&&(width*height>265000||p.i%4!==2))||(phone&&p.i%3===1&&height>290)
       p.half=Math.max(p.r*(p.focus?1.77:1)+3,p.label?p.name.length*(p.focus?4:3.25)+6:0)
-      p.top=p.r+4;p.bottom=p.r+(p.label?26:5)
+      p.top=p.r+4;p.bottom=p.r+(p.label?41:5)
     }
     // Screen-space collision pass keeps coincident evidence vectors separately selectable.
     for(let step=0;step<55;step++){
@@ -219,14 +219,14 @@ export function world(canvas,onSelect,change){
       ctx.beginPath()
       ctx.moveTo(...project(axis.map(c=>-c*1.22)))
       ctx.lineTo(...project(axis.map(c=>c*1.22)))
-      ctx.strokeStyle='#cbe9ff54';ctx.stroke()
+      ctx.strokeStyle=axis[0]?'#73f3d961':axis[1]?'#97adff80':'#ef9dcd63';ctx.stroke()
     }
     ctx.setLineDash([])
-    if(!compact){
-      const x=w-145,y=86
+    if(!compact&&h>=800&&w>=1120){
+      const x=w-145,y=76
       ctx.textAlign='center';ctx.textBaseline='middle'
       ctx.font='550 11px system-ui'
-      ;['Agents','Control','Business'].forEach((label,i)=>{
+      ;['Time','Team','Control'].forEach((label,i)=>{
         const [u,v]=camera([0,1,2].map(n=>Number(n===i)),view.yaw,view.pitch)
         const color=['#73f3d9','#97adff','#ef9dcd'][i]
         ctx.strokeStyle=color;ctx.fillStyle=color
@@ -238,6 +238,7 @@ export function world(canvas,onSelect,change){
     const ordered=targets.slice().sort((a,b)=>a.z-b.z||a.i-b.i)
     for(const p of ordered){
       const {x,y,r,color,texture,focus,id}=p,over=id===hover
+      ctx.globalAlpha=p.item.over&&!over&&!focus?.33:1
       halo(ctx,x,y,r*(focus?2.9:2.1),color)
       if(focus)orbit(ctx,x,y,r,color,false)
       ctx.drawImage(texture,x-r,y-r,2*r,2*r)
@@ -246,6 +247,7 @@ export function world(canvas,onSelect,change){
         ctx.beginPath();ctx.arc(x,y,r+5,0,turn);ctx.strokeStyle=color+'9d';ctx.stroke()
       }
     }
+    ctx.globalAlpha=1
     ctx.textAlign='center';ctx.textBaseline='middle'
     for(const p of ordered.sort((a,b)=>Number(a.focus||a.id===hover)-Number(b.focus||b.id===hover))){
       const over=p.id===hover
@@ -259,6 +261,10 @@ export function world(canvas,onSelect,change){
       }
       ctx.shadowColor='#030611';ctx.shadowBlur=5
       ctx.fillStyle=focus||over?'white':'#e0e7f6';ctx.fillText(name,tx,ty+1)
+      const price=p.item.quote
+      ctx.font='550 11px system-ui'
+      ctx.fillStyle=p.item.over?'#ffb998':focus?'#84ffe3':'#c6def2'
+      ctx.fillText((p.item.over?'↑ ':'')+price.label+price.term,tx,ty+21)
       ctx.shadowBlur=0
     }
   }
@@ -285,7 +291,7 @@ export function world(canvas,onSelect,change){
   function hit(e){
     const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top
     return targets.find(p=>Math.hypot(p.x-x,p.y-y)<Math.max(14,p.r+3)||
-      (p.label&&Math.abs(p.x-x)<p.half&&Math.abs(p.y+p.r+15-y)<12))?.id
+      (p.label&&Math.abs(p.x-x)<p.half&&Math.abs(p.y+p.r+22-y)<20))?.id
   }
   function rotate(dx,dy){
     view.yaw=((view.yaw+dx+540)%360)-180

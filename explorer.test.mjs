@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {initial, link, readView, priorities, measure, presets} from './docs/explorer/model.mjs'
+import {initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
 import {camera} from './docs/explorer/world.mjs'
 const {providers,capabilities}=JSON.parse(readFileSync('docs/providers.json'))
 
@@ -22,7 +22,7 @@ test('map questions have published evidence and equal weight capacity',()=>{
 test('conditional, unknown, disabled and roadmap claims are distinct',()=>{
   const p={features:{ssh:[],terminal:[]},details:{ssh:{availability:'listed'},terminal:{availability:'conditional'}},roadmap:[{id:'docker'}]}
   const result=measure(p,[0,0,10,0,0,0])
-  assert.deepEqual(result.coordinates,[0,10,0])
+  assert.equal(result.values[2],'1 of 7')
   assert.equal(result.coverage,20)
   assert.deepEqual(result.conditional,['terminal'])
   assert.deepEqual(result.unknown,['capacity','lifecycle'])
@@ -34,7 +34,7 @@ test('conditional, unknown, disabled and roadmap claims are distinct',()=>{
 test('shared map and list views round-trip and invalid links fall back safely',()=>{
   for(const {id} of providers){
     for(const list of [true,false]){
-      const state={weights:[0,1,2,6,10,7,3,9],host:id,yaw:-103,pitch:57,zoom:115,list}
+      const state={...initial,roles:11,grow:true,mesh:false,budget:42,times:[0,1,2,3,4,5,6,7],weights:[0,1,2,6,10,7,3,9],host:id,yaw:-103,pitch:57,zoom:115,list}
       assert.deepEqual(readView(link(state),providers),state)
     }
   }
@@ -71,5 +71,53 @@ test('business questions do not duplicate white label or award points for condit
   const all=Object.fromEntries(ids.map(k=>[k,{availability:'listed'}]))
   const full=measure({features:all,details:all},priorities.map(()=>10))
   assert.equal(full.coverage,100)
-  assert.deepEqual(full.coordinates,[100,100,100])
+  assert.deepEqual(position({features:all,details:all}).coordinates,full.coordinates)
+})
+const host=id=>providers.find(p=>p.id===id)
+test('a solo launch has no connections or capacity charges, regardless of topology',()=>{
+  const solo=estimate(host('deployclaw'),{...initial,roles:1,grow:true})
+  assert.equal(solo.links,0)
+  assert.deepEqual(solo.scale,[0,0])
+  assert.equal(solo.low,25)
+  assert.equal(solo.low,solo.high)
+})
+test('topology scales with distinct role pairs and input assumptions',()=>{
+  const unknown=host('nova')
+  const lead=estimate(unknown,{...initial,roles:10,mesh:false})
+  const mesh=estimate(unknown,{...initial,roles:10,mesh:true})
+  assert.equal(lead.links,9)
+  assert.equal(mesh.links,45)
+  assert.equal(mesh.low,10+27+45)
+  assert.equal(mesh.high,mesh.low+45*4)
+  assert.equal(estimate(unknown,{...initial,times:initial.times.map(()=>0)}).high,0)
+  const shared=estimate(host('hostinger-managed-apps'))
+  assert(shared.shared)
+  assert.equal(shared.high,shared.low)
+  assert.equal(shared.high,27)
+  assert.equal(estimate(host('ai-agent-teams')).high,shared.high)
+  assert.deepEqual(estimate(host('bearhost'),{...initial,grow:true}).scale,[0,35])
+})
+test('team infrastructure is independent of host identity, price and capacity',()=>{
+  const p={features:{capacity:[],sharing:[]},details:{capacity:{availability:'listed'},sharing:{availability:'listed'}}}
+  assert.equal(position(p).coordinates[1],0)
+  assert.deepEqual(position({...p,id:'ai-agent-teams'}),position(p))
+  for(const [, ...keys] of [...teamChecks,...controlChecks])for(const key of keys)assert(capabilities[key])
+  for(const p of providers){
+    assert.deepEqual(measure(p,presets.Agency).coordinates,measure(p,presets.Developer).coordinates)
+    assert.equal(position(p).coordinates[1],position(p,{...initial,roles:12}).coordinates[1])
+  }
+})
+test('budget handles euros and inclusive cutoffs without hiding unpriced offers',()=>{
+  assert.equal(price(host('clawhosters')).usd,20.32)
+  assert.equal(price(host('hosting-com')).usd,null)
+  const over=(id,budget)=>measure(host(id),initial.weights,{...initial,budget}).over
+  assert(!over('hosting-com',0))
+  assert(!over('ai-agent-teams',199))
+  assert(over('ai-agent-teams',198))
+  assert(over('clawhosters',20))
+  assert(!over('clawhosters',21))
+  const parsed=readView('#roles=80&budget=-1&times=oops',providers)
+  assert.equal(parsed.roles,12)
+  assert.equal(parsed.budget,0)
+  assert.deepEqual(parsed.times,initial.times)
 })
