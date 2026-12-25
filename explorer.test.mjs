@@ -135,6 +135,19 @@ test('every advertised rate identifies AI billing and distinguishes capacity exa
   assert.equal(plans.get('hostinger-managed-apps').billing,'unknown')
 })
 
+test('the map distinguishes vendor credits, tokens, capped models and shared allowances',()=>{
+  const included=providers.filter(p=>p.comparison?.billing==='included')
+  for(const p of included){
+    assert.equal(price(p).lines[1],p.comparison.allowance.map)
+    assert.notEqual(price(p).lines[1],'AI usage included')
+  }
+  assert.equal(price(host('getclaw')).rate,'$20/30d per VPS')
+  assert.equal(price(host('getclaw')).lines[1],'20k AI credits/mo')
+  assert.equal(price(host('goclaw')).lines[1],'7k AI credits/mo')
+  assert.equal(price(host('zap-hosting')).lines[1],'500k AI tokens/mo')
+  assert.match(price(host('clawhosters')).lines[1],/daily .* monthly caps/)
+})
+
 test('ongoing rates exclude introductory and prepaid discounts from the budget',()=>{
   const vm=host('hostinger-managed-apps')
   assert.equal(price(vm).rate,'$14.99/mo per VM')
@@ -151,7 +164,7 @@ test('rate labels distinguish shared hosting from per-agent billing and flag unk
   const checks=[
     ['cloudways','per agent','No AI usage included'],
     ['hostinger-managed-apps','per VM','AI usage unverified'],
-    ['ai-agent-teams','per computer','AI usage included'],
+    ['ai-agent-teams','per computer','Weekly AI pool'],
     ['molted','per agent','No AI usage included']
   ]
   for(const [id,unit,usage] of checks){

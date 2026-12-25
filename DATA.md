@@ -71,4 +71,6 @@ These adjustable defaults are illustrative minutes chosen for planning. No stopw
 
 The URL fragment stores the role count, layout, optional capacity change, eight minute assumptions, budget, priorities, camera, exact-point mode and optional comparison host. Changing a scenario never modifies catalog data.
 
+For every plan with `billing` set to `included`, supply an `allowance` object. Use `map` for the unit and reset period in at most 24 characters, `atLimit` for the immediate consequence or known top-up cost, `details` for model scope, conversion and reset rules, and `example` for a concrete scenario with explicit assumptions. Cite the plan and any separate policies in `sources`. Identify unknown rates and avoid equating credits with requests. Leave `allowance` out of other plans.
+
 Each comparison includes `billing` (included allowance, starter credits, separate model access or unknown, encoded as included/credits/separate/unknown), a short `usage` label, `agents` for the plan example or limit, and `capacity` explaining concurrency and other constraints. Source both model and capacity claims in `sources`. Keep examples distinct from limits. Use “Agent count unknown” when only an instance count is documented.

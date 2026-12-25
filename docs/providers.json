@@ -1846,7 +1846,7 @@
         "monthly": 199,
         "currency": "USD",
         "term": "Monthly",
-        "pricing": "One hosted computer with a shared weekly model, voice and proxy allowance. Extra usage is optional.",
+        "pricing": "One hosted computer. Monthly billing starts when the computer is ready. Plans renew until canceled. Extra credits cost more.",
         "growth": "Upgrade under Computers to add slots. Existing agents can stay on their computers. This expands the team without resizing the original machine.",
         "steps": [
           "host",
@@ -1860,18 +1860,24 @@
           "https://aiagentstore.ai/white-label-agent-teams/features"
         ],
         "billing": "included",
-        "usage": "Weekly AI usage included",
+        "usage": "Shared weekly AI, voice and proxy pool",
         "agents": "10+ light-duty agents (example)",
         "capacity": "Multiple agents share one computer and one weekly allowance. Browser-heavy work and larger workloads can reduce concurrency.",
         "unit": "computer",
         "basis": "renewal",
-        "mapAgents": "e.g. 10+ light agents"
+        "mapAgents": "e.g. 10+ light agents",
+        "allowance": {
+          "map": "Weekly AI pool",
+          "atLimit": "Choose pause or auto-purchase",
+          "details": "All agents on the computer share the weekly allowance. Models, voice and proxy traffic draw on it. At checkout, choose whether to pause at the limit or buy more credits automatically.",
+          "example": "Ten light agents on one computer still share one allowance. Frequent calls or browser work can use it sooner. Check the weekly balance before scheduling more jobs."
+        }
       }
     },
     {
       "name": "ClawHosters",
       "vendor": "ClawHosters",
-      "summary": "Run OpenClaw on a dedicated server and connect it to a model running on your own hardware through ZeroTier.",
+      "summary": "Host OpenClaw on a managed instance or connect it to a model on your own hardware through ZeroTier.",
       "limit": "A local model needs a reachable machine. Check which backup and model options are included in your chosen plan.",
       "sources": {
         "overview": "https://clawhosters.com/docs/what-is-clawhosters",
@@ -2058,7 +2064,7 @@
         "monthly": 19,
         "currency": "EUR",
         "term": "Monthly",
-        "pricing": "Each instance is billed separately. Managed AI has daily and monthly limits. Extra usage can consume prepaid credits.",
+        "pricing": "The monthly price covers one instance. Daily billing has separate fees. Paid model packs and external API usage cost extra.",
         "growth": "Choose a higher tier in the dashboard. The instance restarts and retains configuration and data.",
         "steps": [
           "host",
@@ -2070,15 +2076,24 @@
           "https://clawhosters.com/docs/billing-overview",
           "https://clawhosters.com/docs/scaling",
           "https://clawhosters.com/blog/posts/openclaw-multi-agent-workflow",
-          "https://clawhosters.com/"
+          "https://clawhosters.com/",
+          "https://clawhosters.com/faq",
+          "https://clawhosters.com/docs/llm",
+          "https://clawhosters.com/docs/choose-tier"
         ],
         "billing": "included",
-        "usage": "AI usage included with limits",
+        "usage": "Included AI has daily and monthly caps",
         "agents": "Multiple agents share one instance",
-        "capacity": "OpenClaw supports separate roles on one instance. Confirm the workload that fits Budget.",
+        "capacity": "Budget has 2 vCPUs and 4 GB RAM. Physical CPU resources are shared. ClawHosters recommends this tier for light chat on one channel. Several busy channels may slow down.",
         "unit": "instance",
         "basis": "standard",
-        "mapAgents": "Agents share instance"
+        "mapAgents": "Agents share instance",
+        "allowance": {
+          "map": "AI daily + monthly caps",
+          "atLimit": "Extra use spends prepaid Claws",
+          "details": "The plan covers Gemini 2.5 Flash Lite, Kimi K2.5 and DeepSeek R1/V3. Confirm the daily and monthly token counts. Extra tokens automatically use your prepaid Claws. With none left, extra AI stops until reset or top-up. A monthly instance stays online.",
+          "example": "A separate 1 million token pack costs €3/month for DeepSeek V3 or €12/month for Claude Haiku. With Budget that totals €22 or €31/month. With your own API key you pay the model provider directly."
+        }
       }
     },
     {
@@ -3278,7 +3293,7 @@
         "monthly": 7.64,
         "currency": "USD",
         "term": "Per 30 days",
-        "pricing": "Includes 500,000 monthly tokens. The budget comparison uses one 30-day package.",
+        "pricing": "The 30-day Starter package works without a ZapX Pass. The token allowance resets each calendar month, so billing and reset dates can differ. The AI gateway sends requests to OpenAI, including relevant conversation history and tool results. Processing can occur in the US even for European hosting.",
         "growth": "Plus includes more memory and tokens. Confirm whether an existing agent can move in place.",
         "steps": [
           "host",
@@ -3290,12 +3305,18 @@
           "https://zap-hosting.com/en/hermes-agent-hosting"
         ],
         "billing": "included",
-        "usage": "500,000 AI tokens/month included",
+        "usage": "500,000 AI tokens per calendar month",
         "agents": "Agent count unknown",
-        "capacity": "The token budget limits model usage. Verify concurrent agent capacity separately.",
+        "capacity": "Starter runs Hermes in a restricted container with 2 CPU cores, 2 GB RAM and 15 GB storage. It lacks root access. Confirm how many agents can run concurrently.",
         "unit": "package",
         "basis": "standard",
-        "mapAgents": "Agent count unknown"
+        "mapAgents": "Agent count unknown",
+        "allowance": {
+          "map": "500k AI tokens/mo",
+          "atLimit": "AI stops when all quotas run out",
+          "details": "After the package tokens, Hermes can use a one-time starter credit and eligible ZapX Pass quota. Once all are spent, AI requests stop until a reset or more quota. There is no automatic AI overage bill.",
+          "example": "At 10,000 counted tokens per call, the recurring allowance covers 50 calls. A daily job that makes five calls of that size would use the pool in 10 days."
+        }
       }
     },
     {
@@ -3865,7 +3886,7 @@
         "monthly": 39,
         "currency": "USD",
         "term": "Monthly",
-        "pricing": "The first week costs $6.99 with 1,000 credits. The subscription then renews monthly at $39 with 7,000 credits.",
+        "pricing": "Basic costs $6.99 for the first week with 1,000 credits. It renews at $39/month on the web. The same monthly allowance costs $54.99 through Apple or Google. If the subscription ends without added credits, GoClaw says it deletes the bot and its data after the paid period.",
         "growth": "Upgrade the subscription for more credits. Confirm how bot settings carry over.",
         "steps": [
           "host",
@@ -3874,22 +3895,29 @@
           "unknown"
         ],
         "sources": [
-          "https://www.goclaw.app/openclaw-hosting"
+          "https://www.goclaw.app/openclaw-hosting",
+          "https://www.goclaw.app/pricing"
         ],
         "billing": "included",
-        "usage": "7,000 monthly AI credits included",
+        "usage": "7,000 AI credits per month",
         "agents": "1 bot per instance",
         "capacity": "Each bot runs in isolation. Check whether additional bots need another subscription.",
         "unit": "subscription",
         "basis": "renewal",
-        "mapAgents": "1 bot per instance"
+        "mapAgents": "1 bot per instance",
+        "allowance": {
+          "map": "7k AI credits/mo",
+          "atLimit": "Bot pauses until top-up or renewal",
+          "details": "Every 1,000 tokens read cost 1 credit. Every 1,000 generated cost 2. A job can take several model calls. Extra web packs cost $3 for 1,000 credits, $12 for 5,000 or $29 for 15,000.",
+          "example": "A call with 8,000 input and 2,000 output tokens uses 12 credits. The regular monthly allowance covers 583 such calls if nothing else uses credits."
+        }
       }
     },
     {
       "name": "GetClaw",
       "vendor": "GetClaw",
-      "summary": "Try OpenClaw with your own keys before moving to dedicated compute.",
-      "limit": "The service is advertised as a public beta. Confirm the runtime and model limits of your tier.",
+      "summary": "Run OpenClaw on a dedicated Pro VPS with model credits, or bring your own key and pay your model provider separately.",
+      "limit": "The Pro credit cost per model request is unclear. Confirm it before prepaying for a year.",
       "sources": {
         "product": "https://www.getclaw.me/"
       },
@@ -3959,8 +3987,8 @@
         "plan": "Pro",
         "monthly": 20,
         "currency": "USD",
-        "term": "Monthly",
-        "pricing": "The pricing selector showed Pro at $20 when billed monthly or $200 billed annually. Top-ups are extra. Check purchase availability and limits before signing up.",
+        "term": "Per 30 days",
+        "pricing": "The monthly plan renews every 30 days. GetClaw advertises rollover for top-ups. Its refund policy says remaining credits expire and the VPS is deleted when the subscription ends. Export files first. Refund requests within 14 days may exclude resources already used.",
         "growth": "Confirm how storage and runtime state carry over when switching plans.",
         "steps": [
           "host",
@@ -3970,12 +3998,14 @@
         ],
         "sources": [
           "https://www.getclaw.me/pricing",
-          "https://www.getclaw.me/"
+          "https://www.getclaw.me/",
+          "https://www.getclaw.me/terms",
+          "https://www.getclaw.me/refund"
         ],
         "billing": "included",
-        "usage": "20,000 monthly AI credits included",
+        "usage": "20,000 AI credits per month",
         "agents": "Agent count unknown",
-        "capacity": "One dedicated VPS is specified. Confirm how many independent agents Pro supports.",
+        "capacity": "Pro lists a dedicated VPS with 2 cores and 2 GB RAM. Confirm how many agents and simultaneous browser sessions it supports.",
         "unit": "VPS",
         "basis": "standard",
         "prepay": [
@@ -3984,7 +4014,13 @@
             "total": 200
           }
         ],
-        "mapAgents": "Agent count unknown"
+        "mapAgents": "Agent count unknown",
+        "allowance": {
+          "map": "20k AI credits/mo",
+          "atLimit": "Cost per call unclear · $5 per 5k extra",
+          "details": "The pricing page gives no token rate per credit or cost per model call. Ask how much a typical job costs and whether scheduled work pauses at zero. The credit count alone cannot predict replies.",
+          "example": "Another 20,000 credits cost $20. Using that pack on top of one $20 billing period brings the total to $40."
+        }
       }
     },
     {

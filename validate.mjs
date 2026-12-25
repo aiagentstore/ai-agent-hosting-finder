@@ -37,6 +37,11 @@ export function validate(data) {
       assert(['standard','renewal','metered','unknown','unavailable'].includes(c.basis))
       assert.equal(c.monthly===null,['unknown','unavailable'].includes(c.basis))
       if(c.billing==='separate')assert.equal(c.usage,'No AI usage included')
+      if(c.billing==='included'){
+        const {map,atLimit,details,example}=c.allowance??{}
+        checkText(map,atLimit,details,example)
+        assert(map.length<=24)
+      }else assert.equal(c.allowance,undefined)
       if(c.prepay){
         assert(Array.isArray(c.prepay)&&c.prepay.length)
         for(const offer of c.prepay){

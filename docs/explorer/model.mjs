@@ -39,6 +39,24 @@ export const controlChecks=[
 ]
 export const fx={eurUsd:1.0695,date:'2026-12-24',source:'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'}
 export const noLimit=255
+const sourceLabels={
+  '/agent-teams/business':'Plan and usage',
+  '/agent-teams/business/features':'Team features',
+  '/white-label-agent-teams/features':'Reseller features',
+  '/docs/billing-overview':'Billing',
+  '/docs/scaling':'Scaling',
+  '/blog/posts/openclaw-multi-agent-workflow':'Multi-agent setup',
+  '/docs/llm':'AI model packs',
+  '/docs/choose-tier':'Server limits',
+  '/faq':'FAQ',
+  '/pricing':'Pricing',
+  '/terms':'Terms of service',
+  '/refund':'Refund and cancellation policy',
+  '/':'Overview'
+}
+export function planSource(url,index){
+  return sourceLabels[new URL(url).pathname]??(index?'Supporting source '+index:'Provider plan')
+}
 // Monthly comparisons use the ongoing one-month rate. Longer commitments
 // are separate cash totals and never enter the budget filter.
 export function price(p){
@@ -54,7 +72,7 @@ export function price(p){
     return money(o.total)+' upfront for '+o.months+' mo'+renewal
   })
   const note={renewal:'Renewal rate',standard:'Standard rate',metered:c?.term}[c?.basis]??''
-  const usage={included:'AI usage included',credits:'AI starter credits',separate:'No AI usage included',unknown:'AI usage unverified'}[c?.billing]??'AI usage unverified'
+  const usage={included:c?.allowance?.map??c?.usage,credits:'AI starter credits',separate:'No AI usage included',unknown:'AI usage unverified'}[c?.billing]??'AI usage unverified'
   const mapRate=rate.replace('per computer','per PC').replace('per subscription','per plan')
   const lines=[mapRate,usage,c?.mapAgents??'Agent count unknown']
   if(c?.basis==='metered')lines.push(c.term==='Billed daily'?'Daily billing':'Hourly · prepaid')

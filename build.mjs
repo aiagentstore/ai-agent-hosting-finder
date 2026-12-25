@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-import {price} from './docs/explorer/model.mjs'
+import {planSource,price} from './docs/explorer/model.mjs'
 import {validate} from './validate.mjs'
 import {escape,profile,guide,state} from './sections.mjs'
 
@@ -17,7 +17,16 @@ function planCard(p){
   const c=p.comparison
   if(!c)return ''
   const q=price(p)
-  return `<p><b>${escape(q.rate)} · ${escape(c.usage)}</b><br>${escape(c.agents)} · ${escape(q.note||c.term)}${q.alternatives.map(t=>'<br><b>'+escape(t)+'</b>').join('')}<br><small>${escape(c.pricing)} ${escape(c.capacity)}</small></p>`
+  const allowance=c.allowance
+  const usage=allowance?'<br>'+escape(allowance.atLimit):''
+  const alternatives=q.alternatives.map(t=>'<br><b>Optional · '+escape(t)+'</b>').join('')
+  const card=`<p><b>${escape(q.rate)} · ${escape(c.usage)}</b>${usage}<br>${escape(c.agents)} · ${escape(q.note||c.term)}${alternatives}<br><small>${escape(c.pricing)} ${escape(c.capacity)}</small></p>`
+  if(!allowance)return card
+  const sources=c.sources.map((url,i)=>`<a href="${escape(url)}">${escape(planSource(url,i))} ↗</a>`)
+  return card+`<details><summary>How far does the included AI go?</summary>
+<p>${escape(allowance.details)}</p>
+<p><b>Example</b> · ${escape(allowance.example)}</p>
+<p>${sources.join(' · ')}</p></details>`
 }
 
 const presets = {
@@ -83,7 +92,13 @@ const matrix = ['# AI agent hosting comparison', '',
 matrix.push('', '## What the ongoing price covers', '', 'Examples vary by workload. A server or an app may support several roles. Check concurrency and renewals. Compare regular monthly renewals or published standard rates per billing unit. Prepaid options show the full term cost. Taxes and extra usage may apply.', '', '| Plan | Ongoing rate | AI usage | Agent capacity | Terms |', '|---|---|---|---|---|')
 for(const p of providers.filter(p=>p.comparison)){
   const c=p.comparison,q=price(p)
-  matrix.push(`| [${p.name} · ${c.plan}](${c.sources[0]}) | ${q.rate} | ${c.usage} | ${c.agents}. ${c.capacity} | ${[c.term,...q.alternatives,c.pricing].join(' · ')} |`)
+  matrix.push(`| [${p.name} · ${c.plan}](${c.sources[0]}) | ${q.rate} | ${[c.usage,c.allowance?.atLimit].filter(Boolean).join(' · ')} | ${c.agents}. ${c.capacity} | ${[c.term,...q.alternatives.map(t=>'Optional '+t),c.pricing].join(' · ')} |`)
+}
+matrix.push('', '## How far does the included AI go?', '', 'A scheduled job can call a model several times. Its history, tool results and output can all consume the allowance. Each provider sets its own credit rates. These examples illustrate the arithmetic and do not predict performance.')
+for(const {name,comparison:c} of providers.filter(p=>p.comparison?.allowance)){
+  const a=c.allowance
+  const sources=c.sources.map((url,i)=>`[${planSource(url,i)}](${url})`)
+  matrix.push('',`### ${name} · ${c.plan}`, '', `**${c.usage}** · ${a.atLimit}`, '', a.details, '', `**Example** · ${a.example}`, '', sources.join(' · '))
 }
 for (const [group, items] of Object.entries(groups)) {
   matrix.push('', '## ' + group, '', '| Capability | ' + providers.map(p => p.name).join(' | ') + ' |',

@@ -10,26 +10,80 @@ Examples vary by workload. A server or an app may support several roles. Check c
 
 | Plan | Ongoing rate | AI usage | Agent capacity | Terms |
 |---|---|---|---|---|
-| [AI Agent Teams · Starter](https://aiagentstore.ai/agent-teams/business) | $199/mo per computer | Weekly AI usage included | 10+ light-duty agents (example). Multiple agents share one computer and one weekly allowance. Browser-heavy work and larger workloads can reduce concurrency. | Monthly · One hosted computer with a shared weekly model, voice and proxy allowance. Extra usage is optional. |
-| [ClawHosters · Budget](https://clawhosters.com/docs/billing-overview) | €19/mo per instance | AI usage included with limits | Multiple agents share one instance. OpenClaw supports separate roles on one instance. Confirm the workload that fits Budget. | Monthly · Each instance is billed separately. Managed AI has daily and monthly limits. Extra usage can consume prepaid credits. |
-| [Hostinger Managed Apps · VM 1](https://www.hostinger.com/managed-openclaw) | $14.99/mo per VM | AI allowance unverified · credit pack extra | Multiple agents share one VM. The hosting fee covers one VM with one OpenClaw app. Several agents can share that app without a separate VM charge per agent. They share 1 vCPU and 4 GB RAM. Concurrent capacity depends on workload. | One-month renewal · $119.76 upfront for 24 mo · renews at $239.76 for 24 mo · US checkout showed $7.99 for month one, then $14.99 monthly. The $4.99/mo offer requires paying for 24 months at once. The product page advertises preloaded credits, but the cart offered 1,000 model credits separately for $9.99. No recurring allowance was confirmed. Bring a model key or budget for credits. Taxes vary. |
+| [AI Agent Teams · Starter](https://aiagentstore.ai/agent-teams/business) | $199/mo per computer | Shared weekly AI, voice and proxy pool · Choose pause or auto-purchase | 10+ light-duty agents (example). Multiple agents share one computer and one weekly allowance. Browser-heavy work and larger workloads can reduce concurrency. | Monthly · One hosted computer. Monthly billing starts when the computer is ready. Plans renew until canceled. Extra credits cost more. |
+| [ClawHosters · Budget](https://clawhosters.com/docs/billing-overview) | €19/mo per instance | Included AI has daily and monthly caps · Extra use spends prepaid Claws | Multiple agents share one instance. Budget has 2 vCPUs and 4 GB RAM. Physical CPU resources are shared. ClawHosters recommends this tier for light chat on one channel. Several busy channels may slow down. | Monthly · The monthly price covers one instance. Daily billing has separate fees. Paid model packs and external API usage cost extra. |
+| [Hostinger Managed Apps · VM 1](https://www.hostinger.com/managed-openclaw) | $14.99/mo per VM | AI allowance unverified · credit pack extra | Multiple agents share one VM. The hosting fee covers one VM with one OpenClaw app. Several agents can share that app without a separate VM charge per agent. They share 1 vCPU and 4 GB RAM. Concurrent capacity depends on workload. | One-month renewal · Optional $119.76 upfront for 24 mo · renews at $239.76 for 24 mo · US checkout showed $7.99 for month one, then $14.99 monthly. The $4.99/mo offer requires paying for 24 months at once. The product page advertises preloaded credits, but the cart offered 1,000 model credits separately for $9.99. No recurring allowance was confirmed. Bring a model key or budget for credits. Taxes vary. |
 | [xCloud White Label · Startup](https://xcloud.host/reseller-hosting/) | $50/mo per panel | AI usage unverified | Up to 25 servers · hosting extra. The server limit applies to resale. Agent capacity depends on the servers you provision. | Standard monthly panel fee · The reseller panel is advertised at $25/mo against a regular $50/mo. The offer duration is unclear. Managed servers cost extra. Using your own provider on Startup carries a 25% fee per sale with a $3 minimum. |
 | [Cloudways · Scout](https://www.cloudways.com/en/managed-ai-agents/openclaw.php) | $9.99/mo per agent | No AI usage included | 1 agent. One active agent per plan. Each additional agent requires another paid instance. | Monthly · Bring a model key or compatible external subscription. Model charges are separate. |
 | [BearHost · OpenClaw Cub](https://bearhost.com/openclaw-hosting) | Coming soon | No AI usage included | Multiple agents share one instance. The advertised plan allows multiple agents on one instance. Hardware limits still apply. Confirm availability. | Coming soon · The order button was disabled and marked Coming soon. Advertised rates were $18.99 monthly or $193.70 per year. Excluded from the budget comparison. |
-| [OneClickClaw · Starter](https://oneclickclaw.io/openclaw) | €14.99/mo per server | No AI usage included | Agent count unknown. One dedicated server. Confirm the memory needed for additional agents. | Monthly · €149.88 upfront for 12 mo · The monthly rate applies after the trial and any first-month discount. Supply model access separately. |
+| [OneClickClaw · Starter](https://oneclickclaw.io/openclaw) | €14.99/mo per server | No AI usage included | Agent count unknown. One dedicated server. Confirm the memory needed for additional agents. | Monthly · Optional €149.88 upfront for 12 mo · The monthly rate applies after the trial and any first-month discount. Supply model access separately. |
 | [WPMU DEV · Alpha MU](https://wpmudev.com/openclaw-hosting/) | $30/mo per server | AI usage unverified | Multiple agents share one server. Multiple agents share the server. No fixed count is advertised. Confirm model charges. | Monthly · Standard server rate. A lower Premium Pro member rate is listed. Confirm model charges separately. |
 | [hosting.com · OpenClaw VPS](https://hosting.com/en-gb/hosting/platforms/openclaw-hosting/) | Check price | No AI usage included | Multiple agents can share one VPS. Multi-agent routing is documented. Confirm capacity for the VPS size and region. | Check provider · No verified base price for this region. Bring model access separately. |
-| [Hermify · Starter](https://www.hermify.io/en/hermes-agent-hosting) | $24/mo per subscription | No AI usage included | Agent count unknown. Check the Starter allowance for persistent agents before adding a second role. | Monthly · $228 upfront for 12 mo · Starter uses your own provider key. Managed model access starts on Pro. |
-| [ZAP-Hosting · Starter](https://zap-hosting.com/en/hermes-agent-hosting) | $7.64/30d per package | 500,000 AI tokens/month included | Agent count unknown. The token budget limits model usage. Verify concurrent agent capacity separately. | Per 30 days · Includes 500,000 monthly tokens. The budget comparison uses one 30-day package. |
+| [Hermify · Starter](https://www.hermify.io/en/hermes-agent-hosting) | $24/mo per subscription | No AI usage included | Agent count unknown. Check the Starter allowance for persistent agents before adding a second role. | Monthly · Optional $228 upfront for 12 mo · Starter uses your own provider key. Managed model access starts on Pro. |
+| [ZAP-Hosting · Starter](https://zap-hosting.com/en/hermes-agent-hosting) | $7.64/30d per package | 500,000 AI tokens per calendar month · AI stops when all quotas run out | Agent count unknown. Starter runs Hermes in a restricted container with 2 CPU cores, 2 GB RAM and 15 GB storage. It lacks root access. Confirm how many agents can run concurrently. | Per 30 days · The 30-day Starter package works without a ZapX Pass. The token allowance resets each calendar month, so billing and reset dates can differ. The AI gateway sends requests to OpenAI, including relevant conversation history and tool results. Processing can occur in the US even for European hosting. |
 | [OpenHosst · Hermes server](https://openhosst.com/hermes-agent-hosting) | $10.66/mo per server | No AI usage included | 1 personal agent example. The server guide describes a personal agent with several chat channels. Confirm capacity for more. | Monthly · Server price for the advertised 2 GB configuration. Model access is separate. |
-| [Hostingsurge · Hermes Agent](https://hostingsurge.com/hermes-agent-hosting) | $14.29/mo per instance | No AI usage included | Agent count unknown. One isolated instance. Check whether more agents require additional instances. | Monthly · $124.68 upfront for 12 mo · renews at $187.08 for 12 mo · $186.96 upfront for 24 mo · renews at $374.16 for 24 mo · Month-to-month rate. Longer prepaid terms cost less per month. Supply a model key. |
+| [Hostingsurge · Hermes Agent](https://hostingsurge.com/hermes-agent-hosting) | $14.29/mo per instance | No AI usage included | Agent count unknown. One isolated instance. Check whether more agents require additional instances. | Monthly · Optional $124.68 upfront for 12 mo · renews at $187.08 for 12 mo · Optional $186.96 upfront for 24 mo · renews at $374.16 for 24 mo · Month-to-month rate. Longer prepaid terms cost less per month. Supply a model key. |
 | [CoreHost · Power · Poland](https://corehost.io/apps/openclaw) | $2.90/mo per server | No AI usage included | Agent count unknown. Confirm how many OpenClaw roles can run on the selected server size. | Hourly from prepaid balance · Monthly equivalent for Poland. Australia and the US start at $3.90. Usage draws from prepaid credit. Model calls are separate. |
 | [Nova · Starter](https://www.nova.host/openclaw-hosting) | $10/mo per agent | No AI usage included | 1 isolated agent. The tiers describe one agent. Confirm costs for additional agents. | Monthly · Connect an external model account. Browser automation requires Pro. |
-| [GoClaw · Basic](https://www.goclaw.app/openclaw-hosting) | $39/mo per subscription | 7,000 monthly AI credits included | 1 bot per instance. Each bot runs in isolation. Check whether additional bots need another subscription. | Monthly · The first week costs $6.99 with 1,000 credits. The subscription then renews monthly at $39 with 7,000 credits. |
-| [GetClaw · Pro](https://www.getclaw.me/pricing) | $20/mo per VPS | 20,000 monthly AI credits included | Agent count unknown. One dedicated VPS is specified. Confirm how many independent agents Pro supports. | Monthly · $200 upfront for 12 mo · The pricing selector showed Pro at $20 when billed monthly or $200 billed annually. Top-ups are extra. Check purchase availability and limits before signing up. |
+| [GoClaw · Basic](https://www.goclaw.app/openclaw-hosting) | $39/mo per subscription | 7,000 AI credits per month · Bot pauses until top-up or renewal | 1 bot per instance. Each bot runs in isolation. Check whether additional bots need another subscription. | Monthly · Basic costs $6.99 for the first week with 1,000 credits. It renews at $39/month on the web. The same monthly allowance costs $54.99 through Apple or Google. If the subscription ends without added credits, GoClaw says it deletes the bot and its data after the paid period. |
+| [GetClaw · Pro](https://www.getclaw.me/pricing) | $20/30d per VPS | 20,000 AI credits per month · Cost per call unclear · $5 per 5k extra | Agent count unknown. Pro lists a dedicated VPS with 2 cores and 2 GB RAM. Confirm how many agents and simultaneous browser sessions it supports. | Per 30 days · Optional $200 upfront for 12 mo · The monthly plan renews every 30 days. GetClaw advertises rollover for top-ups. Its refund policy says remaining credits expire and the VPS is deleted when the subscription ends. Export files first. Refund requests within 14 days may exclude resources already used. |
 | [DeployCloud · Pro](https://deploycloud.ai/index.html) | $29/mo per instance | No AI usage included | Agent count unknown. One managed instance per account. Verify how many bots can share it. | Monthly · The seven-day trial requires a card. Pro renews monthly. Telegram and external model credentials are required. |
 | [Molted · Small](https://www.molted.net/white-label-ai-agent-hosting) | $2.88/mo per agent | No AI usage included | 1 small agent. The rate is per agent. Multiply by the number of small agents before adding usage. | Billed daily · Hosting per small agent. Model charges and paid extras are separate. Confirm branded platform terms. |
 | [DeployClaw · Base](https://deployclaw.com/pricing) | $29/mo per server | No AI usage included | Management only · server extra. Agent capacity depends on the hardware you supply. The fee manages one server. | Monthly management fee · Management for one server. You supply hardware or cloud hosting and model credentials. |
+
+## How far does the included AI go?
+
+A scheduled job can call a model several times. Its history, tool results and output can all consume the allowance. Each provider sets its own credit rates. These examples illustrate the arithmetic and do not predict performance.
+
+### AI Agent Teams · Starter
+
+**Shared weekly AI, voice and proxy pool** · Choose pause or auto-purchase
+
+All agents on the computer share the weekly allowance. Models, voice and proxy traffic draw on it. At checkout, choose whether to pause at the limit or buy more credits automatically.
+
+**Example** · Ten light agents on one computer still share one allowance. Frequent calls or browser work can use it sooner. Check the weekly balance before scheduling more jobs.
+
+[Plan and usage](https://aiagentstore.ai/agent-teams/business) · [Team features](https://aiagentstore.ai/agent-teams/business/features) · [Reseller features](https://aiagentstore.ai/white-label-agent-teams/features)
+
+### ClawHosters · Budget
+
+**Included AI has daily and monthly caps** · Extra use spends prepaid Claws
+
+The plan covers Gemini 2.5 Flash Lite, Kimi K2.5 and DeepSeek R1/V3. Confirm the daily and monthly token counts. Extra tokens automatically use your prepaid Claws. With none left, extra AI stops until reset or top-up. A monthly instance stays online.
+
+**Example** · A separate 1 million token pack costs €3/month for DeepSeek V3 or €12/month for Claude Haiku. With Budget that totals €22 or €31/month. With your own API key you pay the model provider directly.
+
+[Billing](https://clawhosters.com/docs/billing-overview) · [Scaling](https://clawhosters.com/docs/scaling) · [Multi-agent setup](https://clawhosters.com/blog/posts/openclaw-multi-agent-workflow) · [Overview](https://clawhosters.com/) · [FAQ](https://clawhosters.com/faq) · [AI model packs](https://clawhosters.com/docs/llm) · [Server limits](https://clawhosters.com/docs/choose-tier)
+
+### ZAP-Hosting · Starter
+
+**500,000 AI tokens per calendar month** · AI stops when all quotas run out
+
+After the package tokens, Hermes can use a one-time starter credit and eligible ZapX Pass quota. Once all are spent, AI requests stop until a reset or more quota. There is no automatic AI overage bill.
+
+**Example** · At 10,000 counted tokens per call, the recurring allowance covers 50 calls. A daily job that makes five calls of that size would use the pool in 10 days.
+
+[Provider plan](https://zap-hosting.com/en/hermes-agent-hosting)
+
+### GoClaw · Basic
+
+**7,000 AI credits per month** · Bot pauses until top-up or renewal
+
+Every 1,000 tokens read cost 1 credit. Every 1,000 generated cost 2. A job can take several model calls. Extra web packs cost $3 for 1,000 credits, $12 for 5,000 or $29 for 15,000.
+
+**Example** · A call with 8,000 input and 2,000 output tokens uses 12 credits. The regular monthly allowance covers 583 such calls if nothing else uses credits.
+
+[Provider plan](https://www.goclaw.app/openclaw-hosting) · [Pricing](https://www.goclaw.app/pricing)
+
+### GetClaw · Pro
+
+**20,000 AI credits per month** · Cost per call unclear · $5 per 5k extra
+
+The pricing page gives no token rate per credit or cost per model call. Ask how much a typical job costs and whether scheduled work pauses at zero. The credit count alone cannot predict replies.
+
+**Example** · Another 20,000 credits cost $20. Using that pack on top of one $20 billing period brings the total to $40.
+
+[Pricing](https://www.getclaw.me/pricing) · [Overview](https://www.getclaw.me/) · [Terms of service](https://www.getclaw.me/terms) · [Refund and cancellation policy](https://www.getclaw.me/refund)
 
 ## Decisions and improvements
 

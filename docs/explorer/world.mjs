@@ -187,21 +187,35 @@ export function world(canvas,onSelect,change){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   let w,h,walls,projection,view,points=[],targets=[],hover='',drag=null,spin=false,frame=0,last=0
   const textures=new Map()
+  // The browser can discard both the visible canvas and its cached layers
+  // while a provider tab is active. Coalesce restoration events into one frame.
+  let rebuild=false
+  function restore(){
+    rebuild=true
+    drag=null
+    hover=''
+    schedule()
+  }
+  function layer(surface){
+    surface.addEventListener('contextrestored',restore)
+    return surface
+  }
   function resize(){
     const css=canvas.getBoundingClientRect()
     w=Math.round(css.width);h=Math.round(css.height)
     if(!w||!h)return
     const ratio=Math.min(2,window.devicePixelRatio||1)
     canvas.width=w*ratio;canvas.height=h*ratio
-    ctx.setTransform(ratio,0,0,ratio,0,0)
-    walls=cosmos(w,h)
+    if(rebuild)textures.clear()
+    rebuild=false
+    walls=layer(cosmos(w,h))
     if(view) update(view,points.map(p=>p.item),true)
   }
   function update(state,data,snap=false){
     view=state
     points=data.map((item,i)=>{
       const id=item.p.id
-      if(!textures.has(id)) textures.set(id,planet(i,colors[i%colors.length]))
+      if(!textures.has(id)) textures.set(id,layer(planet(i,colors[i%colors.length])))
       return {id,item,i,color:colors[i%colors.length],texture:textures.get(id),name:titles[id]||item.p.name}
     })
     if(!w||!h)return
@@ -315,6 +329,10 @@ export function world(canvas,onSelect,change){
     }
   }
   function draw(){
+    // A reset drops the pixel scale. A transparent background must never
+    // leave the previous frame behind, even before restoration completes.
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+    ctx.clearRect(0,0,w,h)
     ctx.drawImage(walls,0,0)
     const {origin,ends,tags,project}=projection
     const {left,right,top,bottom}=projection.bounds
@@ -486,7 +504,9 @@ export function world(canvas,onSelect,change){
   function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
   function tick(t){
     frame=0
-    if(!w||!h||!view||canvas.parentElement.hidden)return
+    if(document.hidden||canvas.parentElement.hidden||ctx.isContextLost?.())return
+    if(rebuild)resize()
+    if(!w||!h||!view)return
     if(spin&&t-last>33){
       view.yaw=(view.yaw+180.28)%360-180
       layout();last=t
@@ -555,6 +575,9 @@ export function world(canvas,onSelect,change){
     else return
     e.preventDefault();change()
   }
+  canvas.addEventListener('contextrestored',restore)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore()})
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()})
   new ResizeObserver(resize).observe(canvas)
   return {update,setSpin(value){spin=value;schedule()},resize}
 }

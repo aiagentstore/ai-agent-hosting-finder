@@ -9,6 +9,9 @@ test('all claims resolve to a category, source, explanation and constraints',()=
 test('a provider cannot silently lose a detail, reuse a roadmap item or cite an invalid URL',()=>{
   for(const mutate of [
     p=>delete p.details.voice,
+    p=>delete p.comparison.allowance.atLimit,
+    p=>delete p.comparison.allowance,
+    p=>p.comparison.billing='unknown',
     p=>p.roadmap.push({...teams.roadmap[0],id:'voice'}),
     p=>p.sources.teams='http://example.org',
     p=>p.details.voice.reviewed='2026-02-31',

@@ -1,4 +1,4 @@
-import {priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
+import {planSource,priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
 import {world,axisColors as accents} from './world.mjs'
 
 const $=s=>document.querySelector(s)
@@ -133,7 +133,8 @@ async function start(){
     if(quote.note||over)el('small',[quote.note,over?'$'+Number((quote.usd-state.budget).toFixed(2))+' over your limit':''].filter(Boolean).join(' · '),rate)
     el('span',p.comparison?.agents??'Agent count unknown',rate)
     el('span',p.comparison?.usage??'AI usage unverified',rate)
-    for(const text of quote.alternatives)el('small',text,rate).className='prepay'
+    if(p.comparison?.allowance)el('small',p.comparison.allowance.atLimit,rate).className='limit'
+    for(const text of quote.alternatives)el('small','Optional · '+text,rate).className='prepay'
     rate.classList.toggle('over',over)
     rate.onclick=()=>terms(3)
     $('#exact').setAttribute('aria-pressed',state.exact)
@@ -179,7 +180,8 @@ async function start(){
         const price=el('small',row.quote.rate+(row.over?' · Over':''),btn)
         if(row.quote.note)el('span',row.quote.note,price)
         el('span',row.p.comparison?.usage??'AI usage unverified',price)
-        for(const text of row.quote.alternatives)el('span',text,price).className='prepay'
+        if(row.p.comparison?.allowance)el('span',row.p.comparison.allowance.atLimit,price).className='limit'
+        for(const text of row.quote.alternatives)el('span','Optional · '+text,price).className='prepay'
         el('span',row.p.comparison?.agents??'Agent count unknown',price)
         price.classList.toggle('over',row.over)
         el('small','~'+row.values[0],btn)
@@ -196,7 +198,7 @@ async function start(){
     if(spinning)spin(false)
     const {p,quote,steps,records,values,timing}=selected
     const c=p.comparison
-    dialog(i===3?'Monthly base price':axes[i])
+    dialog(i===3?'Price and usage limits':axes[i])
     el('h3',i===3?p.name:p.name+' · '+(i===0?'Estimated ':'')+values[i],body)
     if(i===0){
       el('p','This estimates how much time you spend launching agents, configuring roles and testing connections. Lower estimates mean less work for you. These estimates assume the host supports your workflow and exclude agent runtime. Check runtime, plan and connection support before purchasing.',body)
@@ -292,7 +294,7 @@ async function start(){
       })
       if(c){
         el('p',c.growth,body)
-        c.sources.forEach((url,k)=>source(url,k?'Supporting source '+k:'Provider plan',el('p','',body)))
+        c.sources.forEach((url,k)=>source(url,planSource(url,k),el('p','',body)))
       }
       return
     }
@@ -300,18 +302,25 @@ async function start(){
       if(!c){el('p','No offer verified yet.',body);return}
       el('h3',quote.rate+' · '+c.plan,body)
       el('p',c.usage,body)
-      for(const text of quote.alternatives)el('p',text,body).className='prepay'
+      if(c.allowance){
+        el('strong',c.allowance.atLimit,body).className='limit'
+        el('p',c.allowance.details,body)
+        el('h3','Worked example',body)
+        el('p',c.allowance.example,body)
+        el('h3','Billing and capacity',body)
+      }
+      for(const text of quote.alternatives)el('p','Optional · '+text,body).className='prepay'
+      el('p',c.term+' · '+c.pricing,body)
       el('strong',c.agents,body)
       el('p',c.capacity,body)
       el('p',c.growth,body)
-      el('p',c.term+' · '+c.pricing,body)
       el('p','Budget uses ongoing renewals or the regular published rate for one billing unit. Prepaid alternatives and introductory discounts are excluded. Other tools, setup, taxes and usage can cost extra. Capabilities may require another tier or runtime.',body)
       if(c.currency==='EUR'){
         el('p','About $'+quote.usd.toFixed(2)+' at $'+fx.eurUsd+' per euro on '+fx.date+'.',body)
         source(fx.source,'ECB reference rate',body)
       }
       el('h3','Checked '+c.reviewed,body)
-      c.sources.forEach((url,k)=>source(url,k?'Supporting source '+k:'Provider plan',el('p','',body)))
+      c.sources.forEach((url,k)=>source(url,planSource(url,k),el('p','',body)))
       return
     }
     el('p',i===1?'Each documented coordination tool counts once. Running more independent agents earns no points.':'Each documented way to customize the service counts once. Shell access can use SSH or a terminal. Runtime choice requires two documented options.',body)
