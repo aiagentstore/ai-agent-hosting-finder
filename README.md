@@ -8,7 +8,7 @@
 
 A ten-role team needs nine connections when everyone works through a lead, or 45 if every pair exchanges work directly. Select **Compare time estimates** to see how that affects setup across two hosts. Edit the minutes to reflect your own workflow. The chart models hands-on work using assumptions, without measuring actual deployment times.
 
-Drag to orbit the map. On a phone, tap **Your setup**. Choose a monthly budget, open **Feature priorities** and select a planet for sources and limits. **List** gives you a keyboard-friendly comparison. **Share view** copies a link or embed code and lets you download a map image.
+Drag to orbit the map. On a phone, tap **Your setup**. Set **Max monthly price** to dim hosts above your limit or move them to the bottom of the list. Adjust the sliders under **Feature priorities** to change your match scores. Select a planet for sources and limits. **List** gives you a keyboard-friendly comparison. **Share view** copies a link or embed code and lets you download a map image.
 
 AI Agent Store publishes the atlas. Our own [AI Agent Teams](https://aiagentstore.ai/agent-teams/business) opens selected and has more detailed coverage. Every selected planet gets rings. Every host uses the [same scoring formula](docs/explorer/model.mjs).
 
@@ -60,7 +60,7 @@ Select a slider name to check the sources and calculation for that host.
 
 Follow each colored arrow from the shared origin. X points toward faster setup, Y toward more team tools and Z toward more control over your server and models. Read each axis separately. Use Priority match to compare hosts against your preferences. Select a heading above the map to inspect the calculation for the selected host. The setup axis runs from the longest estimated midpoint at the origin to the shortest at the arrowhead on a logarithmic scale. Unknown capabilities may still be supported.
 
-Planet size reflects your weighted feature match. Selection enlarges one planet. Nearby planets move apart to keep labels legible. The white dot and dashed guides show the selected host’s actual position. Choose **Exact points** to remove spacing. A number counts hosts at the same coordinates. Select it repeatedly to cycle through them. Shared links preserve this view and load the latest catalog.
+Planet size reflects your weighted feature match. Selection enlarges one planet. Nearby planets move apart to keep labels legible. The white dot marks the selected host’s actual position. Each dashed line connects that point to the score on its matching axis. Choose **Exact points** to remove spacing. A number counts hosts at the same coordinates. Select it repeatedly to cycle through them. Shared links preserve this view and load the latest catalog.
 
 The monthly budget compares **one billing unit** at the regular renewal rate. Where a renewal is unconfirmed, it uses the standard published rate. Introductory discounts and multi-month deals do not lower the budget calculation. Choose a rate to see the full upfront amount for documented prepaid options and any known renewal. “No AI usage included” means model access is separate. “AI usage unverified” means the evidence is unclear or conflicting. A plan with a low base rate may require a separate server or model subscription. A platform's capabilities can span several offers. The selected role count does not imply the example plan has enough resources for your workload.
 

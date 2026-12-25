@@ -182,6 +182,18 @@ test('guides and exact positions use the same camera across rotation',()=>{
     }
   }
 })
+test('each dashed guide ends on the matching axis at the selected score',()=>{
+  const data=providers.map(p=>measure(p,initial.weights))
+  for(const [yaw,pitch,zoom] of [[34,29,100],[-45,20,100],[93,-30,180],[0,0,65]]){
+    const plot=chart({...initial,yaw,pitch,zoom},data,frame)
+    for(const vector of [[0,0,0],[1,1,1],[.25,.7,.5],...data.map(plot.normalize)]){
+      const [x,y,z]=vector
+      assert.deepEqual(plot.guidePoints(vector),[
+        plot.project([x,0,0]),plot.project([0,y,0]),plot.project([0,0,z])
+      ])
+    }
+  }
+})
 test('faster setup, more team tools and more control all extend farther along their arrows',()=>{
   const hostWith=(low,high,listed)=>({
     timing:{low,high},

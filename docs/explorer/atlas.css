@@ -311,3 +311,26 @@ dialog .trendLabels{max-width:390px;margin:auto;font-size:13px}
 #rate .prepay,#rows small .prepay,#content .prepay{color:#ffd096}
 #rate .prepay{margin-top:5px;border-top:1px solid var(--line);padding-top:5px}
 #budgetBox label{font-size:12px}
+#budgetBox .row{gap:4px;flex-wrap:wrap}
+#cap{white-space:nowrap}
+#budgetBox small,#weightHelp{display:block;font-weight:450;line-height:1.4}
+#budgetEffect{margin-top:4px}
+#countBudget{margin-top:4px;color:#d9e8fc}
+#preferences[open] summary{padding-bottom:3px}
+#weightHelp{margin-bottom:8px}
+@media(min-width:950px){
+  #controls{scrollbar-width:thin;scrollbar-color:#506480 transparent}
+  #sliders{gap:5px}
+  #sliders>div{row-gap:0}
+  .scenario,#budgetBox{padding-bottom:10px}
+  .scenario{padding-top:8px}
+  .scenario input,#budgetBox input{margin:4px 0}
+  #network svg{width:43px}
+}
+
+@media(min-width:1220px){
+  #sliders{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+  #sliders>div{align-content:end}
+  #sliders button{font-size:12px;gap:3px;line-height:1.2}
+  #sliders output{font-size:11px}
+}

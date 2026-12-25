@@ -51,11 +51,14 @@
 </div>
 <label class="preset"><span>Preset</span><select id="preset" aria-label="Choose priorities"></select></label>
 <div id="budgetBox">
-<div class="row"><label for="budget">Monthly budget per unit</label><output id="cap" for="budget">Any</output></div>
-<input type="range" min="0" max="255" step="1" value="255" id="budget">
+<div class="row"><label for="budget">Max monthly price</label><output id="cap" for="budget">No limit</output></div>
+<input type="range" min="0" max="255" step="1" value="255" id="budget" aria-describedby="budgetHelp budgetEffect countBudget">
+<small id="budgetHelp">Regular price for one agent, server or plan. Your team may cost more.</small>
+<small id="budgetEffect"></small>
 <small id="countBudget"></small>
 </div>
-<details id="preferences"><summary>Feature priorities</summary><div id="sliders"></div></details>
+<details id="preferences" open><summary>Feature priorities</summary>
+<small id="weightHelp">Set what matters for your match score. 0 skips a group. 10 gives it top priority.</small><div id="sliders"></div></details>
 <button id="guide" data-icon="info">How to read the map</button>
 </aside>
 <section class="glass" id="card" hidden>

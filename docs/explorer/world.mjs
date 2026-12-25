@@ -138,7 +138,9 @@ export function chart(view,items,{left,right,top,bottom}){
     const f=Math.min(1,dx?((dx>0?right:left)-ox)/dx:1,dy?((dy>0?bottom:top)-oy)/dy:1)
     return [ox+dx*f,oy+dy*f]
   }
-  return {normalize,project,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
+  // Project each score on its own axis before applying the camera and clipping.
+  const guidePoints=vector=>basis.map((axis,i)=>project(axis.map(n=>n*vector[i])))
+  return {normalize,project,guidePoints,origin,ends:basis.map(v=>clip(project(v))),low,high,clip}
 }
 function line(ctx,[x,y],[u,v],color,width=1){
   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v)
@@ -287,14 +289,16 @@ export function world(canvas,onSelect,change){
     dot(ctx,origin,3,'#09162a')
     const active=targets.find(p=>p.focus)
     if(active){
-      const [x,y,z]=active.vector
-      const base=project([x,0,z]),end=active.anchor
+      const marks=projection.guidePoints(active.vector)
+      marks.forEach(mark=>line(ctx,mark,active.anchor,'#061021b8',3.5))
       ctx.setLineDash([5,4])
-      line(ctx,project([0,0,z]),base,axisColors[0],1.6)
-      line(ctx,project([x,0,0]),base,axisColors[2],1.6)
-      line(ctx,base,end,axisColors[1],1.6)
+      marks.forEach((mark,i)=>line(ctx,mark,active.anchor,axisColors[i],1.6))
       ctx.setLineDash([])
-      dot(ctx,base,2.5,axisColors[1])
+      marks.forEach((mark,i)=>{
+        if(active.vector[i]===0)return
+        dot(ctx,mark,5,'#09162a')
+        dot(ctx,mark,3.5,axisColors[i])
+      })
     }
     ctx.restore()
     if(view.exact){

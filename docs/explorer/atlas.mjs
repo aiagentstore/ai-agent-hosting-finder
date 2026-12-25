@@ -67,6 +67,7 @@ async function start(){
     const value=el('output','',row),input=el('input','',row)
     input.id='weight-'+i;value.htmlFor.add(input.id)
     input.type='range';input.min=0;input.max=10;input.setAttribute('aria-label',name)
+    input.setAttribute('aria-describedby','weightHelp')
     input.oninput=()=>{state.weights[i]=Number(input.value);render()}
     return {value,input,row}
   })
@@ -99,9 +100,11 @@ async function start(){
     const priced=data.filter(x=>x.quote.usd!==null)
     budget.value=state.budget
     budget.style.setProperty('--amount',state.budget/noLimit*100+'%')
-    $('#cap').value=state.budget===noLimit?'Any':'$'+state.budget
-    budget.setAttribute('aria-valuetext',state.budget===noLimit?'Any budget':state.budget+' US dollars')
-    $('#countBudget').textContent=(state.budget===noLimit?priced.length+' rates':priced.filter(x=>!x.over).length+' within budget')+' · '+(data.length-priced.length)+' unpriced or pending'
+    const limited=state.budget!==noLimit,overCount=priced.filter(x=>x.over).length
+    $('#cap').value=limited?'$'+state.budget:'No limit'
+    budget.setAttribute('aria-valuetext',limited?state.budget+' US dollars per month':'No limit')
+    $('#budgetEffect').textContent=state.list?'Over-limit hosts appear last.':limited?'Hosts above your limit are dimmed.':'Slide left to dim hosts above your limit.'
+    $('#countBudget').textContent=(limited?(priced.length-overCount)+' within limit · '+overCount+' over':priced.length+' priced')+' · '+(data.length-priced.length)+' unknown'
     selected=data.find(d=>d.p.id===state.host)
     const {p,coverage,matches,conditional,unknown,planned}=selected
     document.title=p.name+' · Agent Atlas'
@@ -127,7 +130,7 @@ async function start(){
     const rate=$('#rate')
     rate.replaceChildren()
     el('strong',quote.rate+'  ›',rate)
-    if(quote.note||over)el('small',[quote.note,over?'Over budget':''].filter(Boolean).join(' · '),rate)
+    if(quote.note||over)el('small',[quote.note,over?'$'+Number((quote.usd-state.budget).toFixed(2))+' over your limit':''].filter(Boolean).join(' · '),rate)
     el('span',p.comparison?.agents??'Agent count unknown',rate)
     el('span',p.comparison?.usage??'AI usage unverified',rate)
     for(const text of quote.alternatives)el('small',text,rate).className='prepay'
@@ -379,7 +382,7 @@ async function start(){
   $('#details').onclick=()=>details()
   $('#guide').onclick=()=>{
     dialog('Reading the map')
-    el('p','Follow the colored guides along each arrow. Farther along X means faster setup, Y means more team tools and Z means more control. Use Priority match for an overall comparison based on your preferences. Select an axis above the map for the calculation.',body)
+    el('p','Each dashed line connects the selected host to its score on the matching axis. Farther along X means faster setup, Y means more team tools and Z means more control. Use Priority match for an overall comparison based on your preferences. Select an axis above the map for the calculation.',body)
     const descriptions=[
       'X measures the work you put into launching and connecting agents. Fewer minutes put a host closer to the arrowhead. The map uses the midpoint of each estimated range on a logarithmic scale. If every midpoint is equal, all hosts start at zero on X. Select your setup time to adjust the estimates.',
       'More team tools give you more ways to delegate work, review handoffs and approve actions. The score counts documented features across nine checks. Ease of use is untested. Agent counts are excluded.',
@@ -389,8 +392,8 @@ async function start(){
       el('h3','XYZ'[i]+' · '+axis,body).style.color=accents[i]
       el('p',descriptions[i],body)
     })
-    el('h3','Monthly budget',body)
-    el('p','The cap dims plans above your budget. Unknown prices remain visible. Each rate covers one stated billing unit. The cap uses the one-month renewal or regular published rate, including monthly equivalents for metered offers and 30-day packages. Discounts and longer commitments are excluded. Select a rate to see terms and sources. Shared agents compete for resources. Agent examples depend on workload. Model use, servers and taxes may add cost.',body)
+    el('h3','Max monthly price',body)
+    el('p','The slider dims hosts above your limit and puts them last in the list. Unknown prices stay visible. A $10 plan billed per agent costs $50 for five agents. A $10 server can cover several agents if they fit. Both pass a $10 limit. The cap uses the one-month renewal or regular published rate, including monthly equivalents for metered offers and 30-day packages. Discounts and longer commitments are excluded. Select a rate to see terms and sources. Shared agents compete for resources. Agent examples depend on workload. Model use, servers and taxes may add cost.',body)
     el('p','Euro offers use the ECB rate on '+fx.date+' of $'+fx.eurUsd+' per euro.',body)
     el('h3','Priority match',body)
     el('p','Each slider weights five questions from 0 to 10. Zero skips them. Only listed answers earn points. Divide earned points by all active weights across the questions. Select any slider title to inspect its evidence. Unknown means unverified.',body)
