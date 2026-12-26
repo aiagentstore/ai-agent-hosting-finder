@@ -18,8 +18,8 @@
 <body>
 <header>
 <div class="brand"><img src="mark.svg" width="38" height="38" alt="">Agent Atlas</div>
-<nav aria-label="View"><button id="map" aria-pressed="true" data-icon="globe">3D map</button><button id="list" aria-pressed="false" data-icon="list">List</button></nav>
-<div class="actions"><a href="../" class="finder">Feature finder</a><a href="https://github.com/aiagentstore/ai-agent-hosting-finder" data-icon="github" aria-label="GitHub" title="Source on GitHub"></a><button class="primary" data-icon="share" id="share">Share<span> view</span></button></div>
+<nav aria-label="View"><button id="map" aria-pressed="true" data-icon="globe">3D map</button><button id="list" aria-pressed="false" data-icon="list">List</button><button id="compare" aria-haspopup="dialog" data-icon="compare">Compare</button></nav>
+<div class="actions"><a href="../" class="finder">Feature finder</a><a href="https://github.com/aiagentstore/ai-agent-hosting-finder" data-icon="github" aria-label="GitHub" title="Source on GitHub"></a><button class="primary" data-icon="share" id="share" aria-label="Share view">Share<span> view</span></button></div>
 </header>
 <main>
 <section id="sky" aria-label="Map of hosting providers">
@@ -40,7 +40,7 @@
 <button data-icon="center" id="home" aria-label="Reset camera" title="Reset camera"></button>
 </div></div>
 </section>
-<section id="results" class="glass" hidden><h2>Compare hosts</h2><p>Ongoing rate per unit · Setup time · Priority match. Longer terms show the full upfront cost. Select a host for sources.</p><div id="rows"></div></section>
+<section id="results" class="glass" hidden><h2>Compare hosts</h2><p>Ongoing rate per unit · Setup time · Priority match · Evidence coverage. Longer terms show the full upfront cost. Select a host for sources.</p><div id="rows"></div></section>
 <aside class="glass" id="controls">
 <div class="row"><h2 data-icon="sliders">Your setup</h2><button id="reset">Reset</button></div>
 <div class="scenario">
@@ -68,7 +68,8 @@
 <div id="metrics"></div><button id="timeline" aria-label="Compare estimated setup time"></button>
 <div id="coverage"></div>
 
-<button class="more" id="details" data-icon="right">Explore evidence</button>
+<button id="details" aria-haspopup="dialog" title="Explore evidence"></button>
+<button class="more" id="compareSelected" aria-haspopup="dialog" data-icon="compare">Compare side by side</button>
 <a id="visit" class="primary" data-icon="external" target="_blank" rel="noopener">Visit</a>
 </section>
 <div id="key"><strong id="count"></strong><span>Ongoing rates</span></div>
@@ -76,5 +77,27 @@
 <div id="credit">By <a href="https://aiagentstore.ai/">AI Agent Store</a> · More detail on our own product<a href="../"> · Finder</a></div>
 </main>
 <dialog id="modal"><form method="dialog"><button data-icon="close" aria-label="Close"></button></form><div id="content"></div></dialog>
+<dialog id="pair" aria-labelledby="pairTitle">
+<div class="pairHead">
+<div class="row"><h2 id="pairTitle">Compare hosts</h2>
+<button id="pairCopy" data-icon="share">Copy link</button>
+<button id="pairClose" data-icon="close" aria-label="Close comparison"></button></div>
+<div class="choices">
+<select id="firstHost" aria-label="First host"></select>
+<button id="swap" aria-label="Swap hosts" title="Swap hosts" data-icon="swap"></button>
+<select id="secondHost" aria-label="Second host"></select>
+</div></div>
+<div id="overview"></div>
+<section id="compareFeatures" aria-label="Compare features">
+<h3>Feature evidence</h3>
+<div class="featureTools">
+<select id="scope" aria-label="Features to compare"></select>
+<input type="search" id="findCheck" aria-label="Search features" placeholder="Search features">
+<label><input type="checkbox" id="different">Differences only</label>
+</div>
+<p id="compareCount" role="status"></p>
+<div id="featureRows"></div>
+</section>
+</dialog>
 <noscript><a href="../">Use the text directory without JavaScript</a></noscript>
 </body></html>

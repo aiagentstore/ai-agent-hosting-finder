@@ -1,8 +1,11 @@
-import {planSource,priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
+import {comparison} from './compare.mjs'
+import {evidence,readPartner,planSource,priorities,axes,duties,fx,noLimit,estimate,minutes,defaults,timeInputs,statusOf,initial,presets,measure,link,readView} from './model.mjs'
 import {world,axisColors as accents} from './world.mjs'
 
 const $=s=>document.querySelector(s)
 const paths={
+  compare:'M3 5h7v14H3zM14 5h7v14h-7z',
+  swap:'M3 8h18l-4-4M21 16H3l4 4',
   globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
   list:'M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2',
   github:'M9 22v-4c-4 1-4-2-6-3M15 22v-4q0-2-1-2c5-1 7-3 7-7 0-2-1-3-2-4l.1-3-4 1.5a11 11 0 0 0-6 0L5 2l.1 3C4 6 3 7 3 9c0 4 2 6 7 7q-1 0-1 2',
@@ -31,6 +34,7 @@ function dialog(title){
   modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
+const listOrder=(a,b)=>Number(a.over)-Number(b.over)||b.coverage-a.coverage||a.p.name.localeCompare(b.p.name)
 const explanations=[
   'Hosted runtimes, recurring work and web automation. Check whether the selected tools can run together.',
   'Spoken replies, voice conversations, briefings and coordination across agents.',
@@ -46,7 +50,7 @@ async function start(){
   if(!response.ok)throw Error('catalog unavailable')
   const {providers,groups,capabilities}=await response.json()
   const labels=Object.assign({},...Object.values(groups))
-  let state=readView(location.hash,providers),data,selected,spinning=false,otherId
+  let state=readView(location.hash,providers),data,selected,spinning=false,otherId,previousHost
   const scene=world($('#space'),select,()=>{
     state.yaw=Math.round(state.yaw);state.pitch=Math.round(state.pitch)
     render()
@@ -83,6 +87,7 @@ async function start(){
   $('#tune').onclick=()=>tune(!$('main').classList.contains('tuning'))
   function select(id){
     tune(false)
+    if(id!==state.host)previousHost=state.host
     state.host=id;render()
     if(state.list && matchMedia('(max-width:949px)').matches)$('#card').scrollIntoView({block:'nearest'})
   }
@@ -168,12 +173,17 @@ async function start(){
     if(unknown.length)counts.push(unknown.length+' unknown')
     if(planned.length)counts.push(planned.length+' planned')
     el('small',coverage===null?'Choose a priority to compare':counts.join(' · '),$('#coverage'))
+    const e=evidence(p)
+    const details=$('#details')
+    details.replaceChildren()
+    el('span','Evidence coverage',details)
+    el('strong',e.documented+' / '+e.total+' ›',details)
     $('#visit').lastChild.textContent=own?'Visit AI Agent Teams':'Visit '+p.name
     $('#visit').href=own?p.sources.roles:p.sources[Object.values(p.features)[0][0]]
     if(state.list){
       const rows=$('#rows')
       rows.replaceChildren()
-      for(const row of [...data].sort((a,b)=>Number(a.over)-Number(b.over)||b.coverage-a.coverage||a.p.name.localeCompare(b.p.name))){
+      for(const row of [...data].sort(listOrder)){
         const btn=el('button','',rows)
         btn.setAttribute('aria-pressed',row===selected)
         el('span',row.p.name,btn)
@@ -185,7 +195,9 @@ async function start(){
         el('span',row.p.comparison?.agents??'Agent count unknown',price)
         price.classList.toggle('over',row.over)
         el('small','~'+row.values[0],btn)
-        el('strong',row.coverage===null?'—':row.coverage+'%',btn)
+        const match=el('strong',row.coverage===null?'—':row.coverage+'%',btn)
+        const e=evidence(row.p)
+        el('small',e.documented+'/'+e.total,match).title='Evidence coverage'
         btn.onclick=()=>{select(row.p.id);if(innerWidth>=950)$('#rows [aria-pressed=true]').focus()}
       }
     }else scene.update(state,data,snap)
@@ -366,6 +378,10 @@ async function start(){
     const {p,values,unknown,conditional}=selected
     dialog(p.name)
     el('p',p.limit,body)
+    const e=evidence(p)
+    el('h3','Evidence coverage · '+e.documented+' of '+e.total,body)
+    el('p',e.publicDocs+' from provider documents · '+e.ui+' from maintainer UI reviews. '+e.conditional+' conditional checks count toward coverage. '+e.unknown+' unknown and '+e.planned+' planned checks are excluded.',body)
+    el('p','Coverage uses all '+e.total+' match checks even when a slider is off. Only listed features earn match points. An unknown means support is unverified.',body)
     el('h3','Your map coordinates',body)
     axes.forEach((name,i)=>{el('button',name+' · '+values[i]+' ›',body).onclick=()=>terms(i)})
     if(selected.planned.length)el('p','Coming soon · '+selected.planned.map(k=>labels[k]).join(', '),body)
@@ -421,6 +437,19 @@ async function start(){
     scene.setSpin(value)
   }
   $('#spin').onclick=()=>{spin(!spinning);if(!spinning)render()}
+  const compare=comparison({providers,groups,labels,el,source})
+  function openPair(id){
+    spin(false)
+    const alt=data.find(row=>row.p.id===id&&id!==state.host)||
+      data.filter(row=>row!==selected).sort(listOrder)[0]
+    if(!alt)return
+    compare(state,alt.p.id,(first,second)=>{
+      state.host=first
+      previousHost=second
+      render(true)
+    })
+  }
+  $('#compare').onclick=$('#compareSelected').onclick=()=>openPair(previousHost)
   $('#home').onclick=()=>{spin(false);for(const k of ['zoom','yaw','pitch'])state[k]=initial[k];render()}
   $('#in').onclick=()=>{state.zoom=Math.min(180,state.zoom+15);render()}
   $('#out').onclick=()=>{state.zoom=Math.max(65,state.zoom-15);render()}
@@ -456,13 +485,19 @@ async function start(){
     const comparison=new URLSearchParams(hash.slice(1)).get('compare')
     state=readView(hash,providers)
     if(modal.open)modal.close()
+    if($('#pair').open)$('#pair').close()
     spin(false)
     render(true)
-    if(comparison!==state.host&&providers.some(p=>p.id===comparison)){
+    const partner=readPartner(hash,state,providers)
+    if(partner||new URLSearchParams(hash.slice(1)).get('pair')==='1')openPair(partner)
+    else if(comparison!==state.host&&providers.some(p=>p.id===comparison)){
       otherId=comparison
       terms(0)
     }
   }
+  $('#pair').addEventListener('close',()=>{
+    if(!$('#pair').open&&location.hash.includes('&vs='))history.replaceState(null,'',link(state))
+  })
   modal.addEventListener('close',()=>{
     if(!modal.open&&location.hash.includes('&compare='))history.replaceState(null,'',link(state))
   })

@@ -182,3 +182,29 @@ export function measure(p,weights,view=initial){
   const over=view.budget<noLimit&&quote.usd!==null&&quote.usd>view.budget
   return {p,...position(p,view),quote,over,matches,conditional,unknown,planned,coverage:total?Math.round(100*earned/total):null}
 }
+
+// A fixed denominator keeps documentation coverage comparable as priorities change.
+const evidenceChecks=priorities.flatMap(([,ids])=>ids)
+export function evidence(p){
+  const tally={total:evidenceChecks.length,documented:0,publicDocs:0,ui:0,conditional:0,planned:0,unknown:0}
+  for(const id of evidenceChecks){
+    const status=statusOf(p,id)
+    if(status==='planned'||status==='unknown'){
+      tally[status]++
+      continue
+    }
+    tally.documented++
+    if(status==='conditional')tally.conditional++
+    if(p.details[id].evidence==='maintainer-review')tally.ui++
+    else tally.publicDocs++
+  }
+  return tally
+}
+
+export function pairLink(view,other){
+  return link(view)+(other&&other!==view.host?'&vs='+other:'')
+}
+export function readPartner(hash,view,providers){
+  const id=new URLSearchParams(hash.replace(/^#/,'')).get('vs')
+  return id!==view.host&&providers.some(p=>p.id===id)?id:null
+}

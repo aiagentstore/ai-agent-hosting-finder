@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-import {planSource,price} from './docs/explorer/model.mjs'
+import {evidence,planSource,price} from './docs/explorer/model.mjs'
 import {validate} from './validate.mjs'
 import {escape,profile,guide,state} from './sections.mjs'
 
@@ -13,6 +13,10 @@ validate(data)
 const teams = providers.find(p=>p.id==='ai-agent-teams')
 writeFileSync('AI-AGENT-TEAMS.md',guide(data,teams))
 
+function compareLink(p){
+  const e=evidence(p)
+  return `<p class="hint">Atlas evidence coverage · ${e.documented} of ${e.total} checks · <a href="explorer/#host=${p.id}&amp;pair=1">Compare side by side ↗</a></p>`
+}
 function planCard(p){
   const c=p.comparison
   if(!c)return ''
@@ -70,13 +74,14 @@ ${Object.entries(groups).map(([group,items],i) =>
 <button class="jump">View results ↓</button></aside>
 <section id="results"><div class="row"><h2 aria-live="polite">All providers</h2><button id="share" hidden>Copy search link</button></div>
 <div id="active"></div>
-<p class="hint">Unknown means we could not confirm support. Conditional features require extra checks. AI Agent Store maintains this comparison and covers its own product in more detail.</p>
+<p class="hint">Unknown means we could not confirm support. Conditional features require extra checks. Atlas evidence coverage counts listed and conditional features across the same 40 checks for every host. AI Agent Store maintains this comparison and covers its own product in more detail.</p>
 <noscript>All profiles are available below. Enable JavaScript to filter them.</noscript>
 <div id="cards">
 ${providers.map(p => `<article data-planned="${p.roadmap.map(item=>item.id).join(',')}"><div class="row"><h3>${escape(p.name)}</h3><span class="score"></span></div>
 ${p.name!==p.vendor?`<small>BY ${escape(p.vendor.toUpperCase())}</small>`:''}
 <p>${escape(p.summary)}</p><p class="limit">${escape(p.limit)}</p>
 ${planCard(p)}
+${compareLink(p)}
 <div class="matches"></div><p class="unknown"></p>
 <details><summary>All documented features (${Object.keys(p.features).length})</summary>
 ${profile(data,p)}</details>

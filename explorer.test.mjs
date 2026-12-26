@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
+import {evidence, pairLink, readPartner, initial, link, readView, priorities, measure, presets, estimate, position, price, teamChecks, controlChecks} from './docs/explorer/model.mjs'
 import {axisColors,camera,chart} from './docs/explorer/world.mjs'
 const {providers,capabilities}=JSON.parse(readFileSync('docs/providers.json'))
 
@@ -271,4 +271,43 @@ test('equal setup time, ties and changes in priorities preserve exact positions'
   const tied=data.map(item=>({...item,timing:{low:0,high:0}}))
   const plot=chart(initial,tied,frame)
   assert(tied.every(d=>plot.normalize(d)[0]===0))
+})
+
+test('evidence uses a fixed denominator and includes conditional support without scoring it',()=>{
+  const keys=priorities.flatMap(([,ids])=>ids)
+  for(const p of providers){
+    const e=evidence(p)
+    assert.equal(e.total,40)
+    assert.equal(e.documented+e.planned+e.unknown,e.total)
+    assert.equal(e.publicDocs+e.ui,e.documented)
+    assert.equal(e.documented,keys.filter(key=>Object.hasOwn(p.details,key)).length)
+    const result=measure(p,presets.Balanced)
+    assert.equal(e.documented,result.matches.length+result.conditional.length)
+    assert.equal(e.conditional,result.conditional.length)
+    assert.equal(e.planned,result.planned.length)
+    assert.equal(e.unknown,result.unknown.length)
+    assert.equal(measure(p,priorities.map(()=>0)).coverage,null)
+    assert.deepEqual(evidence(p),e)
+  }
+  const sample={features:{ssh:[],terminal:[],local:[]},details:{
+    ssh:{availability:'listed',evidence:'public-documentation'},
+    terminal:{availability:'conditional',evidence:'maintainer-review'},
+    local:{availability:'listed',evidence:'public-documentation'}
+  },roadmap:[{id:'docker'}]}
+  assert.deepEqual(evidence(sample),{total:40,documented:2,publicDocs:1,ui:1,conditional:1,planned:1,unknown:37})
+  assert.equal(measure(sample,presets['Server access']).coverage,20)
+})
+
+test('shared pairs keep the setup and reject invalid or duplicate partners',()=>{
+  for(const {id:host} of providers){
+    const state={...initial,host,roles:7,budget:80,mesh:false,weights:presets.Developer,list:true}
+    for(const {id} of providers){
+      const hash=pairLink(state,id)
+      assert.deepEqual(readView(hash,providers),state)
+      assert.equal(readPartner(hash,state,providers),id===host?null:id)
+    }
+    for(const suffix of ['&vs=__proto__','&vs='+host,'&compare=goclaw','&vs=']){
+      assert.equal(readPartner(link(state)+suffix,state,providers),null)
+    }
+  }
 })

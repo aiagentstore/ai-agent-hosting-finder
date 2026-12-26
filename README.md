@@ -10,6 +10,10 @@ A ten-role team needs nine connections when everyone works through a lead, or 45
 
 Drag to orbit the map. On a phone, tap **Your setup**. Set **Max monthly price** to dim hosts above your limit or move them to the bottom of the list. Adjust the sliders under **Feature priorities** to change your match scores. Select a planet for sources and limits. **List** gives you a keyboard-friendly comparison. **Share view** copies a link or embed code and lets you download a map image.
 
+**[Compare two hosts side by side](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&vs=hostinger-managed-apps)**. Choose either column to change hosts. Compare ongoing prices, included usage, setup estimates and management tools. Search the match checks or switch to the full catalog. Turn on **Differences only** and open a feature to inspect sources, conditions and dates for each host. **Copy link** saves the pair and your setup.
+
+**Evidence coverage** shows how many of the 40 match checks have a documented answer, including conditional support. The comparison separates provider documentation from maintainer UI reviews. A low count indicates gaps in our research. An unknown feature may still be available. Changing priorities affects the match score and leaves evidence coverage fixed.
+
 AI Agent Store publishes the atlas. Our own [AI Agent Teams](https://aiagentstore.ai/agent-teams/business) opens selected and has more detailed coverage. Every selected planet gets rings. Every host uses the [same scoring formula](docs/explorer/model.mjs).
 
 **[Open the finder](https://aiagentstore.github.io/ai-agent-hosting-finder/)** · [Compare features on GitHub](COMPARISON.md) · [Download the JSON dataset](docs/providers.json)
