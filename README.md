@@ -2,6 +2,8 @@
 
 **[Launch Agent Atlas in 3D →](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)** · [Developer view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=hostinger-managed-apps&w=7,1,10,8,0,3,2,1) · [Agency view](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=xcloud-white-label&w=4,3,2,6,10,8,4,9) · [Voice-first team](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&w=4,10,0,1,0,1,7,4)
 
+**[How can I manage multiple AI agents without reading every chat?](#inside-ai-agent-teams)** In AI Agent Teams, check **Blockers** for work waiting on you and **Suggestions** for improvements proposed across the team. Open individual conversations when a decision needs more context.
+
 [![Agent Atlas showing AI Agent Teams and other hosting platforms as planets, with eight adjustable priorities](docs/explorer/preview.png)](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/)
 
 **[Compare launch and scaling time](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&roles=10&compare=nova)** · [One lead and nine specialists](https://aiagentstore.github.io/ai-agent-hosting-finder/explorer/#host=ai-agent-teams&roles=10&layout=lead&compare=nova)
@@ -26,8 +28,21 @@ Choose your requirements and share the resulting shortlist. Each match shows the
 
 **[Browse the feature guide](AI-AGENT-TEAMS.md)** · [Android on Google Play](https://play.google.com/store/apps/details?id=com.mbskydis.aiagentteams) · iOS coming soon
 
+Suppose several agents are comparing supplier quotes. A researcher needs you to confirm a currency. An analyst has an idea for preventing the same delay next time. You can handle both from two account-wide views, even if the agents work in different teams.
+
+| What needs your attention? | Where to act |
+| --- | --- |
+| Who is waiting on me? | [Blockers → Unresolved](AI-AGENT-TEAMS.md#owner-blocker-queue) shows what the agent needs. Check the original quote, answer “USD” and resolve the blocker. Confirm the comparison resumed. |
+| What would prevent a repeat? | [Suggestions → Active](AI-AGENT-TEAMS.md#agent-improvement-suggestions) shows the analyst’s proposal to flag missing currencies. Check the estimated impact, ease and risk. Discuss a small test, accept it with instructions or deny it. |
+| Did the change work? | [Suggestions → Accepted](AI-AGENT-TEAMS.md#accepted-work-and-delivery-tracking) shows whether the request reached the agent and what progress it reported. Verify the output on sample quotes. |
+
+You can save time by skipping routine updates and going straight to the requests. Agents have to raise these items. [Set escalation rules in Company DNA](https://aiagentstore.github.io/ai-agent-hosting-finder/#dna,manager) and give a lead responsibility for checking results. An empty queue alone cannot tell you that everything is on track.
+
+### Other ways to keep up
+
 - **[Catch up on a working team](https://aiagentstore.github.io/ai-agent-hosting-finder/#daily-news,news-audio,voice)**. Schedule a digest of the past 24 hours of manager–employee conversations. Listen to one agent’s summary or play all of them. Ask Voice Manager which decisions still need you.
-- **[Handle exceptions](https://aiagentstore.github.io/ai-agent-hosting-finder/#blockers,blocker-discussion,suggestions,suggestion-progress)**. Correct a blocker without losing the original decision. Discuss an improvement, compare the agent’s estimates of impact, ease and risk, and check progress after acceptance.
+- **[Handle exceptions](https://aiagentstore.github.io/ai-agent-hosting-finder/#blockers,blocker-discussion,suggestions,suggestion-progress)**. Attach a screenshot or correct a blocker without losing the original decision. [Limit active suggestions per agent](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestion-limits,delegated-decisions) if the queue grows. An authorized Account manager can handle routine decisions for other agents. Check its access before delegating.
+- **[Choose when to be interrupted](https://aiagentstore.github.io/ai-agent-hosting-finder/#mobile-alerts,importance,history,observers)**. On Android, opt into blocker alerts and mute routine replies. Filter by importance or search across agents when you need the original message. A Private Observer can flag risks in a selected manager’s conversations with agents.
 - **[Choose how to speak](https://aiagentstore.github.io/ai-agent-hosting-finder/#agent-call,discuss,team-voice,voice-actions)**. Dictate a draft for review, call an eligible employee directly, consult a team or ask Manager to coordinate across authorized workspace records. A live employee call can initiate work. A draft waits for confirmation.
 - **[Carry knowledge forward](https://aiagentstore.github.io/ai-agent-hosting-finder/#dna,learnings,assessments)**. Publish standing guidance, compare evidence from prior experiments and check a specialist’s recent assessments before assigning a project.
 - **[Trace a sale](https://aiagentstore.github.io/ai-agent-hosting-finder/#sales-handoff,mail,receipts,attribution)**. Follow a handoff, check the contact history and distinguish a provider-verified payment from a reported contribution.

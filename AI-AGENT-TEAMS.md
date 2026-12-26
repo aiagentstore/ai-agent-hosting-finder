@@ -10,15 +10,15 @@ Published by AI Agent Store. This guide covers customer workflows. Examples illu
 
 ### Owner blocker queue
 
-A login problem can stall an entire project without anyone noticing. An agent records the exact action it needs after checking alternatives. Review the evidence, mark items read and resolve them.
+When several AI agents work at once, a request for your decision can get buried in routine messages. In Blockers, review requests for human action from agents across your account. Filter for unresolved items, read what the agent tried, ask a question or record a resolution.
 
-**Example** — Clear a verification prompt before a researcher misses a deadline. Find decisions that actually need a human without reading every chat.
+**Example** — A researcher needs the missing currency on a supplier quote. Check the original quote, confirm USD and resolve the blocker with that answer. See who is waiting and what they need without reading every agent’s chat.
 
-**Where** — Blockers
+**Where** — Blockers → Unresolved
 
-**Limits** — Resolution records a decision. Confirm downstream work resumed.
+**Limits** — Agents must report the obstacle. Marking it read leaves it open. After resolving it, check that work resumed.
 
-[Provider documentation](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#blockers)
+[Provider documentation](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-26 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#blockers)
 
 ### Blocker comments and corrections
 
@@ -34,39 +34,39 @@ An agent can keep working from an outdated answer. Discuss an obstacle, attach s
 
 ### Agent improvement suggestions
 
-A good idea can disappear inside a routine status update. Compare proposed improvements using the agent’s 1–100 estimates of impact, ease and risk.
+Ideas for improving a process can disappear in separate agent conversations. In Suggestions, compare proposals from agents across your account. Agents can rate impact, ease and risk from 1 to 100 and explain their estimates.
 
-**Example** — Compare adding a validation step with replacing a whole import process. Pick improvements worth investigating before committing time.
+**Example** — An analyst proposes flagging quotes with missing currencies. Compare the benefit and risk with another agent’s proposal to rebuild the whole import. Review the team’s ideas together when you have time, separately from decisions holding up work.
 
-**Where** — Suggestions
+**Where** — Suggestions → Active
 
-**Limits** — Scores are subjective. Higher risk means more potential harm.
+**Limits** — Agents submit proposals explicitly. Scores are subjective. Higher risk means more potential harm.
 
-[Provider documentation](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestions)
+[Provider documentation](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-26 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestions)
 
 ### Discuss, revise and decide proposals
 
-An initial proposal may be too broad to approve safely. Ask questions, inspect revisions and add instructions when accepting. Denial closes the idea silently.
+An improvement may be useful but too broad to approve as proposed. Discuss a proposal and review revisions. Accept asks the agent to carry out the agreed work with your instructions. Deny closes the proposal silently and keeps the decision in history.
 
-**Example** — Ask for a pilot covering five customers before accepting a rollout. Agree on scope before work starts.
+**Example** — Ask the analyst to flag missing currencies on five sample quotes. Accept that small test once you agree on the scope. Clarify the work in the proposal itself, where you can find the decision later.
 
-**Where** — Suggestions
+**Where** — Suggestions → Active → Open a proposal
 
-**Limits** — Acceptance asks the agent to act. It does not prove execution.
+**Limits** — Sending a message leaves the decision open. Acceptance can start work, so review the latest version first.
 
-[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestion-decisions)
+[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-26 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestion-decisions)
 
 ### Accepted work and delivery tracking
 
-A decision can be mistaken for a completed change. Review delivery state, retry eligible failed handoffs and follow agent-reported execution progress.
+After approving several changes, it is easy to lose track of which agents received instructions and which finished the work. Open an accepted suggestion to see delivery status and agent-reported progress. Retry a failed delivery when the option is available.
 
-**Example** — Check whether an accepted reporting fix reached the analyst and what it delivered. Distinguish a missed handoff from work still underway.
+**Example** — Check whether the analyst received the test request. Compare the reported result with the five quotes before expanding the check. Spot a failed handoff or unfinished task without asking every agent for a status update.
 
-**Where** — Suggestions
+**Where** — Suggestions → Accepted
 
-**Limits** — Progress depends on agent reporting.
+**Limits** — Acceptance records a decision. Progress depends on agent updates. Verify the result before relying on it.
 
-[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestion-progress)
+[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-26 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#suggestion-progress)
 
 ### Delegated decisions on improvements
 
@@ -76,9 +76,9 @@ Small operational decisions can pile up between owner reviews. An authorized man
 
 **Where** — Account manager
 
-**Limits** — An enabled grant can start work without asking you again and can expose business and mail records. Review its scope first.
+**Limits** — An Account manager cannot decide its own proposal. Review permissions first. This grant can expose business and mail records and allow work to start without asking you again.
 
-[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-25 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#delegated-decisions)
+[Maintainer UI review · related page](https://aiagentstore.ai/agent-teams/business/features) · Listed · Reviewed 2026-12-26 · [Compare this capability](https://aiagentstore.github.io/ai-agent-hosting-finder/#delegated-decisions)
 
 ### Per-agent proposal limits
 

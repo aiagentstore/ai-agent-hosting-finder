@@ -192,7 +192,7 @@
     {
       "name": "AI Agent Teams",
       "vendor": "AI Agent Store",
-      "summary": "Coordinate specialists across Hermes and OpenClaw, take over a browser for sign-in or sell a branded service to clients.",
+      "summary": "Review blockers and suggestions across your team without reading every chat. Coordinate specialists across Hermes and OpenClaw, take over a browser for sign-in or sell a branded service to clients.",
       "limit": "Concurrent work depends on memory and browser load. Monthly plans share a weekly allowance across models, voice and proxies. Reselling requires separate paid setup.",
       "sources": {
         "teams": "https://aiagentstore.ai/agent-teams/business/features",
@@ -339,7 +339,7 @@
         ],
         "blockers": [
           "teams",
-          "An agent records the exact action it needs after checking alternatives. Review the evidence, mark items read and resolve them."
+          "In Blockers, review requests for human action from agents across your account. Filter for unresolved items, read what the agent tried, ask a question or record a resolution."
         ],
         "blocker-discussion": [
           "teams",
@@ -347,15 +347,15 @@
         ],
         "suggestions": [
           "teams",
-          "Compare proposed improvements using the agent’s 1–100 estimates of impact, ease and risk."
+          "In Suggestions, compare proposals from agents across your account. Agents can rate impact, ease and risk from 1 to 100 and explain their estimates."
         ],
         "suggestion-decisions": [
           "teams",
-          "Ask questions, inspect revisions and add instructions when accepting. Denial closes the idea silently."
+          "Discuss a proposal and review revisions. Accept asks the agent to carry out the agreed work with your instructions. Deny closes the proposal silently and keeps the decision in history."
         ],
         "suggestion-progress": [
           "teams",
-          "Review delivery state, retry eligible failed handoffs and follow agent-reported execution progress."
+          "Open an accepted suggestion to see delivery status and agent-reported progress. Retry a failed delivery when the option is available."
         ],
         "delegated-decisions": [
           "teams",
@@ -801,11 +801,11 @@
       "id": "ai-agent-teams",
       "details": {
         "blockers": {
-          "where": "Blockers",
-          "limits": "Resolution records a decision. Confirm downstream work resumed.",
+          "where": "Blockers → Unresolved",
+          "limits": "Agents must report the obstacle. Marking it read leaves it open. After resolving it, check that work resumed.",
           "availability": "listed",
           "evidence": "public-documentation",
-          "reviewed": "2026-12-25"
+          "reviewed": "2026-12-26"
         },
         "blocker-discussion": {
           "where": "Blockers",
@@ -815,32 +815,32 @@
           "reviewed": "2026-12-25"
         },
         "suggestions": {
-          "where": "Suggestions",
-          "limits": "Scores are subjective. Higher risk means more potential harm.",
+          "where": "Suggestions → Active",
+          "limits": "Agents submit proposals explicitly. Scores are subjective. Higher risk means more potential harm.",
           "availability": "listed",
           "evidence": "public-documentation",
-          "reviewed": "2026-12-25"
+          "reviewed": "2026-12-26"
         },
         "suggestion-decisions": {
-          "where": "Suggestions",
-          "limits": "Acceptance asks the agent to act. It does not prove execution.",
+          "where": "Suggestions → Active → Open a proposal",
+          "limits": "Sending a message leaves the decision open. Acceptance can start work, so review the latest version first.",
           "availability": "listed",
           "evidence": "maintainer-review",
-          "reviewed": "2026-12-25"
+          "reviewed": "2026-12-26"
         },
         "suggestion-progress": {
-          "where": "Suggestions",
-          "limits": "Progress depends on agent reporting.",
+          "where": "Suggestions → Accepted",
+          "limits": "Acceptance records a decision. Progress depends on agent updates. Verify the result before relying on it.",
           "availability": "listed",
           "evidence": "maintainer-review",
-          "reviewed": "2026-12-25"
+          "reviewed": "2026-12-26"
         },
         "delegated-decisions": {
           "where": "Account manager",
-          "limits": "An enabled grant can start work without asking you again and can expose business and mail records. Review its scope first.",
+          "limits": "An Account manager cannot decide its own proposal. Review permissions first. This grant can expose business and mail records and allow work to start without asking you again.",
           "availability": "listed",
           "evidence": "maintainer-review",
-          "reviewed": "2026-12-25"
+          "reviewed": "2026-12-26"
         },
         "suggestion-limits": {
           "where": "Suggestions → Settings",
@@ -4313,9 +4313,9 @@
   "schemaVersion": "1.1",
   "capabilities": {
     "blockers": {
-      "problem": "A login problem can stall an entire project without anyone noticing.",
-      "useCase": "Clear a verification prompt before a researcher misses a deadline.",
-      "value": "Find decisions that actually need a human without reading every chat."
+      "problem": "When several AI agents work at once, a request for your decision can get buried in routine messages.",
+      "useCase": "A researcher needs the missing currency on a supplier quote. Check the original quote, confirm USD and resolve the blocker with that answer.",
+      "value": "See who is waiting and what they need without reading every agent’s chat."
     },
     "blocker-discussion": {
       "problem": "An agent can keep working from an outdated answer.",
@@ -4323,19 +4323,19 @@
       "value": "Preserve a record of what changed and why."
     },
     "suggestions": {
-      "problem": "A good idea can disappear inside a routine status update.",
-      "useCase": "Compare adding a validation step with replacing a whole import process.",
-      "value": "Pick improvements worth investigating before committing time."
+      "problem": "Ideas for improving a process can disappear in separate agent conversations.",
+      "useCase": "An analyst proposes flagging quotes with missing currencies. Compare the benefit and risk with another agent’s proposal to rebuild the whole import.",
+      "value": "Review the team’s ideas together when you have time, separately from decisions holding up work."
     },
     "suggestion-decisions": {
-      "problem": "An initial proposal may be too broad to approve safely.",
-      "useCase": "Ask for a pilot covering five customers before accepting a rollout.",
-      "value": "Agree on scope before work starts."
+      "problem": "An improvement may be useful but too broad to approve as proposed.",
+      "useCase": "Ask the analyst to flag missing currencies on five sample quotes. Accept that small test once you agree on the scope.",
+      "value": "Clarify the work in the proposal itself, where you can find the decision later."
     },
     "suggestion-progress": {
-      "problem": "A decision can be mistaken for a completed change.",
-      "useCase": "Check whether an accepted reporting fix reached the analyst and what it delivered.",
-      "value": "Distinguish a missed handoff from work still underway."
+      "problem": "After approving several changes, it is easy to lose track of which agents received instructions and which finished the work.",
+      "useCase": "Check whether the analyst received the test request. Compare the reported result with the five quotes before expanding the check.",
+      "value": "Spot a failed handoff or unfinished task without asking every agent for a status update."
     },
     "delegated-decisions": {
       "problem": "Small operational decisions can pile up between owner reviews.",

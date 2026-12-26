@@ -127,7 +127,7 @@ async function start(){
     const own=p.id==='ai-agent-teams'
     $('#tag').textContent=own?'Publisher’s platform':'Selected platform'
     $('#name').textContent=p.name
-    $('#description').textContent=own?'Listen to daily agent briefings, ask Voice Manager about blockers and run Hermes alongside OpenClaw.':p.summary
+    $('#description').textContent=own?'Review team blockers and suggestions without reading every chat. Ask Voice Manager what changed.':p.summary
     const {quote,values,over,timing}=selected
     drawNetwork($('#network'),state,timing)
     drawTrend($('#timeline'),p,state)
